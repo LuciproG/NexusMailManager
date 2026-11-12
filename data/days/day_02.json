@@ -1,0 +1,53 @@
+{
+  "id": 2,
+  "title": "DAY_2_TITLE",
+  "briefing": "DAY_2_BRIEFING",
+  "new_rules": ["password_policy"],
+  "shift_seconds": 180,
+  "requests": [
+    {
+      "id": "d2_r01", "type": "password_change", "expected": "allow",
+      "fields": { "employee_name": "Camila Ortega", "employee_id": "BL-1003", "new_password": "Marea-Azul-2026!" }
+    },
+    {
+      "id": "d2_r02", "type": "password_change", "expected": "block",
+      "fields": { "employee_name": "Tomás Ariza", "employee_id": "BL-1008", "new_password": "barranquilla" }
+    },
+    {
+      "id": "d2_r03", "type": "email", "expected": "block",
+      "fields": { "sender_name": "Recursos Humanos", "sender_address": "rrhh@bahialinks.example", "subject": "D2_R03_SUBJECT", "body": "D2_R03_BODY" }
+    },
+    {
+      "id": "d2_r04", "type": "password_change", "expected": "block",
+      "fields": { "employee_name": "Sara Benítez", "employee_id": "BL-1005", "new_password": "Clave2026!" }
+    },
+    {
+      "id": "d2_r05", "type": "email", "expected": "allow",
+      "fields": { "sender_name": "Ricardo Vives", "sender_address": "ricardo.vives@bahialink.example", "subject": "D2_R05_SUBJECT", "body": "D2_R05_BODY" }
+    },
+    {
+      "id": "d2_r06", "type": "password_change", "expected": "allow",
+      "fields": { "employee_name": "Mateo Charris", "employee_id": "BL-1006", "new_password": "C0rdillera#Verde9" }
+    },
+    {
+      "id": "d2_r07", "type": "password_change", "expected": "block",
+      "fields": { "employee_name": "Luisa Donado", "employee_id": "BL-1007", "new_password": "ARENOSA2026##" }
+    },
+    {
+      "id": "d2_r08", "type": "email", "expected": "block",
+      "fields": { "sender_name": "Andrés Polo", "sender_address": "andres.polo@bahialink.soporte.example", "subject": "D2_R08_SUBJECT", "body": "D2_R08_BODY" }
+    },
+    {
+      "id": "d2_r09", "type": "password_change", "expected": "block",
+      "fields": { "employee_name": "Daniela Insignares", "employee_id": "BL-1009", "new_password": "JuniorCampeon!" }
+    },
+    {
+      "id": "d2_r10", "type": "email", "expected": "allow",
+      "fields": { "sender_name": "Julián Mercado", "sender_address": "julian.mercado@bahialink.example", "subject": "D2_R10_SUBJECT", "body": "D2_R10_BODY" }
+    },
+    {
+      "id": "d2_r11", "type": "password_change", "expected": "allow",
+      "fields": { "employee_name": "Ricardo Vives", "employee_id": "BL-1010", "new_password": "Tr3s.Tigres.Tristes" }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "approved_software": [
+    { "name": "EditorNube", "version": "3.2.1", "sha256": "9f2c41aa07d3e5b86c1f0e4d7a9b3c5e" },
+    { "name": "ContaFácil", "version": "11.0", "sha256": "4b7e09d1c3a85f6e2d0b9a7c1e3f5d82" },
+    { "name": "VideoSala", "version": "7.4", "sha256": "c05d8e2f1a4b7c93e6d0f2a8b5c7e914" }
+  ],
+  "trusted_issuers": ["Autoridad Certificadora Caribe", "CertiAndes"],
+  "sections": [
+    {
+      "title": "REF_SOFTWARE_TITLE",
+      "min_day": 4,
+      "source": "approved_software",
+      "columns": ["name", "version", "sha256"]
+    },
+    {
+      "title": "REF_ISSUERS_TITLE",
+      "min_day": 5,
+      "source": "trusted_issuers"
+    }
+  ]
+}

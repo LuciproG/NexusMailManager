@@ -1,0 +1,81 @@
+{
+  "types": {
+    "email": {
+      "title": "REQ_TYPE_EMAIL",
+      "icon": "icon_email",
+      "summary_field": "sender_address",
+      "fields": [
+        { "key": "sender_name", "label": "FIELD_SENDER_NAME" },
+        { "key": "sender_address", "label": "FIELD_SENDER_ADDRESS", "highlight": true },
+        { "key": "subject", "label": "FIELD_SUBJECT" },
+        { "key": "body", "label": "FIELD_BODY" }
+      ]
+    },
+    "password_change": {
+      "title": "REQ_TYPE_PASSWORD",
+      "icon": "icon_password",
+      "summary_field": "new_password",
+      "fields": [
+        { "key": "employee_name", "label": "FIELD_EMPLOYEE_NAME" },
+        { "key": "employee_id", "label": "FIELD_EMPLOYEE_ID" },
+        { "key": "new_password", "label": "FIELD_NEW_PASSWORD", "highlight": true, "widget": "entropy" }
+      ]
+    },
+    "login": {
+      "title": "REQ_TYPE_LOGIN",
+      "icon": "icon_login",
+      "summary_field": "employee_name",
+      "fields": [
+        { "key": "employee_name", "label": "FIELD_EMPLOYEE_NAME" },
+        { "key": "employee_id", "label": "FIELD_EMPLOYEE_ID" },
+        { "key": "location", "label": "FIELD_LOCATION", "highlight": true },
+        { "key": "time", "label": "FIELD_TIME", "highlight": true },
+        { "key": "device", "label": "FIELD_DEVICE" }
+      ]
+    },
+    "download": {
+      "title": "REQ_TYPE_DOWNLOAD",
+      "icon": "icon_download",
+      "summary_field": "file_name",
+      "fields": [
+        { "key": "employee_name", "label": "FIELD_EMPLOYEE_NAME" },
+        { "key": "software_name", "label": "FIELD_SOFTWARE_NAME" },
+        { "key": "file_name", "label": "FIELD_FILE_NAME" },
+        { "key": "file_hash", "label": "FIELD_FILE_HASH", "highlight": true }
+      ]
+    },
+    "website": {
+      "title": "REQ_TYPE_WEBSITE",
+      "icon": "icon_website",
+      "summary_field": "site_domain",
+      "fields": [
+        { "key": "employee_name", "label": "FIELD_EMPLOYEE_NAME" },
+        { "key": "site_domain", "label": "FIELD_SITE_DOMAIN", "highlight": true },
+        { "key": "cert_issued_to", "label": "FIELD_CERT_ISSUED_TO", "highlight": true },
+        { "key": "cert_issuer", "label": "FIELD_CERT_ISSUER" },
+        { "key": "cert_valid_from", "label": "FIELD_CERT_VALID_FROM" },
+        { "key": "cert_valid_to", "label": "FIELD_CERT_VALID_TO" }
+      ]
+    },
+    "two_factor": {
+      "title": "REQ_TYPE_TWOFA",
+      "icon": "icon_twofa",
+      "summary_field": "employee_name",
+      "fields": [
+        { "key": "employee_name", "label": "FIELD_EMPLOYEE_NAME" },
+        { "key": "employee_id", "label": "FIELD_EMPLOYEE_ID" },
+        { "key": "twofa_code", "label": "FIELD_TWOFA_CODE", "highlight": true }
+      ]
+    },
+    "call": {
+      "title": "REQ_TYPE_CALL",
+      "icon": "icon_call",
+      "summary_field": "caller_name",
+      "fields": [
+        { "key": "caller_name", "label": "FIELD_CALLER_NAME" },
+        { "key": "caller_number", "label": "FIELD_CALLER_NUMBER", "highlight": true },
+        { "key": "call_request", "label": "FIELD_CALL_REQUEST" }
+      ]
+    }
+  }
+}

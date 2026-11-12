@@ -1,0 +1,49 @@
+{
+  "id": 1,
+  "title": "DAY_1_TITLE",
+  "briefing": "DAY_1_BRIEFING",
+  "new_rules": ["sender_domain"],
+  "shift_seconds": 180,
+  "requests": [
+    {
+      "id": "d1_r01", "type": "email", "expected": "allow",
+      "fields": { "sender_name": "Luisa Donado", "sender_address": "luisa.donado@bahialink.example", "subject": "D1_R01_SUBJECT", "body": "D1_R01_BODY" }
+    },
+    {
+      "id": "d1_r02", "type": "email", "expected": "block",
+      "fields": { "sender_name": "Soporte BahíaLink", "sender_address": "soporte@bah1alink.example", "subject": "D1_R02_SUBJECT", "body": "D1_R02_BODY" }
+    },
+    {
+      "id": "d1_r03", "type": "email", "expected": "allow",
+      "fields": { "sender_name": "Andrés Polo", "sender_address": "andres.polo@bahialink.example", "subject": "D1_R03_SUBJECT", "body": "D1_R03_BODY" }
+    },
+    {
+      "id": "d1_r04", "type": "email", "expected": "block",
+      "fields": { "sender_name": "Valentina Rojas", "sender_address": "valentina.rojas@bahialink.example.co", "subject": "D1_R04_SUBJECT", "body": "D1_R04_BODY" }
+    },
+    {
+      "id": "d1_r05", "type": "email", "expected": "block",
+      "fields": { "sender_name": "Nómina", "sender_address": "nomina@bahia-link.example", "subject": "D1_R05_SUBJECT", "body": "D1_R05_BODY" }
+    },
+    {
+      "id": "d1_r06", "type": "email", "expected": "allow",
+      "fields": { "sender_name": "Camila Ortega", "sender_address": "camila.ortega@bahialink.example", "subject": "D1_R06_SUBJECT", "body": "D1_R06_BODY" }
+    },
+    {
+      "id": "d1_r07", "type": "email", "expected": "block",
+      "fields": { "sender_name": "Mesa de ayuda TI", "sender_address": "ti@bahiallnk.example", "subject": "D1_R07_SUBJECT", "body": "D1_R07_BODY" }
+    },
+    {
+      "id": "d1_r08", "type": "email", "expected": "allow",
+      "fields": { "sender_name": "Sara Benítez", "sender_address": "sara.benitez@bahialink.example", "subject": "D1_R08_SUBJECT", "body": "D1_R08_BODY" }
+    },
+    {
+      "id": "d1_r09", "type": "email", "expected": "block",
+      "fields": { "sender_name": "Seguridad BahíaLink", "sender_address": "seguridad@bahialink.example.cuenta-segura.example", "subject": "D1_R09_SUBJECT", "body": "D1_R09_BODY" }
+    },
+    {
+      "id": "d1_r10", "type": "email", "expected": "allow",
+      "fields": { "sender_name": "Daniela Insignares", "sender_address": "daniela.insignares@bahialink.example", "subject": "D1_R10_SUBJECT", "body": "D1_R10_BODY" }
+    }
+  ]
+}
