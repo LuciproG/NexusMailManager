@@ -10,10 +10,10 @@ static func build_theme() -> Theme:
 
 	theme.set_color("font_color", "Label", Art.color("text"))
 
-	theme.set_stylebox("normal", "Button", Art.box("panel_alt", "border", 2, 8, 14))
-	theme.set_stylebox("hover", "Button", Art.box("border", "accent", 2, 8, 14))
-	theme.set_stylebox("pressed", "Button", Art.box("background", "accent", 2, 8, 14))
-	theme.set_stylebox("disabled", "Button", Art.box("panel", "border", 2, 8, 14))
+	theme.set_stylebox("normal", "Button", Art.box("panel_alt", "border", 2, 14))
+	theme.set_stylebox("hover", "Button", Art.box("border", "accent", 2, 14))
+	theme.set_stylebox("pressed", "Button", Art.box("background", "accent", 2, 14))
+	theme.set_stylebox("disabled", "Button", Art.box("panel", "border", 2, 14))
 	theme.set_stylebox("focus", "Button", StyleBoxEmpty.new())
 	theme.set_color("font_color", "Button", Art.color("text"))
 	theme.set_color("font_hover_color", "Button", Art.color("text"))
@@ -21,25 +21,25 @@ static func build_theme() -> Theme:
 	theme.set_color("font_disabled_color", "Button", Art.color("text_dim"))
 	theme.set_font_size("font_size", "Button", 26)
 
-	theme.set_stylebox("panel", "PanelContainer", Art.box("panel", "border", 2, 10, 20))
+	theme.set_stylebox("panel", "PanelContainer", Art.box("panel", "border", 2, 20))
 
-	theme.set_stylebox("panel", "TabContainer", Art.box("panel", "border", 2, 10, 16))
-	theme.set_stylebox("tab_selected", "TabContainer", Art.box("panel", "accent", 2, 8, 14))
-	theme.set_stylebox("tab_unselected", "TabContainer", Art.box("background", "border", 2, 8, 14))
-	theme.set_stylebox("tab_hovered", "TabContainer", Art.box("panel_alt", "border", 2, 8, 14))
+	theme.set_stylebox("panel", "TabContainer", Art.box("panel", "border", 2, 16))
+	theme.set_stylebox("tab_selected", "TabContainer", Art.box("panel", "accent", 2, 14))
+	theme.set_stylebox("tab_unselected", "TabContainer", Art.box("background", "border", 2, 14))
+	theme.set_stylebox("tab_hovered", "TabContainer", Art.box("panel_alt", "border", 2, 14))
 	theme.set_stylebox("tab_focus", "TabContainer", StyleBoxEmpty.new())
 	theme.set_color("font_selected_color", "TabContainer", Art.color("accent"))
 	theme.set_color("font_unselected_color", "TabContainer", Art.color("text_dim"))
 	theme.set_color("font_hovered_color", "TabContainer", Art.color("text"))
 	theme.set_font_size("font_size", "TabContainer", 24)
 
-	theme.set_stylebox("background", "ProgressBar", Art.box("background", "border", 2, 6, 0))
-	theme.set_stylebox("fill", "ProgressBar", Art.box("accent", "", 0, 6, 0))
+	theme.set_stylebox("background", "ProgressBar", Art.box("background", "border", 2, 0))
+	theme.set_stylebox("fill", "ProgressBar", Art.box("accent", "", 0, 0))
 
-	theme.set_stylebox("panel", "ItemList", Art.box("document", "border", 2, 8, 8))
-	theme.set_stylebox("selected", "ItemList", Art.box("border", "", 0, 6, 4))
-	theme.set_stylebox("selected_focus", "ItemList", Art.box("border", "", 0, 6, 4))
-	theme.set_stylebox("hovered", "ItemList", Art.box("panel_alt", "", 0, 6, 4))
+	theme.set_stylebox("panel", "ItemList", Art.box("document", "border", 2, 8))
+	theme.set_stylebox("selected", "ItemList", Art.box("border", "", 0, 4))
+	theme.set_stylebox("selected_focus", "ItemList", Art.box("border", "", 0, 4))
+	theme.set_stylebox("hovered", "ItemList", Art.box("panel_alt", "", 0, 4))
 	theme.set_stylebox("focus", "ItemList", StyleBoxEmpty.new())
 	theme.set_color("font_color", "ItemList", Art.color("text"))
 	theme.set_color("font_selected_color", "ItemList", Art.color("accent"))
@@ -74,10 +74,10 @@ static func button(text: String, min_size: Vector2 = Vector2(0, 64), font_size: 
 static func decision_button(text: String, color_name: String) -> Button:
 	var node := button(text, Vector2(0, 104), 40)
 	node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	node.add_theme_stylebox_override("normal", Art.box(color_name + "_dark", color_name, 3, 10, 16))
-	node.add_theme_stylebox_override("hover", Art.box(color_name, color_name, 3, 10, 16))
-	node.add_theme_stylebox_override("pressed", Art.box(color_name + "_dark", "text", 3, 10, 16))
-	node.add_theme_stylebox_override("disabled", Art.box("panel", "border", 3, 10, 16))
+	node.add_theme_stylebox_override("normal", Art.box(color_name + "_dark", color_name, 3, 16))
+	node.add_theme_stylebox_override("hover", Art.box(color_name, color_name, 3, 16))
+	node.add_theme_stylebox_override("pressed", Art.box(color_name + "_dark", "text", 3, 16))
+	node.add_theme_stylebox_override("disabled", Art.box("panel", "border", 3, 16))
 	node.add_theme_color_override("font_color", Art.color("text"))
 	node.add_theme_color_override("font_hover_color", Art.color("background"))
 	node.add_theme_color_override("font_pressed_color", Art.color("text"))
@@ -86,7 +86,7 @@ static func decision_button(text: String, color_name: String) -> Button:
 
 static func panel(background: String = "panel", border: String = "border", padding: int = 20) -> PanelContainer:
 	var node := PanelContainer.new()
-	node.add_theme_stylebox_override("panel", Art.box(background, border, 2, 10, padding))
+	node.add_theme_stylebox_override("panel", Art.box(background, border, 2, padding))
 	return node
 
 
@@ -105,6 +105,7 @@ static func hbox(separation: int = 12) -> HBoxContainer:
 static func icon(art_name: String, size: int = 56) -> TextureRect:
 	var node := TextureRect.new()
 	node.texture = Art.texture(art_name)
+	node.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	node.custom_minimum_size = Vector2(size, size)
 	node.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	node.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -131,18 +132,14 @@ static func scroll(content: Control) -> ScrollContainer:
 	return node
 
 
-## Etiqueta pequeña sobre un valor, usada en fichas y documentos.
-static func labeled_value(caption: String, value: String, highlight: bool = false) -> VBoxContainer:
-	var box := vbox(4)
-	box.add_child(label(caption, 20, "text_dim"))
-	var value_label := label(value, 30 if highlight else 26, "accent" if highlight else "text", true)
-	if highlight:
-		var frame := panel("document", "border", 12)
-		frame.add_child(value_label)
-		box.add_child(frame)
-	else:
-		box.add_child(value_label)
-	return box
+## Fila de evidencia: la etiqueta y el valor se ajustan dentro de la ficha.
+static func labeled_value(caption: String, value: String, highlight: bool = false) -> HBoxContainer:
+	var row := hbox(18)
+	var label_node := label(caption, 22, "text_dim", true)
+	label_node.size_flags_stretch_ratio = 0.55
+	row.add_child(label_node)
+	row.add_child(label(value, 27, "accent" if highlight else "text", true))
+	return row
 
 
 static func clear(node: Node) -> void:

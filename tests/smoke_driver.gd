@@ -1,7 +1,7 @@
 extends Node
 ## Prueba automática de la interfaz. Recorre el juego completo pulsando los
 ## botones reales: cada día con decisiones perfectas, un fin del juego por
-## brechas graves y un turno que se queda sin tiempo.
+## errores acumulados y un turno que se queda sin tiempo.
 ##   godot --headless --path . -- --smoke-test
 ## Termina con código 0 si todo funciona y 1 si algo falla.
 
@@ -9,12 +9,20 @@ const SCREENSHOT_PREFIX := "--screenshots="
 
 var _main: Control
 var _failed := false
+var _neutral_samples: Array = []
 var _screenshot_dir := ""
+var _capture_size := Vector2i.ZERO
 
 
 func _ready() -> void:
 	_main = get_parent()
 	for argument in OS.get_cmdline_user_args():
+		if argument.begins_with("--capture-size="):
+			var dimensions := argument.trim_prefix("--capture-size=").split("x")
+			_capture_size = Vector2i(int(dimensions[0]), int(dimensions[1]))
+			get_window().mode = Window.MODE_WINDOWED
+			get_window().borderless = true
+			get_window().size = _capture_size
 		if argument.begins_with(SCREENSHOT_PREFIX):
 			_screenshot_dir = argument.trim_prefix(SCREENSHOT_PREFIX)
 	_run.call_deferred()
@@ -44,33 +52,93 @@ func _screenshot(file_name: String) -> void:
 		return
 	await _frames(3)
 	await RenderingServer.frame_post_draw
-	get_viewport().get_texture().get_image().save_png(_screenshot_dir.path_join(file_name + ".png"))
+	var image := get_viewport().get_texture().get_image()
+	if _capture_size != Vector2i.ZERO and image.get_size() != _capture_size:
+		_fail("Resolución de captura inesperada: %s" % image.get_size())
+	var error := image.save_png(_screenshot_dir.path_join(file_name + ".png"))
+	if error != OK:
+		_fail("No se pudo guardar la captura " + file_name)
 
 
-## Juega el turno actual pulsando PERMITIR o BLOQUEAR según la estrategia.
+## Usa coordenadas de la interfaz para detectar botones ocultos o cubiertos.
+func _click(button: Button) -> void:
+	var point := button.get_global_rect().get_center()
+	if not button.is_visible_in_tree() or not get_viewport().get_visible_rect().has_point(point):
+		_fail("Botón fuera de alcance: " + button.text)
+		return
+	for down in [true, false]:
+		var event := InputEventMouseButton.new()
+		event.position = point
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.pressed = down
+		get_viewport().push_input(event, true)
+	await _frames()
+
+
+func _visible_text(node: Node) -> PackedStringArray:
+	var result := PackedStringArray()
+	if node is Control and not node.is_visible_in_tree():
+		return result
+	if node is Label or node is Button:
+		result.append(node.text)
+	for child in node.get_children():
+		result.append_array(_visible_text(child))
+	return result
+
+
 func _play_shift(strategy: String, screenshot_name: String = "") -> void:
 	var shift: Control = _main.current_screen
 	var session: RefCounted = shift.session
-	var guard := 0
 	if not screenshot_name.is_empty():
-		shift.reference_panel.employee_list.select(3)
-		shift.reference_panel.employee_list.item_selected.emit(3)
-		shift.reference_panel.current_tab = session.day_index % 2
 		await _screenshot(screenshot_name)
-	while session.running and guard < 500:
-		guard += 1
-		for action in shift.request_view.verification_buttons:
-			action.pressed.emit()
-		# Recorre las pestañas y el directorio como lo haría un jugador.
-		shift.reference_panel.current_tab = guard % shift.reference_panel.get_tab_count()
-		if shift.reference_panel.employee_list.item_count > 0:
-			var employee_index: int = guard % shift.reference_panel.employee_list.item_count
-			shift.reference_panel.employee_list.select(employee_index)
-			shift.reference_panel.employee_list.item_selected.emit(employee_index)
-		var should_allow: bool = session.evaluate(session.current_request())["should_allow"]
-		var allow := true if strategy == "allow_all" else should_allow
-		(shift.allow_button if allow else shift.block_button).pressed.emit()
-		await get_tree().process_frame
+	await _click(shift.nav_buttons[1])
+	if not shift.reference_panel.is_visible_in_tree():
+		_fail("El reglamento no se abrió con el mouse")
+	if session.day_index == 2:
+		await _screenshot("rules")
+	await _click(shift.nav_buttons[2])
+	shift.reference_panel.employee_list.select(3)
+	shift.reference_panel.employee_list.item_selected.emit(3)
+	if session.day_index == 2:
+		await _screenshot("directory")
+	await _click(shift.nav_buttons[0])
+	await _click(shift.message_buttons[1])
+	if shift.allow_button.is_visible_in_tree():
+		_fail("La vista previa no debe permitir tramitar otra solicitud")
+	await _click(shift.resume_button)
+	while session.running:
+		var index: int = session.position
+		var allow: bool = session.evaluate(session.current_request()).should_allow
+		if strategy == "mixed" and index < 3:
+			allow = not allow
+		await _click(shift.allow_button if allow else shift.block_button)
+		if session.position != index + 1:
+			_fail("El clic no tramitó la solicitud")
+			break
+		if session.day_index == 0 and index < 3:
+			var visible_text := _visible_text(shift)
+			visible_text.erase(shift._clock.text)
+			if strategy == "perfect":
+				_neutral_samples.append(visible_text)
+			elif _neutral_samples.size() <= index or _neutral_samples[index] != visible_text:
+				_fail("El texto del turno revela el resultado de una decisión")
+			if not visible_text.has(Loc.text("MAIL_RECEIPT")):
+				_fail("Falta la confirmación neutral")
+		if strategy == "mixed" and index == 2:
+			await _screenshot("receipt")
+		if strategy == "mixed" and index == 2 and not session.running:
+			_fail("El tercer error interrumpió el turno")
+
+
+func _check_letter(expected: String) -> void:
+	var screen: Control = _main.current_screen
+	var visible_text := _visible_text(screen)
+	var matches_letter := false
+	for pair in GameData.data.config.bell_letters[expected]:
+		if visible_text.has(Loc.text(pair[0])) and visible_text.has(Loc.text(pair[1])):
+			matches_letter = true
+	if not matches_letter or not visible_text.has("jose.bell@nexus.asg.com"):
+		_fail("No se leyó la carta correspondiente al desempeño: " + expected)
 
 
 func _run() -> void:
@@ -82,13 +150,13 @@ func _run() -> void:
 	# 1. Campaña completa con decisiones perfectas.
 	if _expect_screen("title"):
 		await _screenshot("title")
-		_main.current_screen.play_button.pressed.emit()
+		await _click(_main.current_screen.play_button)
 	for day_index in day_count:
 		await _frames()
 		if not _expect_screen("briefing"):
 			break
 		await _screenshot("briefing_%d" % (day_index + 1))
-		_main.current_screen.start_button.pressed.emit()
+		await _click(_main.current_screen.start_button)
 		await _frames()
 		if not _expect_screen("shift"):
 			break
@@ -96,50 +164,60 @@ func _run() -> void:
 		await _frames()
 		if not _expect_screen("summary"):
 			break
+		_check_letter("recognition")
 		await _screenshot("summary_%d" % (day_index + 1))
 		var summary: Dictionary = _main.current_screen.summary
 		if summary["correct"] != summary["total"] or summary["reason"] != "completed":
 			_fail("El día %d no terminó con todas las decisiones correctas: %s" % [day_index + 1, str(summary)])
 		print("OK     Día %d jugado de principio a fin: %d/%d correctas, saldo %d" % [day_index + 1, summary["correct"], summary["total"], summary["money_total"]])
 		if day_index + 1 < day_count:
-			_main.current_screen.next_button.pressed.emit()
+			await _click(_main.current_screen.next_button)
 		else:
 			if _main.current_screen.next_button != null:
 				_fail("El último día no debería ofrecer un día siguiente")
-			_main.current_screen.menu_button.pressed.emit()
+			await _click(_main.current_screen.menu_button)
 
-	# 2. Fin del juego por tres brechas graves, y repetir el día.
+	# 2. Fin del juego por tres errores acumulados, y repetir el día.
 	await _frames()
 	if _expect_screen("title"):
-		_main.current_screen.day_buttons[0].pressed.emit()
+		await _click(_main.current_screen.day_buttons[0])
 		await _frames()
-		_main.current_screen.start_button.pressed.emit()
+		await _click(_main.current_screen.start_button)
 		await _frames()
-		await _play_shift("allow_all")
+		await _play_shift("mixed")
 		await _frames()
 		if _expect_screen("summary"):
-			if not _main.current_screen.summary["game_over"]:
-				_fail("Permitir todo debería terminar el juego")
+			_check_letter("dismissal")
+			if _main.current_screen.next_button != null or not _main.current_screen.summary["game_over"]:
+				_fail("El despido debe impedir el avance")
 			else:
-				print("OK     Fin del juego tras %d brechas graves" % _main.current_screen.summary["grave_breaches"])
+				print("OK     Despido comunicado al cierre de la cola")
+			_main._continue_shift()
+			_expect_screen("summary")
 			await _screenshot("game_over")
-			_main.current_screen.retry_button.pressed.emit()
+			await _click(_main.current_screen.retry_button)
 			await _frames()
 			_expect_screen("briefing")
 
 	# 3. Turno que se queda sin tiempo.
 	if _expect_screen("briefing"):
-		_main.current_screen.start_button.pressed.emit()
+		await _click(_main.current_screen.start_button)
 		await _frames()
 		if _expect_screen("shift"):
-			_main.current_screen.session.time_left = 0.05
+			var shift: Control = _main.current_screen
+			if shift.session.dismissed or shift.session.position != 0 or not shift.session.history.is_empty():
+				_fail("Reintentar debe limpiar el estado del turno")
+			await _click(shift.block_button)
+			shift.session.time_left = 0.05
 			await _frames(30)
 			if _expect_screen("summary"):
+				_check_letter("warning")
+				await _screenshot("warning")
 				if _main.current_screen.summary["reason"] != "timeout":
 					_fail("El turno debería terminar por tiempo")
 				else:
 					print("OK     El turno termina al agotarse el tiempo")
-				_main.current_screen.menu_button.pressed.emit()
+				await _click(_main.current_screen.menu_button)
 				await _frames()
 				_expect_screen("title")
 

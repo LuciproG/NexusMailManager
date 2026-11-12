@@ -1,6 +1,7 @@
 {
-  "name": "BahíaLink",
-  "domain": "bahialink.example",
+  "name": "NEXUS Administrative Group",
+  "domain": "nexus.asg.com",
+  "supervisor_id": "NX-1011",
   "password_policy": {
     "min_length": 12,
     "require_upper": true,

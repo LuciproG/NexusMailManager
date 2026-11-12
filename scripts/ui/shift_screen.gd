@@ -1,28 +1,38 @@
 extends Control
-## Pantalla del turno: cola de solicitudes, material de consulta,
-## reloj y botones PERMITIR / BLOQUEAR.
+## El turno y el correo de cierre comparten la bandeja y el panel de lectura.
+
+signal next_requested
+signal retry_requested
+signal menu_requested
 
 const UiKit := preload("res://scripts/ui/ui_kit.gd")
 const TimeTools := preload("res://scripts/core/time_tools.gd")
 const RequestView := preload("res://scripts/ui/request_view.gd")
 const ReferencePanel := preload("res://scripts/ui/reference_panel.gd")
-const LOW_TIME_SECONDS := 30.0
 
 var screen_id := "shift"
 var session: RefCounted
+var summary: Dictionary = {}
 var allow_button: Button
 var block_button: Button
+var resume_button: Button
+var next_button: Button
+var retry_button: Button
+var menu_button: Button
 var request_view: VBoxContainer
 var reference_panel: TabContainer
+var nav_buttons: Array[Button] = []
+var message_buttons: Array[Button] = []
 
-var _request_scroll: ScrollContainer
-var _feedback_frame: PanelContainer
-var _feedback_label: Label
-var _queue_label: Label
-var _breaches_label: Label
-var _money_label: Label
-var _time_label: Label
-var _time_bar: ProgressBar
+var _mail_columns: HBoxContainer
+var _list: VBoxContainer
+var _list_scroll: ScrollContainer
+var _reader_scroll: ScrollContainer
+var _actions: HBoxContainer
+var _status: Label
+var _clock: Label
+var _selected := 0
+var _bell: Dictionary = {}
 
 
 func setup(game_session: RefCounted) -> void:
@@ -30,138 +40,228 @@ func setup(game_session: RefCounted) -> void:
 
 
 func _ready() -> void:
-	_build()
+	var root := UiKit.vbox(0)
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(root)
+	var bar := UiKit.panel("panel", "border", 20)
+	root.add_child(bar)
+	var top := UiKit.hbox(22)
+	bar.add_child(top)
+	top.add_child(UiKit.icon("logo", 52))
+	top.add_child(UiKit.label(GameData.data.company.name, 32, "accent"))
+	top.add_child(VSeparator.new())
+	top.add_child(UiKit.label(Loc.text("MAIL_APP"), 26))
+	top.add_child(UiKit.spacer())
+	top.add_child(UiKit.label(Loc.text("HUD_DAY", {"day": int(session.day.id)}), 26))
+	_clock = UiKit.label("", 28, "accent")
+	top.add_child(_clock)
+	_refresh_clock()
+
+	var workspace := UiKit.hbox(0)
+	workspace.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	root.add_child(workspace)
+	var rail := UiKit.panel("document", "border", 18)
+	rail.custom_minimum_size.x = 286
+	workspace.add_child(rail)
+	var nav := UiKit.vbox(12)
+	rail.add_child(nav)
+	reference_panel = ReferencePanel.new()
+	reference_panel.tabs_visible = false
+	reference_panel.setup(session.active_rules, session.day.id)
+	_add_nav(nav, Loc.text("MAIL_INBOX"), "icon_email")
+	for tab in reference_panel.get_tab_count():
+		var icon_name := "icon_directory" if tab == 1 else "icon_rules"
+		_add_nav(nav, reference_panel.get_tab_title(tab), icon_name)
+	nav.add_child(UiKit.spacer())
+	nav.add_child(HSeparator.new())
+	nav.add_child(UiKit.label(Loc.text("MAIL_ACCOUNT"), 22))
+	nav.add_child(UiKit.label(GameData.data.company.domain, 21, "accent"))
+
+	_mail_columns = UiKit.hbox(0)
+	_mail_columns.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	workspace.add_child(_mail_columns)
+	var list_frame := UiKit.panel("panel", "border", 16)
+	list_frame.custom_minimum_size.x = 440
+	_mail_columns.add_child(list_frame)
+	var list_box := UiKit.vbox(14)
+	list_frame.add_child(list_box)
+	list_box.add_child(UiKit.label(Loc.text("MAIL_DAY_FOLDER", {"day": int(session.day.id)}), 26, "accent"))
+	_list = UiKit.vbox(6)
+	_list_scroll = UiKit.scroll(_list)
+	list_box.add_child(_list_scroll)
+
+	var paper := UiKit.panel("paper", "paper_line", 42)
+	paper.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_mail_columns.add_child(paper)
+	var reader := UiKit.vbox(18)
+	paper.add_child(reader)
+	request_view = RequestView.new()
+	_reader_scroll = UiKit.scroll(request_view)
+	reader.add_child(_reader_scroll)
+	reader.add_child(HSeparator.new())
+	_status = UiKit.label("", 23, "muted_ink", true)
+	reader.add_child(_status)
+	_actions = UiKit.hbox(12)
+	reader.add_child(_actions)
+	allow_button = UiKit.decision_button(Loc.text("BUTTON_ALLOW"), "allow")
+	block_button = UiKit.decision_button(Loc.text("BUTTON_BLOCK"), "block")
+	allow_button.pressed.connect(_decide.bind(true))
+	block_button.pressed.connect(_decide.bind(false))
+	_actions.add_child(allow_button)
+	_actions.add_child(block_button)
+	resume_button = UiKit.button(Loc.text("MAIL_RETURN"))
+	resume_button.pressed.connect(_open_current)
+	_actions.add_child(resume_button)
+	reference_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	workspace.add_child(reference_panel)
+	_open_folder(0)
 	session.request_changed.connect(_on_request_changed)
-	session.decision_resolved.connect(_on_decision_resolved)
-	_refresh_status()
-	_set_feedback(Loc.text("FEEDBACK_READY"), "border", "text_dim")
+	session.finished.connect(_on_finished)
+
+
+func _add_nav(nav: VBoxContainer, caption: String, icon_name: String) -> void:
+	var button := UiKit.button(caption, Vector2(0, 68), 23)
+	button.icon = Art.texture(icon_name)
+	button.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	button.add_theme_constant_override("icon_max_width", 30)
+	button.add_theme_constant_override("h_separation", 12)
+	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	button.pressed.connect(_open_folder.bind(nav_buttons.size()))
+	nav_buttons.append(button)
+	nav.add_child(button)
+
+
+func _open_folder(index: int) -> void:
+	_mail_columns.visible = index == 0
+	reference_panel.visible = index > 0
+	if index > 0:
+		reference_panel.current_tab = index - 1
+	for i in nav_buttons.size():
+		nav_buttons[i].add_theme_stylebox_override("normal", Art.box("panel_alt" if i == index else "document", "accent" if i == index else "border", 2, 12))
 
 
 func _process(delta: float) -> void:
-	if session == null or not session.running:
-		return
-	session.tick(delta)
-	_refresh_clock()
-
-
-func _build() -> void:
-	var day_number := int(session.day.get("id", session.day_index + 1))
-	var margin := MarginContainer.new()
-	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	for side in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
-		margin.add_theme_constant_override(side, 24)
-	add_child(margin)
-	var root := UiKit.vbox(16)
-	margin.add_child(root)
-
-	# Barra superior con el estado del turno.
-	var top_frame := UiKit.panel("panel", "border", 14)
-	var top := UiKit.hbox(28)
-	top_frame.add_child(top)
-	root.add_child(top_frame)
-	top.add_child(UiKit.icon("logo", 52))
-	top.add_child(UiKit.label(String(GameData.data.get("company", {}).get("name", "")), 30, "accent"))
-	top.add_child(UiKit.label(Loc.text("HUD_DAY", {"day": day_number}), 28))
-	top.add_child(UiKit.spacer())
-	_queue_label = UiKit.label("", 26)
-	top.add_child(_queue_label)
-	_breaches_label = UiKit.label("", 26)
-	top.add_child(_breaches_label)
-	_money_label = UiKit.label("", 26)
-	top.add_child(_money_label)
-	_time_label = UiKit.label("", 30, "accent")
-	_time_label.custom_minimum_size = Vector2(190, 0)
-	_time_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	top.add_child(_time_label)
-	_time_bar = ProgressBar.new()
-	_time_bar.show_percentage = false
-	_time_bar.custom_minimum_size = Vector2(240, 22)
-	_time_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_time_bar.max_value = session.time_total
-	top.add_child(_time_bar)
-
-	var columns := UiKit.hbox(16)
-	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	root.add_child(columns)
-
-	# Columna izquierda: la solicitud y la decisión.
-	var left := UiKit.vbox(16)
-	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	left.size_flags_stretch_ratio = 1.35
-	columns.add_child(left)
-
-	var request_frame := UiKit.panel("panel", "border", 28)
-	request_frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	left.add_child(request_frame)
-	request_view = RequestView.new()
-	_request_scroll = UiKit.scroll(request_view)
-	request_frame.add_child(_request_scroll)
-
-	_feedback_frame = UiKit.panel("document", "border", 16)
-	_feedback_frame.custom_minimum_size = Vector2(0, 112)
-	_feedback_label = UiKit.label("", 24, "text", true)
-	_feedback_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_feedback_frame.add_child(_feedback_label)
-	left.add_child(_feedback_frame)
-
-	var decisions := UiKit.hbox(16)
-	left.add_child(decisions)
-	allow_button = UiKit.decision_button(Loc.text("BUTTON_ALLOW"), "allow")
-	allow_button.pressed.connect(func() -> void: session.decide(true))
-	decisions.add_child(allow_button)
-	block_button = UiKit.decision_button(Loc.text("BUTTON_BLOCK"), "block")
-	block_button.pressed.connect(func() -> void: session.decide(false))
-	decisions.add_child(block_button)
-
-	# Columna derecha: reglamento, directorio y referencias.
-	reference_panel = ReferencePanel.new()
-	reference_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	reference_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	columns.add_child(reference_panel)
-	reference_panel.setup(session.active_rules, day_number)
-
-
-func _on_request_changed(request: Dictionary) -> void:
-	request_view.show_request(request, session.position + 1, session.queue.size())
-	_request_scroll.scroll_vertical = 0
-	_refresh_status()
-
-
-func _on_decision_resolved(result: Dictionary) -> void:
-	var amount: int = absi(int(result["money_delta"]))
-	var reason := ""
-	if not result["failures"].is_empty():
-		var failure: Dictionary = result["failures"][0]
-		reason = Loc.text(String(failure["reason"]), failure["args"])
-	match String(result["kind"]):
-		"correct":
-			if result["allowed"]:
-				_set_feedback(Loc.text("FEEDBACK_CORRECT_ALLOW", {"amount": amount}), "allow", "text")
-			else:
-				_set_feedback(Loc.text("FEEDBACK_CORRECT_BLOCK", {"amount": amount, "reason": reason}), "allow", "text")
-		"false_block":
-			_set_feedback(Loc.text("FEEDBACK_FALSE_BLOCK", {"amount": amount}), "warning", "warning")
-		"incident":
-			var key := "FEEDBACK_INCIDENT_GRAVE" if result["grave"] else "FEEDBACK_INCIDENT"
-			_set_feedback(Loc.text(key, {"amount": amount, "reason": reason}), "block", "block")
-	_refresh_status()
-
-
-func _set_feedback(text: String, border: String, text_color: String) -> void:
-	_feedback_label.text = text
-	_feedback_label.add_theme_color_override("font_color", Art.color(text_color))
-	_feedback_frame.add_theme_stylebox_override("panel", Art.box("document", border, 2, 10, 16))
-
-
-func _refresh_status() -> void:
-	_queue_label.text = Loc.text("HUD_QUEUE", {"count": session.remaining()})
-	_breaches_label.text = Loc.text("HUD_BREACHES", {"count": session.grave_breaches, "limit": session.grave_limit()})
-	_breaches_label.add_theme_color_override("font_color", Art.color("block" if session.grave_breaches > 0 else "text"))
-	_money_label.text = Loc.text("HUD_MONEY", {"money": session.money})
-	_refresh_clock()
+	if session.running:
+		session.tick(delta)
+		_refresh_clock()
 
 
 func _refresh_clock() -> void:
-	_time_label.text = Loc.text("HUD_TIME", {"time": TimeTools.format_clock(session.time_left)})
-	_time_label.add_theme_color_override("font_color", Art.color("block" if session.time_left <= LOW_TIME_SECONDS else "accent"))
-	_time_bar.value = session.time_left
+	if session.ended:
+		_clock.text = Loc.text("MAIL_CLOSED")
+	else:
+		_clock.text = Loc.text("HUD_TIME", {"time": TimeTools.format_clock(session.time_left)})
+
+
+func _decide(allow: bool) -> void:
+	if session.running and _selected == session.position:
+		_status.text = Loc.text("MAIL_RECEIPT")
+		session.decide(allow)
+
+
+func _on_request_changed(_request: Dictionary) -> void:
+	_open_current()
+
+
+func _open_current() -> void:
+	_refresh_list()
+	_show_message(-1 if session.ended else session.position)
+	_open_folder(0)
+	_reveal_current()
+
+
+func _reveal_current() -> void:
+	var index := 0 if session.ended else int(session.position)
+	var row := message_buttons[index]
+	var tree := get_tree()
+	await tree.process_frame
+	await tree.process_frame
+	if is_instance_valid(row) and row.is_inside_tree():
+		if index == 0:
+			_list_scroll.scroll_vertical = 0
+		else:
+			_list_scroll.ensure_control_visible(row)
+
+
+func _on_finished(result: Dictionary) -> void:
+	summary = result
+	screen_id = "summary"
+	var keys: Array = session.config.bell_letters[result.assessment].pick_random()
+	var boss: Dictionary = GameData.data.employees[GameData.data.company.supervisor_id]
+	_bell = {"type": "email", "fields": {"subject": keys[0], "body": keys[1],
+		"sender_name": boss.name, "sender_address": boss.email}}
+	_refresh_clock()
+	_open_current()
+
+
+func _show_message(index: int) -> void:
+	_selected = index
+	_reader_scroll.scroll_vertical = 0
+	var request: Dictionary = _bell if index == -1 else session.queue[index]
+	request_view.show_request(request, index + 1, session.queue.size())
+	if index == -1:
+		request_view.add_child(UiKit.label(Loc.text("MAIL_SIGNATURE", {"name": request.fields.sender_name}), 25, "ink", true))
+	_refresh_actions()
+	for row in message_buttons:
+		var selected: bool = row.get_meta("index") == index
+		row.add_theme_stylebox_override("normal", Art.box("panel_alt" if selected else "document", "accent" if selected else "border", 2, 0))
+
+
+func _refresh_actions() -> void:
+	var current: bool = session.running and _selected == session.position
+	allow_button.visible = current
+	block_button.visible = current
+	resume_button.visible = not current and not session.ended
+	if session.ended and retry_button == null:
+		if summary.has_next_day:
+			next_button = UiKit.button(Loc.text("SUMMARY_NEXT_DAY", {"day": int(session.day.id) + 1}))
+			next_button.pressed.connect(func() -> void: next_requested.emit())
+			_actions.add_child(next_button)
+		retry_button = UiKit.button(Loc.text("SUMMARY_RETRY"))
+		retry_button.pressed.connect(func() -> void: retry_requested.emit())
+		_actions.add_child(retry_button)
+		menu_button = UiKit.button(Loc.text("SUMMARY_MENU"))
+		menu_button.pressed.connect(func() -> void: menu_requested.emit())
+		_actions.add_child(menu_button)
+	_status.visible = not session.ended and not _status.text.is_empty()
+
+
+func _refresh_list() -> void:
+	UiKit.clear(_list)
+	message_buttons.clear()
+	if session.ended:
+		_add_row(-1, _bell, "MAIL_END_NOTE")
+	var count: int = session.position if session.ended else session.queue.size()
+	for i in count:
+		var state := "MAIL_WAITING"
+		if i < session.position:
+			state = "MAIL_FILED"
+		elif i == session.position:
+			state = "MAIL_OPEN"
+		_add_row(i, session.queue[i], state)
+
+
+func _add_row(index: int, request: Dictionary, state: String) -> void:
+	var fields: Dictionary = request.fields
+	var info: Dictionary = GameData.data.request_types[request.type]
+	var row := UiKit.button("", Vector2(0, 0))
+	var pad := UiKit.vbox(3)
+	pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sender := UiKit.label(Loc.text(str(fields.get("sender_name", fields.get("employee_name", info.title)))), 24, "text", true)
+	pad.add_child(sender)
+	pad.add_child(UiKit.label(Loc.text(str(fields.get("subject", info.title))), 21, "text_dim", true))
+	pad.add_child(UiKit.label(Loc.text(state), 18, "accent"))
+	var frame := MarginContainer.new()
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for side in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
+		frame.add_theme_constant_override(side, 12)
+	frame.add_child(pad)
+	var item := PanelContainer.new()
+	item.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+	item.add_child(row)
+	item.add_child(frame)
+	row.set_meta("index", index)
+	row.pressed.connect(_show_message.bind(index))
+	row.accessibility_name = sender.text + " " + Loc.text(str(fields.get("subject", info.title)))
+	message_buttons.append(row)
+	_list.add_child(item)

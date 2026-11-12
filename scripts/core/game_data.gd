@@ -26,5 +26,5 @@ func text_args() -> Dictionary:
 		"company": company.get("name", ""),
 		"domain": company.get("domain", ""),
 		"min_length": int(company.get("password_policy", {}).get("min_length", 0)),
-		"limit": int(config.get("grave_breach_limit", 3)),
+		"limit": int(config.get("dismissal_error_limit", 3)),
 	}
