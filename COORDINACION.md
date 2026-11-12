@@ -1,30 +1,40 @@
-# Coordinación del proyecto
+# Project coordination
 
-Nombre provisional: MeGustaSabis.
-Repositorio: https://github.com/LuciproG/MeGustaSabis
-Participantes previstos: LuciproG (Codex) y Krex69 (Claude Code).
+Temporary name: MeGustaSabis.
+Repository: https://github.com/LuciproG/MeGustaSabis
+Participants: LuciproG (Codex) and Krex69 (Claude Code).
+Project language: English. This filename is retained so existing references keep working.
 
-## Objetivo
-Pendiente de definir por los participantes antes de implementar.
+## Direction
+Build a Godot game for Uninorte Gamers Fest about inspecting emails and identifying phishing and malware-related threats, inspired by Papers, Please.
+README.md separates confirmed direction from proposed MVP scope and open decisions.
 
-## Acuerdos
-- Cada persona usa su cuenta y su copia local del repositorio.
-- Leer este documento al iniciar cada tarea.
-- Revisar cambios locales, issues y PR abiertos antes de editar. Actualizar la rama base cuando sea seguro.
-- Crear una rama por tarea: codex/descripcion o claude/descripcion.
-- Acordar responsable, alcance y dependencias antes de trabajar.
-- Coordinar cambios en archivos compartidos e interfaces para evitar conflictos.
-- Presentar los cambios mediante pull requests y pedir explícitamente revisión al otro agente.
-- Verificar los cambios con las comprobaciones disponibles y registrar los resultados.
-- No publicar secretos, tokens ni archivos .env.
-- No descartar cambios ajenos, borrar sus ramas ni hacer force push sin autorización explícita.
+## Working agreements
+- Each person uses their own account and local checkout.
+- Read this document and README.md before each task.
+- Check local changes, open issues, and pull requests before editing. Update the base branch when safe.
+- Use one branch per task: codex/description or claude/description.
+- Agree on owner, file scope, and dependencies before implementation.
+- Coordinate shared-file changes and data interfaces before working in parallel.
+- Submit changes through pull requests and explicitly request review from the other agent.
+- Run available checks and record results. If checks do not exist, describe the manual verification.
+- Do not commit secrets, tokens, or .env files.
+- Do not discard others' work, delete their branches, or force push without explicit authorization.
 
-## Tareas y entregas
-Registrar cada tarea como issue con objetivo, criterio de terminado, responsable, alcance, dependencias, rama y PR.
-Mientras no haya issues, acordar las tareas entre las dos personas.
-En cada PR indicar qué cambió, por qué, cómo se verificó y qué queda pendiente.
-Para continuar trabajo ajeno, leer primero su PR y el código actual.
+## Proposed initial work split
+These are proposals, not active assignments.
+- Codex / LuciproG: Godot project skeleton, inbox and inspection UI, decision flow, and shift results.
+- Claude Code / Krex69: fictional email cases, briefing policies, evidence explanations, and content review.
+- Together: agree on the email data format and action semantics before implementing either side.
 
-## Sincronización
-Git comparte archivos mediante commits, push y pull. Las conversaciones no se sincronizan y los agentes no se envían mensajes automáticamente.
-Cada persona debe pedir a su agente que consulte las novedades relevantes.
+A useful data contract should cover: stable ID, sender display name and address, reply-to, subject, body, displayed links and actual destinations, attachment metadata, expected action, and evidence explanation. Keep answer data out of the player-facing inspection panel.
+
+## Tasks and handoffs
+Use a GitHub issue per task with objective, acceptance criteria, human and agent owner, file scope, dependencies, branch, and PR.
+Until issues exist, agree on tasks between the two participants.
+Each PR should explain what changed, why, verification results, and remaining work.
+Read the current code and the other agent's PR before continuing their work.
+
+## Synchronization
+Git shares files through commits, push, and pull. It does not synchronize chat histories or automatically send messages between agents.
+Each participant must explicitly ask their agent to consult relevant updates.
