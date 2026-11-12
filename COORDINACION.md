@@ -3,6 +3,8 @@
 Temporary name: MeGustaSabis.
 Repository: https://github.com/LuciproG/MeGustaSabis
 Participants: LuciproG (Codex) and Krex69 (Claude Code).
+Engine: Godot 4.7.2.
+Submission deadline: November 26, 2026; submission time and timezone remain to be confirmed.
 Project language: English. This filename is retained so existing references keep working.
 
 ## Direction
