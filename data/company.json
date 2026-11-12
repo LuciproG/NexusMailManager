@@ -1,6 +1,6 @@
 {
   "name": "NEXUS Administrative Group",
-  "domain": "nexus.asg.com",
+  "domain": "nexus-asg.com",
   "supervisor_id": "NX-1011",
   "password_policy": {
     "min_length": 12,

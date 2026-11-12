@@ -137,7 +137,7 @@ func _check_letter(expected: String) -> void:
 	for pair in GameData.data.config.bell_letters[expected]:
 		if visible_text.has(Loc.text(pair[0])) and visible_text.has(Loc.text(pair[1])):
 			matches_letter = true
-	if not matches_letter or not visible_text.has("jose.bell@nexus.asg.com"):
+	if not matches_letter or not visible_text.has("jose.bell@nexus-asg.com"):
 		_fail("No se leyó la carta correspondiente al desempeño: " + expected)
 
 
