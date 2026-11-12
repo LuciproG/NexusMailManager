@@ -1,36 +1,41 @@
 # MeGustaSabis
 
-Temporary project name.
+Nombre provisional del proyecto.
 
-A Godot game for Uninorte Gamers Fest, built around the event's cybersecurity theme. Inspired by the inspection and decision-making loop of Papers, Please, players read emails and identify phishing attempts and other malware-related threats.
+Juego en Godot para Uninorte Gamers Fest, centrado en la temática de ciberseguridad. Inspirado en las mecánicas de inspección y toma de decisiones de Papers, Please, con identidad visual y contenido originales. El jugador examina correos para detectar suplantación de identidad y amenazas relacionadas con programas maliciosos.
 
-## Confirmed direction
-- Engine: Godot 4.7.2.
-- Project language: English.
-- Submission deadline: November 26, 2026 (submission time and timezone to be confirmed).
-- Main activity: inspect emails, evaluate evidence, and decide how to handle them.
-- Team: LuciproG using Codex and Krex69 using Claude Code.
+## Dirección confirmada
+- Motor: Godot 4.7.2.
+- Idioma del proyecto y del juego: español.
+- Entrega: 26 de noviembre de 2026; hora y zona horaria por confirmar.
+- Actividad principal: inspeccionar correos, evaluar indicios y decidir cómo manejarlos.
+- Equipo: LuciproG con Codex y Krex69 con Claude Code.
+- Acceso a Fable 5.2 disponible hasta el 16 de noviembre de 2026.
+- Pendiente: recibir y revisar el encargo actualizado para Fable antes de fijar el alcance de implementación.
 
-## Proposed first playable version
-The player works through one short shift as an email security analyst.
-1. Read a policy briefing and open the inbox.
-2. Inspect a message's sender, reply-to address, body, actual link destinations, and attachment metadata.
-3. Choose Deliver, Quarantine, or Escalate.
-4. Receive feedback explaining the evidence and policy behind the expected decision.
-5. Finish the shift with a results summary.
+## Propuesta de primera versión jugable
+El jugador completa un turno breve como analista de seguridad de correo.
+1. Lee las políticas del turno y abre la bandeja de entrada.
+2. Inspecciona remitente, dirección de respuesta, cuerpo, destinos reales de enlaces y metadatos de archivos adjuntos.
+3. Decide entre entregar, poner en cuarentena o escalar.
+4. Recibe una explicación de los indicios y la política que justifican la decisión.
+5. Termina el turno con un resumen de resultados.
 
-Start with one desktop screen and 8–10 handcrafted emails: legitimate messages, credential phishing, suspicious attachments, and an ambiguous case suitable for escalation. Threats may overlap: a phishing email can also carry a malicious attachment.
+Comenzar con una pantalla de escritorio y entre 8 y 10 correos escritos a mano: mensajes legítimos, robo de credenciales, adjuntos sospechosos y un caso ambiguo que justifique escalar. Las amenazas pueden combinarse.
 
-All messages and attachments are fictional game data. Links and attachments are simulated inspection elements.
+Los mensajes y adjuntos son datos ficticios del juego. Los enlaces y archivos se simulan.
 
-## Proposed scope boundaries
-Defer real inbox integration, networking, procedural generation, complex progression, and multiple shifts until the core loop works.
+## Límites propuestos
+Posponer integración con correo real, funciones de red, generación procedural, progresión compleja y múltiples turnos hasta que funcione el ciclo principal.
 
-## Open decisions
-- Scripting language.
-- Submission time, timezone, and target platform.
-- Visual style and tone.
-- Final title and division of implementation work.
+El encargo anterior de Fable proponía otros tipos de solicitudes, tres días iniciales y decisiones de permitir o bloquear. Es una alternativa pendiente de revisión; no reemplaza automáticamente esta propuesta.
 
-## Collaboration
-Read [COORDINACION.md](COORDINACION.md) for the workflow. Each agent has its own entry point: AGENTS.md for Codex and CLAUDE.md for Claude Code.
+## Decisiones pendientes
+- Encargo revisado de Fable y alcance definitivo.
+- Lenguaje de programación.
+- Hora de entrega, zona horaria y plataforma objetivo.
+- Estilo visual y tono.
+- Título definitivo y distribución del trabajo.
+
+## Colaboración
+Consulta [COORDINACION.md](COORDINACION.md). AGENTS.md contiene las instrucciones de Codex y CLAUDE.md las de Claude Code.
