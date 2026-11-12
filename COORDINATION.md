@@ -8,9 +8,7 @@ Presentación: 26 de noviembre de 2026; hora y zona horaria por confirmar.
 Acceso a Fable 5.2: hasta el 16 de noviembre de 2026.
 
 ## Fuente de requisitos
-[FABLE_PROMPT.md](FABLE_PROMPT.md) contiene el encargo revisado del usuario y tiene prioridad sobre resúmenes y propuestas anteriores del repositorio.
-No modificar el encargo para adaptarlo a propuestas anteriores; actualizar los otros documentos si hay discordancias.
-La actualización documental no significa que el juego ya esté implementado.
+[FABLE_PROMPT.md](FABLE_PROMPT.md) conserva el encargo inicial. El encargo de actualización del 12 de noviembre de 2026 sustituye sus requisitos sobre empresa, interfaz, señales durante el turno y condición de despido. El resto del alcance sigue vigente.
 
 ## Idioma
 - Texto del juego, datos JSON, comentarios, documentación y mensajes de commit en español.
@@ -18,17 +16,17 @@ La actualización documental no significa que el juego ya esté implementado.
 - Mantener las API y palabras reservadas del motor.
 - Todo el texto visible para el jugador debe centralizarse en un solo archivo de traducción en español, preparado para añadir inglés.
 
-## Alcance aprobado para Fable
+## Alcance jugable
 Implementar el motor completo y los Días 1 a 3, con reglas acumulativas: dominio del remitente, política de contraseñas con medidor de entropía, y ubicación y hora del inicio de sesión.
 El concepto admite correos, inicios de sesión, descargas, memorias USB y llamadas.
 Preparar la estructura para que los Días 4 a 7 sean principalmente datos, según el encargo.
 Las únicas decisiones de inspección son PERMITIR y BLOQUEAR.
-Cada turno dura unos tres minutos e incluye briefing, cola, documentos, reglamento, directorio, penalizaciones y resumen. Tres brechas graves en un día provocan el fin del juego.
+Cada turno dura unos tres minutos e incluye briefing, cola, documentos, reglamento, directorio, registro interno de consecuencias y correo de cierre. Tres decisiones erróneas de cualquier tipo implican despido al cierre, por cola agotada o por tiempo.
 
 ## Arquitectura y verificación
 Datos de días, reglas, solicitudes y empleados en JSON bajo res://data/.
 Cada regla tiene un validador separado con interfaz clara.
-Arte reemplazable por nombre bajo res://art/, con estilo provisional de consola oscura.
+Arte reemplazable por nombre bajo res://art/, con logotipo e iconos pixelados, navegación oscura y panel de lectura claro.
 Interfaz para mouse a 1920x1080, adaptable a resoluciones menores.
 Pruebas válidas e inválidas por validador. Ejecutar Godot y pruebas sin interfaz si el entorno lo permite; informar las comprobaciones realmente realizadas y las limitaciones.
 Todos los días implementados deben poder completarse sin bloqueos.
@@ -41,7 +39,7 @@ Documentar decisiones y problemas conocidos.
 - Revisar cambios locales, incidencias y solicitudes de cambios; actualizar la base cuando sea seguro.
 - Usar una rama por tarea con descripción en inglés: codex/task-name o claude/task-name.
 - Coordinar responsable, archivos e interfaces antes de editar en paralelo.
-- La construcción de la base se destina a Fable según el encargo. Acordar las tareas complementarias de Codex y Claude para evitar cambios simultáneos en los mismos archivos.
+- La base jugable está en la solicitud #1 de Krex69. Coordinar las revisiones posteriores en ramas separadas.
 - Presentar cambios mediante solicitudes de cambios y pedir revisión explícita.
 - Registrar objetivo, criterios de aceptación, responsable, dependencias, rama, cambios, verificaciones y pendientes.
 - No publicar secretos ni descartar trabajo ajeno, borrar sus ramas o forzar actualizaciones sin autorización.
@@ -50,3 +48,14 @@ Documentar decisiones y problemas conocidos.
 ## Sincronización
 Git comparte archivos mediante commits y publicación y descarga de cambios. No sincroniza conversaciones ni transmite mensajes automáticamente entre agentes.
 Cada persona debe pedir a su agente que consulte las novedades.
+
+
+## Entrega del cliente de correo de NEXUS · 12 de noviembre de 2026
+
+- Responsable de la actualización: LuciproG con Codex. Rama `codex/nexus-mailroom`, creada desde `claude/game-base` en `7c17652`. Al iniciar la tarea, la base todavía estaba pendiente de integración en `main` y no había incidencias abiertas.
+- Archivos compartidos: interfaz, sesión del turno, directorio, días, configuración, arte, traducción y pruebas. Los validadores conservan su interfaz. Los identificadores históricos de empleados mantienen la relación entre solicitudes y directorio.
+- El correo de Bell se abre en la misma bandeja. Las decisiones anteriores se pueden consultar como correspondencia tramitada. El reloj y los datos de inspección siguen accesibles durante el turno. Solo la carta de cierre comunica el desempeño.
+- Se comprobaron ambos tipos de error, permanencia del despido, bloqueo de avance, reintento, cierre por cola y por tiempo, las seis variantes de texto y la clasificación de los mensajes del dominio oficial y de las imitaciones.
+- Godot 4.7.2 pasó 804 comprobaciones. El recorrido completó los tres días con clics y pasó tanto sin ventana como con renderizado a 1280×720 y 1920×1080. Capturas seleccionadas en `docs/screenshots/`.
+- La copia que usan `play.cmd` y `editor.cmd` queda en la rama de la tarea. `update.cmd` ejecuta `git pull --ff-only` sobre su rama de seguimiento. La solicitud se dirige a `main` y conserva los commits de la base para revisión conjunta con la #1.
+- Pendientes de producto: prueba de ritmo con jugadores, exportación independiente y contenido de los Días 4 a 7.
