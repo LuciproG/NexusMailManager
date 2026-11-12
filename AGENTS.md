@@ -1,7 +1,10 @@
-# Instructions for Codex
+# Instrucciones para Codex
 
-Use English for project documentation, code identifiers, comments, and player-facing text.
-Read COORDINACION.md and README.md before starting work.
-Check the current repository, local changes, issues, and pull requests before editing.
-Preserve other contributors' work and communicate overlapping scope.
-Treat the MVP and work split as proposals until the participants agree.
+El idioma del proyecto es español: documentación, comentarios, contenido y textos visibles del juego.
+Usa español para los identificadores propios cuando sea compatible con las convenciones del motor. Conserva los nombres de API de Godot, palabras reservadas y nombres técnicos necesarios.
+Centraliza los textos del juego mediante claves de localización para permitir otros idiomas posteriormente.
+Lee COORDINACION.md y README.md antes de comenzar.
+Revisa el repositorio, los cambios locales, las incidencias y las solicitudes de cambios antes de editar.
+Preserva el trabajo de los demás y comunica cualquier superposición de alcance.
+El alcance y la distribución de trabajo siguen siendo propuestas hasta que el equipo los acuerde.
+El equipo enviará una versión revisada del encargo para Fable; no la des por aprobada ni implementes el encargo anterior por haberlo leído en la conversación.
