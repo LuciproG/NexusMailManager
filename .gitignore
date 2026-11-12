@@ -1,0 +1,13 @@
+# Caché e importaciones generadas por Godot
+.godot/
+*.translation
+
+# Exportaciones
+export_presets.cfg
+build/
+*.pck
+*.exe
+
+# Sistema
+.DS_Store
+Thumbs.db
