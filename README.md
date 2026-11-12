@@ -5,8 +5,9 @@ Temporary project name.
 A Godot game for Uninorte Gamers Fest, built around the event's cybersecurity theme. Inspired by the inspection and decision-making loop of Papers, Please, players read emails and identify phishing attempts and other malware-related threats.
 
 ## Confirmed direction
-- Engine: Godot; exact version is still to be agreed.
+- Engine: Godot 4.7.2.
 - Project language: English.
+- Submission deadline: November 26, 2026 (submission time and timezone to be confirmed).
 - Main activity: inspect emails, evaluate evidence, and decide how to handle them.
 - Team: LuciproG using Codex and Krex69 using Claude Code.
 
@@ -26,8 +27,8 @@ All messages and attachments are fictional game data. Links and attachments are 
 Defer real inbox integration, networking, procedural generation, complex progression, and multiple shifts until the core loop works.
 
 ## Open decisions
-- Godot version and scripting language.
-- Event deadline and target platform.
+- Scripting language.
+- Submission time, timezone, and target platform.
 - Visual style and tone.
 - Final title and division of implementation work.
 
