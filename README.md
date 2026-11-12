@@ -1,41 +1,41 @@
 # MeGustaSabis
 
-Nombre provisional del proyecto.
+Nombre provisional. Juego de inspección sobre ciberseguridad para Uninorte Gamers Fest, con presentación el 26 de noviembre de 2026. Inspirado únicamente en la mecánica de Papers, Please; arte, nombre e interfaz originales.
 
-Juego en Godot para Uninorte Gamers Fest, centrado en la temática de ciberseguridad. Inspirado en las mecánicas de inspección y toma de decisiones de Papers, Please, con identidad visual y contenido originales. El jugador examina correos para detectar suplantación de identidad y amenazas relacionadas con programas maliciosos.
+## Estado
+El repositorio contiene la documentación inicial. La base jugable se construirá con el encargo de [Fable](FABLE_PROMPT.md), que es la fuente de requisitos y prevalece sobre propuestas anteriores.
 
-## Dirección confirmada
-- Motor: Godot 4.7.2.
-- Idioma del proyecto y del juego: español.
-- Entrega: 26 de noviembre de 2026; hora y zona horaria por confirmar.
-- Actividad principal: inspeccionar correos, evaluar indicios y decidir cómo manejarlos.
-- Equipo: LuciproG con Codex y Krex69 con Claude Code.
-- Acceso a Fable 5.2 disponible hasta el 16 de noviembre de 2026.
-- Pendiente: recibir y revisar el encargo actualizado para Fable antes de fijar el alcance de implementación.
+## Concepto y ciclo
+El jugador es analista en la puerta de entrada digital de una empresa ficticia. Inspecciona solicitudes una por una y decide PERMITIR o BLOQUEAR.
+El concepto incluye correos, inicios de sesión, descargas, memorias USB y llamadas.
+Cada día comienza con un briefing. El turno dura unos tres minutos; se consultan documentos, reglamento y directorio.
+Los aciertos dan puntos. Permitir por error causa incidentes y penalizaciones crecientes; tres brechas graves en un día provocan el fin del juego. Bloquear por error penaliza la productividad.
+El resumen muestra aciertos, errores, dinero y consecuencias. Todo es una simulación ficticia.
 
-## Propuesta de primera versión jugable
-El jugador completa un turno breve como analista de seguridad de correo.
-1. Lee las políticas del turno y abre la bandeja de entrada.
-2. Inspecciona remitente, dirección de respuesta, cuerpo, destinos reales de enlaces y metadatos de archivos adjuntos.
-3. Decide entre entregar, poner en cuarentena o escalar.
-4. Recibe una explicación de los indicios y la política que justifican la decisión.
-5. Termina el turno con un resumen de resultados.
+## Alcance de la primera sesión
+Motor completo y Días 1 a 3, conservando las reglas anteriores:
+1. Dominio del remitente exactamente igual al de la empresa.
+2. Política de contraseñas nuevas y medidor de entropía.
+3. Ubicación y hora del inicio de sesión según el perfil del empleado.
 
-Comenzar con una pantalla de escritorio y entre 8 y 10 correos escritos a mano: mensajes legítimos, robo de credenciales, adjuntos sospechosos y un caso ambiguo que justifique escalar. Las amenazas pueden combinarse.
+Preparar los Días 4 a 7 para que sean principalmente datos: hash de software aprobado, certificados, coincidencia de código 2FA con el panel del dispositivo y verificación de llamadas mediante el directorio. Los requisitos completos están en FABLE_PROMPT.md.
 
-Los mensajes y adjuntos son datos ficticios del juego. Los enlaces y archivos se simulan.
+## Tecnología y convenciones
+- Godot 4; versión acordada por el equipo: 4.7.2.
+- Texto del juego, datos JSON, comentarios, README y mensajes de commit en español.
+- Variables, funciones, clases y archivos con nombres en inglés.
+- Días, reglas, solicitudes y empleados en JSON bajo res://data/.
+- Un validador separado por regla, con interfaz clara.
+- Un solo archivo de traducción para todo texto visible, inicialmente en español.
+- Arte provisional de consola oscura, reemplazable por nombre bajo res://art/.
+- Resolución de referencia 1920x1080, adaptable a tamaños menores; solo mouse.
 
-## Límites propuestos
-Posponer integración con correo real, funciones de red, generación procedural, progresión compleja y múltiples turnos hasta que funcione el ciclo principal.
+## Pruebas y entregables
+Pruebas automáticas con casos válidos e inválidos por validador. Ejecutar el proyecto y las pruebas sin interfaz si el entorno lo permite y corregir errores.
+Cada día implementado debe ser jugable de principio a fin.
+La implementación debe completar este README con instrucciones reales de ejecución, estructura de carpetas y pasos para añadir solicitudes, empleados y días en JSON.
+Entregar commits claros, decisiones tomadas y problemas conocidos.
 
-El encargo anterior de Fable proponía otros tipos de solicitudes, tres días iniciales y decisiones de permitir o bloquear. Es una alternativa pendiente de revisión; no reemplaza automáticamente esta propuesta.
-
-## Decisiones pendientes
-- Encargo revisado de Fable y alcance definitivo.
-- Lenguaje de programación.
-- Hora de entrega, zona horaria y plataforma objetivo.
-- Estilo visual y tono.
-- Título definitivo y distribución del trabajo.
-
-## Colaboración
-Consulta [COORDINACION.md](COORDINACION.md). AGENTS.md contiene las instrucciones de Codex y CLAUDE.md las de Claude Code.
+## Equipo y coordinación
+LuciproG utiliza Codex y Krex69 utiliza Claude Code. El acceso a Fable 5.2 está disponible hasta el 16 de noviembre de 2026.
+Consultar [COORDINATION.md](COORDINATION.md), AGENTS.md y CLAUDE.md antes de trabajar. La distribución de tareas complementarias y la plataforma de entrega quedan por acordar.
