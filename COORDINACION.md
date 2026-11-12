@@ -1,42 +1,47 @@
-# Project coordination
+# Coordinación del proyecto
 
-Temporary name: MeGustaSabis.
-Repository: https://github.com/LuciproG/MeGustaSabis
-Participants: LuciproG (Codex) and Krex69 (Claude Code).
-Engine: Godot 4.7.2.
-Submission deadline: November 26, 2026; submission time and timezone remain to be confirmed.
-Project language: English. This filename is retained so existing references keep working.
+Nombre provisional: MeGustaSabis.
+Repositorio: https://github.com/LuciproG/MeGustaSabis
+Participantes: LuciproG (Codex) y Krex69 (Claude Code).
+Motor: Godot 4.7.2.
+Entrega: 26 de noviembre de 2026; hora y zona horaria por confirmar.
+Idioma del proyecto: español.
+Acceso a Fable 5.2: hasta el 16 de noviembre de 2026.
 
-## Direction
-Build a Godot game for Uninorte Gamers Fest about inspecting emails and identifying phishing and malware-related threats, inspired by Papers, Please.
-README.md separates confirmed direction from proposed MVP scope and open decisions.
+## Dirección
+Crear un juego para Uninorte Gamers Fest sobre inspección de correos e identificación de suplantación de identidad y amenazas relacionadas con programas maliciosos, inspirado en Papers, Please.
+README.md distingue los acuerdos de las propuestas y las decisiones pendientes.
+El equipo enviará un encargo revisado para Fable. Esperar ese documento antes de fijar su alcance; el encargo anterior no es una orden de implementación.
 
-## Working agreements
-- Each person uses their own account and local checkout.
-- Read this document and README.md before each task.
-- Check local changes, open issues, and pull requests before editing. Update the base branch when safe.
-- Use one branch per task: codex/description or claude/description.
-- Agree on owner, file scope, and dependencies before implementation.
-- Coordinate shared-file changes and data interfaces before working in parallel.
-- Submit changes through pull requests and explicitly request review from the other agent.
-- Run available checks and record results. If checks do not exist, describe the manual verification.
-- Do not commit secrets, tokens, or .env files.
-- Do not discard others' work, delete their branches, or force push without explicit authorization.
+## Acuerdos de trabajo
+- Usar español en documentación, comentarios, contenido y textos del juego.
+- Mantener los nombres de API, palabras reservadas y nombres técnicos necesarios; usar identificadores propios en español cuando corresponda.
+- Centralizar los textos del juego mediante claves de localización.
+- Cada persona usa su cuenta y su copia local del repositorio.
+- Leer este documento y README.md antes de cada tarea.
+- Revisar cambios locales, incidencias y solicitudes de cambios abiertas antes de editar. Actualizar la rama base cuando sea seguro.
+- Usar una rama por tarea: codex/descripcion o claude/descripcion.
+- Acordar responsable, archivos y dependencias antes de implementar.
+- Coordinar cambios en archivos compartidos e interfaces antes de trabajar en paralelo.
+- Presentar cambios mediante solicitudes de cambios y pedir revisión explícita al otro agente.
+- Ejecutar las comprobaciones disponibles y registrar sus resultados. Si no existen, describir la verificación manual.
+- No publicar secretos, credenciales ni archivos .env.
+- No descartar trabajo ajeno, borrar sus ramas ni forzar actualizaciones sin autorización explícita.
 
-## Proposed initial work split
-These are proposals, not active assignments.
-- Codex / LuciproG: Godot project skeleton, inbox and inspection UI, decision flow, and shift results.
-- Claude Code / Krex69: fictional email cases, briefing policies, evidence explanations, and content review.
-- Together: agree on the email data format and action semantics before implementing either side.
+## Distribución inicial propuesta
+Estas propuestas no son asignaciones activas y se revisarán con el encargo de Fable.
+- Codex / LuciproG: estructura de Godot, bandeja de entrada, interfaz de inspección, decisiones y resultados.
+- Claude Code / Krex69: correos ficticios, políticas, explicaciones y revisión del contenido.
+- En conjunto: acordar el formato de datos y el significado de cada acción antes de implementar.
 
-A useful data contract should cover: stable ID, sender display name and address, reply-to, subject, body, displayed links and actual destinations, attachment metadata, expected action, and evidence explanation. Keep answer data out of the player-facing inspection panel.
+El contrato de datos debería incluir identificador estable, nombre y dirección del remitente, dirección de respuesta, asunto, cuerpo, enlaces visibles y destinos reales, metadatos de adjuntos, acción esperada y explicación de los indicios. No mostrar las respuestas en el panel de inspección.
 
-## Tasks and handoffs
-Use a GitHub issue per task with objective, acceptance criteria, human and agent owner, file scope, dependencies, branch, and PR.
-Until issues exist, agree on tasks between the two participants.
-Each PR should explain what changed, why, verification results, and remaining work.
-Read the current code and the other agent's PR before continuing their work.
+## Tareas y entregas
+Registrar cada tarea como incidencia de GitHub: objetivo, criterios de aceptación, responsable humano y agente, archivos, dependencias, rama y solicitud de cambios.
+Mientras no haya incidencias, acordar las tareas entre las dos personas.
+Cada solicitud de cambios debe indicar qué cambió, por qué, verificaciones y pendientes.
+Leer el código actual y los cambios del otro agente antes de continuar su trabajo.
 
-## Synchronization
-Git shares files through commits, push, and pull. It does not synchronize chat histories or automatically send messages between agents.
-Each participant must explicitly ask their agent to consult relevant updates.
+## Sincronización
+Git comparte archivos mediante confirmaciones, publicación y descarga de cambios. No sincroniza conversaciones ni transmite mensajes automáticamente entre agentes.
+Cada participante debe pedir explícitamente a su agente que consulte las novedades relevantes.
