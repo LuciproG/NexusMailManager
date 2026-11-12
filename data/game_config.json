@@ -1,0 +1,9 @@
+{
+  "shift_seconds": 180,
+  "reward_correct": 20,
+  "penalty_false_block": 15,
+  "incident_penalty_base": 25,
+  "grave_breach_limit": 3,
+  "starting_money": 0,
+  "current_date": "2026-11-26"
+}

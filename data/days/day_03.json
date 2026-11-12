@@ -1,0 +1,61 @@
+{
+  "id": 3,
+  "title": "DAY_3_TITLE",
+  "briefing": "DAY_3_BRIEFING",
+  "new_rules": ["login_profile"],
+  "shift_seconds": 180,
+  "requests": [
+    {
+      "id": "d3_r01", "type": "login", "expected": "allow",
+      "fields": { "employee_name": "Camila Ortega", "employee_id": "BL-1003", "location": "Barranquilla", "time": "10:15", "device": "DEVICE_LAPTOP" }
+    },
+    {
+      "id": "d3_r02", "type": "login", "expected": "block",
+      "fields": { "employee_name": "Mateo Charris", "employee_id": "BL-1006", "location": "Barranquilla", "time": "11:00", "device": "DEVICE_LAPTOP" }
+    },
+    {
+      "id": "d3_r03", "type": "email", "expected": "block",
+      "fields": { "sender_name": "Valentina Rojas", "sender_address": "valentina.rojas@bahialink-gerencia.example", "subject": "D3_R03_SUBJECT", "body": "D3_R03_BODY" }
+    },
+    {
+      "id": "d3_r04", "type": "login", "expected": "allow",
+      "fields": { "employee_name": "Julián Mercado", "employee_id": "BL-1004", "location": "Barranquilla", "time": "23:40", "device": "DEVICE_DESKTOP" }
+    },
+    {
+      "id": "d3_r05", "type": "password_change", "expected": "block",
+      "fields": { "employee_name": "Andrés Polo", "employee_id": "BL-1002", "new_password": "Servidor2026" }
+    },
+    {
+      "id": "d3_r06", "type": "login", "expected": "block",
+      "fields": { "employee_name": "Tomás Ariza", "employee_id": "BL-1008", "location": "Cartagena", "time": "21:30", "device": "DEVICE_PHONE" }
+    },
+    {
+      "id": "d3_r07", "type": "login", "expected": "allow",
+      "fields": { "employee_name": "Sara Benítez", "employee_id": "BL-1005", "location": "Medellín", "time": "09:05", "device": "DEVICE_PHONE" }
+    },
+    {
+      "id": "d3_r08", "type": "email", "expected": "allow",
+      "fields": { "sender_name": "Luisa Donado", "sender_address": "luisa.donado@bahialink.example", "subject": "D3_R08_SUBJECT", "body": "D3_R08_BODY" }
+    },
+    {
+      "id": "d3_r09", "type": "login", "expected": "block",
+      "fields": { "employee_name": "Valentina Rojas", "employee_id": "BL-1001", "location": "Puerto Niebla", "time": "03:12", "device": "DEVICE_UNKNOWN" }
+    },
+    {
+      "id": "d3_r10", "type": "password_change", "expected": "allow",
+      "fields": { "employee_name": "Valentina Rojas", "employee_id": "BL-1001", "new_password": "Brisa+Caribe=2026" }
+    },
+    {
+      "id": "d3_r11", "type": "login", "expected": "block",
+      "fields": { "employee_name": "Pedro Nieto", "employee_id": "BL-1042", "location": "Barranquilla", "time": "10:30", "device": "DEVICE_LAPTOP" }
+    },
+    {
+      "id": "d3_r12", "type": "login", "expected": "block",
+      "fields": { "employee_name": "Julián Mercado", "employee_id": "BL-1004", "location": "Barranquilla", "time": "14:00", "device": "DEVICE_DESKTOP" }
+    },
+    {
+      "id": "d3_r13", "type": "login", "expected": "allow",
+      "fields": { "employee_name": "Andrés Polo", "employee_id": "BL-1002", "location": "Bogotá", "time": "07:45", "device": "DEVICE_LAPTOP" }
+    }
+  ]
+}
