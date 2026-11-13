@@ -11,7 +11,7 @@ const KIND_INCIDENT := "incident"
 const KIND_FALSE_BLOCK := "false_block"
 const END_COMPLETED := "completed"
 const END_TIMEOUT := "timeout"
-const END_GAME_OVER := "game_over"
+
 
 var data: Dictionary = {}
 var config: Dictionary = {}
@@ -30,6 +30,7 @@ var correct := 0
 var false_blocks := 0
 var incidents := 0
 var grave_breaches := 0
+var dismissed := false
 var history: Array = []
 var summary: Dictionary = {}
 
@@ -126,10 +127,6 @@ func remaining() -> int:
 	return maxi(queue.size() - position, 0)
 
 
-func grave_limit() -> int:
-	return int(config.get("grave_breach_limit", 3))
-
-
 ## Registra la decisión del jugador sobre la solicitud actual.
 func decide(allow: bool) -> Dictionary:
 	if not running or position >= queue.size():
@@ -167,10 +164,10 @@ func decide(allow: bool) -> Dictionary:
 	money += int(result["money_delta"])
 	history.append(result)
 	position += 1
+	if incidents + false_blocks >= int(config.get("dismissal_error_limit", 3)):
+		dismissed = true
 	decision_resolved.emit(result)
-	if grave_breaches >= grave_limit():
-		_finish(END_GAME_OVER)
-	elif position >= queue.size():
+	if position >= queue.size():
 		_finish(END_COMPLETED)
 	else:
 		request_changed.emit(queue[position])
@@ -196,16 +193,11 @@ func _finish(reason: String) -> void:
 
 
 func _build_summary(reason: String) -> Dictionary:
-	var game_over := reason == END_GAME_OVER
-	var consequence := "SUMMARY_CONSEQ_PERFECT"
-	if game_over:
-		consequence = "SUMMARY_CONSEQ_GAME_OVER"
-	elif grave_breaches > 0:
-		consequence = "SUMMARY_CONSEQ_GRAVE"
-	elif incidents > 0:
-		consequence = "SUMMARY_CONSEQ_INCIDENTS"
-	elif false_blocks > 0 or remaining() > 0:
-		consequence = "SUMMARY_CONSEQ_GOOD"
+	var assessment := "recognition"
+	if dismissed:
+		assessment = "dismissal"
+	elif incidents + false_blocks > 0:
+		assessment = "warning"
 	var mistakes: Array = []
 	for result in history:
 		if result["kind"] != KIND_CORRECT:
@@ -214,7 +206,7 @@ func _build_summary(reason: String) -> Dictionary:
 		"day_index": day_index,
 		"day_id": int(day.get("id", day_index + 1)),
 		"reason": reason,
-		"game_over": game_over,
+		"game_over": dismissed,
 		"total": queue.size(),
 		"correct": correct,
 		"false_blocks": false_blocks,
@@ -223,7 +215,7 @@ func _build_summary(reason: String) -> Dictionary:
 		"unattended": remaining(),
 		"money_day": money - money_start,
 		"money_total": money,
-		"consequence": consequence,
+		"assessment": assessment,
 		"mistakes": mistakes,
-		"has_next_day": not game_over and day_index + 1 < data["days"].size(),
+		"has_next_day": not dismissed and day_index + 1 < data["days"].size(),
 	}

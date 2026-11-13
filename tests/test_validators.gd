@@ -43,27 +43,27 @@ func _call(confirms: bool) -> Dictionary:
 # --- Regla 1: dominio del remitente ---
 
 func test_sender_domain_valid() -> void:
-	expect_pass("sender_domain", _email("luisa.donado@bahialink.example"), "Dominio oficial")
-	expect_pass("sender_domain", _email("Luisa.Donado@BahiaLink.Example"), "Dominio oficial con mayúsculas")
-	expect_pass("sender_domain", _email("  soporte@bahialink.example  "), "Dirección con espacios alrededor")
+	expect_pass("sender_domain", _email("luisa.donado@nexus.asg.com"), "Dominio oficial")
+	expect_pass("sender_domain", _email("Luisa.Donado@Nexus.Asg.Com"), "Dominio oficial con mayúsculas")
+	expect_pass("sender_domain", _email("  soporte@nexus.asg.com  "), "Dirección con espacios alrededor")
 
 
 func test_sender_domain_invalid() -> void:
 	for address in [
-		"soporte@bah1alink.example",
-		"ti@bahiallnk.example",
-		"nomina@bahia-link.example",
-		"rrhh@bahialinks.example",
-		"gerencia@bahialink.example.co",
-		"seguridad@bahialink.example.cuenta-segura.example",
-		"andres.polo@bahialink.soporte.example",
-		"x@correo.bahialink.example",
+		"soporte@nexvs.asg.com",
+		"ti@nexus.a5g.com",
+		"nomina@nexus-asg.com",
+		"rrhh@nexuss.asg.com",
+		"gerencia@nexus.asg.com.co",
+		"seguridad@nexus.asg.com.cuenta-segura.example",
+		"andres.polo@nexus.soporte.example",
+		"x@correo.nexus.asg.com",
 	]:
 		expect_fail("sender_domain", _email(address), "REASON_SENDER_DOMAIN", address)
 
 
 func test_sender_domain_malformed() -> void:
-	for address in ["", "bahialink.example", "@bahialink.example", "luisa@", "a@b@bahialink.example"]:
+	for address in ["", "nexus.asg.com", "@nexus.asg.com", "luisa@", "a@b@nexus.asg.com"]:
 		expect_fail("sender_domain", _email(address), "REASON_SENDER_INVALID", "Dirección '%s'" % address)
 
 

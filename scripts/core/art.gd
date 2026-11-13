@@ -39,12 +39,12 @@ func texture(art_name: String) -> Texture2D:
 
 
 ## Crea un panel plano con los colores de la paleta.
-func box(background: String, border: String = "", border_width: int = 2, radius: int = 8, padding: int = 16) -> StyleBoxFlat:
+func box(background: String, border: String = "", border_width: int = 2, padding: int = 16) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
 	style.bg_color = color(background)
 	if not border.is_empty():
 		style.border_color = color(border)
 		style.set_border_width_all(border_width)
-	style.set_corner_radius_all(radius)
+	style.anti_aliasing = false
 	style.set_content_margin_all(padding)
 	return style

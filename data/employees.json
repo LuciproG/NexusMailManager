@@ -2,53 +2,58 @@
   "employees": [
     {
       "id": "BL-1001", "name": "Valentina Rojas", "role": "ROLE_GENERAL_MANAGER", "department": "DEPT_MANAGEMENT",
-      "email": "valentina.rojas@bahialink.example", "phone": "Ext. 101",
+      "email": "valentina.rojas@nexus.asg.com", "phone": "Ext. 101",
       "locations": ["Barranquilla"], "shift_start": "08:00", "shift_end": "18:00"
     },
     {
       "id": "BL-1002", "name": "Andrés Polo", "role": "ROLE_CTO", "department": "DEPT_IT",
-      "email": "andres.polo@bahialink.example", "phone": "Ext. 102",
+      "email": "andres.polo@nexus.asg.com", "phone": "Ext. 102",
       "locations": ["Barranquilla", "Bogotá"], "shift_start": "07:00", "shift_end": "17:00"
     },
     {
       "id": "BL-1003", "name": "Camila Ortega", "role": "ROLE_ACCOUNTANT", "department": "DEPT_FINANCE",
-      "email": "camila.ortega@bahialink.example", "phone": "Ext. 103",
+      "email": "camila.ortega@nexus.asg.com", "phone": "Ext. 103",
       "locations": ["Barranquilla"], "shift_start": "08:00", "shift_end": "17:00"
     },
     {
       "id": "BL-1004", "name": "Julián Mercado", "role": "ROLE_SUPPORT", "department": "DEPT_IT",
-      "email": "julian.mercado@bahialink.example", "phone": "Ext. 104",
+      "email": "julian.mercado@nexus.asg.com", "phone": "Ext. 104",
       "locations": ["Barranquilla"], "shift_start": "22:00", "shift_end": "06:00"
     },
     {
       "id": "BL-1005", "name": "Sara Benítez", "role": "ROLE_SALES", "department": "DEPT_SALES",
-      "email": "sara.benitez@bahialink.example", "phone": "Ext. 105",
+      "email": "sara.benitez@nexus.asg.com", "phone": "Ext. 105",
       "locations": ["Medellín", "Barranquilla"], "shift_start": "09:00", "shift_end": "18:00"
     },
     {
       "id": "BL-1006", "name": "Mateo Charris", "role": "ROLE_DEVELOPER", "department": "DEPT_IT",
-      "email": "mateo.charris@bahialink.example", "phone": "Ext. 106",
+      "email": "mateo.charris@nexus.asg.com", "phone": "Ext. 106",
       "locations": ["Bogotá"], "shift_start": "09:00", "shift_end": "18:00"
     },
     {
       "id": "BL-1007", "name": "Luisa Donado", "role": "ROLE_HR", "department": "DEPT_HR",
-      "email": "luisa.donado@bahialink.example", "phone": "Ext. 107",
+      "email": "luisa.donado@nexus.asg.com", "phone": "Ext. 107",
       "locations": ["Barranquilla"], "shift_start": "08:00", "shift_end": "17:00"
     },
     {
       "id": "BL-1008", "name": "Tomás Ariza", "role": "ROLE_LOGISTICS", "department": "DEPT_OPERATIONS",
-      "email": "tomas.ariza@bahialink.example", "phone": "Ext. 108",
+      "email": "tomas.ariza@nexus.asg.com", "phone": "Ext. 108",
       "locations": ["Cartagena"], "shift_start": "06:00", "shift_end": "14:00"
     },
     {
       "id": "BL-1009", "name": "Daniela Insignares", "role": "ROLE_DESIGNER", "department": "DEPT_MARKETING",
-      "email": "daniela.insignares@bahialink.example", "phone": "Ext. 109",
+      "email": "daniela.insignares@nexus.asg.com", "phone": "Ext. 109",
       "locations": ["Barranquilla"], "shift_start": "09:00", "shift_end": "18:00"
     },
     {
       "id": "BL-1010", "name": "Ricardo Vives", "role": "ROLE_AUDITOR", "department": "DEPT_FINANCE",
-      "email": "ricardo.vives@bahialink.example", "phone": "Ext. 110",
+      "email": "ricardo.vives@nexus.asg.com", "phone": "Ext. 110",
       "locations": ["Santa Marta", "Barranquilla"], "shift_start": "08:00", "shift_end": "17:00"
+    },
+    {
+      "id": "NX-1011", "name": "José Bell", "role": "ROLE_SUPERVISOR", "department": "DEPT_MANAGEMENT",
+      "email": "jose.bell@nexus.asg.com", "phone": "Ext. 111",
+      "locations": ["Barranquilla"], "shift_start": "08:00", "shift_end": "17:00"
     }
   ]
 }

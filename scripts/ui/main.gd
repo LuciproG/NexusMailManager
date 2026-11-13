@@ -6,7 +6,6 @@ const GameSession := preload("res://scripts/core/game_session.gd")
 const TitleScreen := preload("res://scripts/ui/title_screen.gd")
 const BriefingScreen := preload("res://scripts/ui/briefing_screen.gd")
 const ShiftScreen := preload("res://scripts/ui/shift_screen.gd")
-const SummaryScreen := preload("res://scripts/ui/summary_screen.gd")
 const SMOKE_TEST_FLAG := "--smoke-test"
 const SMOKE_DRIVER := "res://tests/smoke_driver.gd"
 
@@ -62,24 +61,16 @@ func show_briefing(day_index: int) -> void:
 
 func start_shift(day_index: int) -> void:
 	session = GameSession.new(GameData.data, day_index, money)
-	# Diferido para no destruir la pantalla del turno mientras emite la señal.
-	session.finished.connect(_on_shift_finished, CONNECT_DEFERRED)
 	var screen := ShiftScreen.new()
 	screen.setup(session)
+	screen.next_requested.connect(_continue_shift)
+	screen.retry_requested.connect(show_briefing.bind(day_index))
+	screen.menu_requested.connect(show_title)
 	_set_screen(screen)
 	session.start()
 
 
-func _on_shift_finished(summary: Dictionary) -> void:
-	var start_money: int = summary["money_total"] - summary["money_day"]
-	var day_index: int = summary["day_index"]
-	var screen := SummaryScreen.new()
-	screen.setup(summary)
-	screen.next_requested.connect(func() -> void:
-		money = summary["money_total"]
-		show_briefing(day_index + 1))
-	screen.retry_requested.connect(func() -> void:
-		money = start_money
-		show_briefing(day_index))
-	screen.menu_requested.connect(show_title)
-	_set_screen(screen)
+func _continue_shift() -> void:
+	if session != null and session.ended and session.summary.has_next_day:
+		money = session.money
+		show_briefing(session.day_index + 1)

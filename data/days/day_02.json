@@ -15,7 +15,7 @@
     },
     {
       "id": "d2_r03", "type": "email", "expected": "block",
-      "fields": { "sender_name": "Recursos Humanos", "sender_address": "rrhh@bahialinks.example", "subject": "D2_R03_SUBJECT", "body": "D2_R03_BODY" }
+      "fields": { "sender_name": "SENDER_HR", "sender_address": "rrhh@nexuss.asg.com", "subject": "D2_R03_SUBJECT", "body": "D2_R03_BODY" }
     },
     {
       "id": "d2_r04", "type": "password_change", "expected": "block",
@@ -23,7 +23,10 @@
     },
     {
       "id": "d2_r05", "type": "email", "expected": "allow",
-      "fields": { "sender_name": "Ricardo Vives", "sender_address": "ricardo.vives@bahialink.example", "subject": "D2_R05_SUBJECT", "body": "D2_R05_BODY" }
+      "fields": { "sender_name": "Ricardo Vives", "sender_address": "ricardo.vives@nexus.asg.com", "subject": "D2_R05_SUBJECT", "body": "D2_R05_BODY" },
+      "documents": [
+        { "id": "audit_schedule", "title": "DOC_AUDIT_SCHEDULE", "fields": [ { "key": "meeting", "label": "DOC_AUDIT_MEETING", "value": "DOC_AUDIT_DATE" } ] }
+      ]
     },
     {
       "id": "d2_r06", "type": "password_change", "expected": "allow",
@@ -35,7 +38,7 @@
     },
     {
       "id": "d2_r08", "type": "email", "expected": "block",
-      "fields": { "sender_name": "Andrés Polo", "sender_address": "andres.polo@bahialink.soporte.example", "subject": "D2_R08_SUBJECT", "body": "D2_R08_BODY" }
+      "fields": { "sender_name": "Andrés Polo", "sender_address": "andres.polo@nexus.soporte.example", "subject": "D2_R08_SUBJECT", "body": "D2_R08_BODY" }
     },
     {
       "id": "d2_r09", "type": "password_change", "expected": "block",
@@ -43,7 +46,7 @@
     },
     {
       "id": "d2_r10", "type": "email", "expected": "allow",
-      "fields": { "sender_name": "Julián Mercado", "sender_address": "julian.mercado@bahialink.example", "subject": "D2_R10_SUBJECT", "body": "D2_R10_BODY" }
+      "fields": { "sender_name": "Julián Mercado", "sender_address": "julian.mercado@nexus.asg.com", "subject": "D2_R10_SUBJECT", "body": "D2_R10_BODY" }
     },
     {
       "id": "d2_r11", "type": "password_change", "expected": "allow",

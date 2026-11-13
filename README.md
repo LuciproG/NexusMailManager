@@ -3,15 +3,15 @@
 Nombre provisional. Juego de inspección sobre ciberseguridad para Uninorte Gamers Fest, con presentación el 26 de noviembre de 2026. Inspirado únicamente en la mecánica de Papers, Please; arte, nombre e interfaz originales. Todo es una simulación ficticia: empresas, personas, dominios y datos son inventados.
 
 ## Estado
-Base jugable implementada según el encargo de [FABLE_PROMPT.md](FABLE_PROMPT.md): motor completo y Días 1 a 3. Los Días 4 a 7 ya tienen validador, tipo de solicitud y textos; falta escribir sus archivos de día (ver [Días 4 a 7](#días-4-a-7)).
+El motor y los Días 1 a 3 son jugables en el cliente de correo de NEXUS Administrative Group. [FABLE_PROMPT.md](FABLE_PROMPT.md) conserva el encargo inicial. La revisión del 12 de noviembre cambió la empresa, la interfaz y el cierre de los turnos. Los Días 4 a 7 ya tienen validador, tipo de solicitud y textos; falta escribir sus archivos de día (ver [Días 4 a 7](#días-4-a-7)).
 
 ## Concepto y ciclo
-El jugador es analista en la puerta de entrada digital de la empresa ficticia BahíaLink. Inspecciona solicitudes una por una y decide PERMITIR o BLOQUEAR.
+El jugador es analista en la puerta de entrada digital de la empresa ficticia NEXUS Administrative Group. Inspecciona solicitudes una por una y decide PERMITIR o BLOQUEAR.
 
 1. Cada día comienza con un briefing que presenta las reglas nuevas. Las reglas se acumulan.
 2. El turno dura unos tres minutos. El reglamento y el directorio de empleados se pueden consultar en cualquier momento.
-3. Acertar da créditos. Permitir una amenaza causa un incidente con penalización creciente; tres brechas graves en un día terminan el juego. Bloquear algo legítimo descuenta productividad.
-4. El resumen muestra aciertos, errores, dinero, consecuencias y la explicación de cada error.
+3. Abre los mensajes, inspecciona la dirección completa o la ficha adjunta y tramita la solicitud en turno. Puedes consultar otros mensajes y volver al pendiente. Cada decisión recibe la misma confirmación. El saldo y las incidencias se registran internamente.
+4. Cuando se vacía la cola o se acaba el tiempo, José Bell escribe desde `jose.bell@nexus.asg.com`. Sin errores envía un reconocimiento. Con uno o dos pide explicaciones. Al tercer error de cualquier tipo el despido queda decidido y se comunica al cierre. Desde el correo puedes reintentar, volver al menú o continuar al día siguiente si conservas el puesto.
 
 | Día | Regla nueva | Solicitudes |
 | --- | --- | --- |
@@ -24,6 +24,8 @@ Requiere Godot 4.7.2 (versión estándar, no .NET).
 
 1. Abre Godot, pulsa **Importar** y elige el archivo `project.godot` de este repositorio.
 2. Espera a que termine la primera importación y pulsa **F5** (Ejecutar proyecto).
+
+En la PC de presentación, abre `play.cmd` para jugar o `editor.cmd` para editar. Ambos están en la carpeta local `2026-11-12/ten/outputs` y usan este repositorio.
 
 El juego se maneja solo con el mouse. Desde el menú se puede empezar en el Día 1 o saltar a cualquier día.
 
@@ -46,13 +48,15 @@ Pruebas de validadores, datos y lógica del turno:
 godot --headless --path . --script res://tests/run_tests.gd
 ```
 
-Prueba de interfaz, que recorre el juego completo pulsando los botones reales (los tres días con decisiones perfectas, un fin del juego y un turno sin tiempo):
+Prueba de interfaz, que recorre el juego completo pulsando los botones reales (los tres días con decisiones perfectas, un turno con errores de ambos tipos, un reintento y una advertencia por tiempo agotado):
 
 ```bash
 godot --headless --path . -- --smoke-test
 ```
 
-Ambas terminan con código 0 si todo pasa y 1 si algo falla. Sin `--headless`, la prueba de interfaz acepta `--screenshots=<carpeta>` para guardar una captura de cada pantalla.
+Ambas terminan con código 0 si todo pasa y 1 si algo falla. Sin `--headless`, la prueba de interfaz acepta `--screenshots=<carpeta>` para guardar las pantallas en una carpeta existente y `--capture-size=1280x720` o `--capture-size=1920x1080` para fijar y verificar su resolución.
+
+La revisión del 12 de noviembre pasó 804 comprobaciones y el recorrido gráfico a ambas resoluciones. [Bandeja a 1280×720](docs/screenshots/inbox_720.png) · [Ficha de contraseña a 720p](docs/screenshots/password_720.png) · [Ficha de inicio de sesión a 1080p](docs/screenshots/login_1080.png) · [Carta de despido a 1920×1080](docs/screenshots/dismissal_1080.png).
 
 Las pruebas de datos revisan también el contenido: que cada clave de texto exista en la traducción, que cada solicitud tenga los campos de su tipo y que la decisión calculada por los validadores coincida con el campo `expected`. Conviene ejecutarlas después de añadir contenido.
 
@@ -63,7 +67,7 @@ project.godot            Configuración del proyecto (1920x1080, escalado, autol
 scenes/main.tscn         Escena principal
 art/                     Todo el arte: iconos SVG y palette.json (colores)
 data/                    Contenido del juego en JSON
-  game_config.json       Duración del turno, recompensas, penalizaciones, límite de brechas
+  game_config.json       Duración del turno, recompensas, penalizaciones, umbral de despido y variantes de cartas
   company.json           Nombre, dominio oficial y política de contraseñas
   employees.json         Directorio de empleados
   rules.json             Reglas: validador, tipos de solicitud, gravedad y textos
@@ -74,7 +78,7 @@ data/                    Contenido del juego en JSON
 i18n/translations.csv    Único archivo con todo el texto visible (columna "es")
 scripts/core/            Carga de datos, traducción, arte, sesión del turno, utilidades
 scripts/rules/           Un validador por regla y su interfaz común (rule_validator.gd)
-scripts/ui/              Pantallas: menú, briefing, turno, resumen
+scripts/ui/              Menú, briefing y cliente de correo con cierre de turno
 tests/                   Pruebas automáticas
 ```
 
@@ -90,7 +94,7 @@ Nada de esto requiere tocar código. El texto visible va en `i18n/translations.c
   "id": "d1_r11", "type": "email", "expected": "block",
   "fields": {
     "sender_name": "Tesorería",
-    "sender_address": "tesoreria@bahialink-pagos.example",
+    "sender_address": "tesoreria@nexus-pagos.example",
     "subject": "D1_R11_SUBJECT",
     "body": "D1_R11_BODY"
   }
@@ -115,7 +119,7 @@ Los campos de cada tipo están en `data/request_types.json`. Opcionales en cualq
 ```json
 {
   "id": "BL-1011", "name": "Paola Cantillo", "role": "ROLE_ANALYST", "department": "DEPT_IT",
-  "email": "paola.cantillo@bahialink.example", "phone": "Ext. 111",
+  "email": "paola.cantillo@nexus.asg.com", "phone": "Ext. 111",
   "locations": ["Barranquilla"], "shift_start": "08:00", "shift_end": "17:00"
 }
 ```
@@ -201,10 +205,10 @@ Pon en `art/` un archivo con el mismo nombre que el que quieres reemplazar (`png
 - **Interfaz construida por código.** Las pantallas se arman en GDScript en lugar de escenas `.tscn` hechas a mano, para poder generarlas y probarlas sin el editor. Solo existe `scenes/main.tscn`.
 - **La decisión correcta se calcula, no se escribe.** El juego aplica los validadores de las reglas vigentes a cada solicitud. `expected` solo sirve para que las pruebas detecten errores de contenido.
 - **Traducción cargada en tiempo de ejecución.** `translations.csv` se lee directamente y se registra en `TranslationServer`, sin el importador de Godot, para que siga siendo un único archivo editable. Si una clave no existe se muestra el texto tal cual, así que un JSON también admite texto literal.
-- **Empresa ficticia BahíaLink con dominio `bahialink.example`.** El TLD `.example` está reservado y nunca apunta a un sitio real.
+- **Dominio oficial.** Los validadores comparan la dirección con `nexus.asg.com`. Las falsificaciones incluyen sustituciones (`nexus.a5g.com`), sufijos y dominios distintos. El cliente trata todas las direcciones como texto.
 - **Gravedad por regla.** Dejar pasar un correo falso o un inicio de sesión sospechoso es brecha grave; aprobar una contraseña débil es incidente leve. Se ajusta con `"severity"` en `rules.json` o en una solicitud.
 - **Economía.** +20 créditos por acierto, -15 por bloqueo erróneo, -25 por el primer incidente del día, -50 por el segundo, y así sucesivamente. Todo está en `game_config.json`.
-- **El turno termina** al vaciar la cola, al agotarse el tiempo o a la tercera brecha grave. Las solicitudes sin atender se informan, sin penalización adicional.
+- **El turno termina** al vaciar la cola o al agotarse el tiempo. Las solicitudes sin atender no cuentan como errores. Dos variantes por categoría en `game_config.json` enlazan asunto y cuerpo en el CSV. El cliente elige una al cierre y la mantiene al releer el correo.
 - **Medidor de entropía educativo.** Muestra longitud y bits estimados (longitud por log2 del alfabeto usado). La decisión depende de la política, no del medidor.
 - **Selección de día en el menú** para poder mostrar cualquier día en la feria. El saldo se acumula solo al avanzar de un día al siguiente.
 - **Validadores y tipos de solicitud de los Días 4 a 7 incluidos**, con pruebas, para que esos días sean solo datos.
@@ -215,7 +219,7 @@ Pon en `art/` un archivo con el mismo nombre que el que quieres reemplazar (`png
 - **Sin guardado de progreso.** Al volver al menú el saldo se reinicia.
 - **Sin sonido, animaciones ni tutorial interactivo.**
 - **Los Días 4 a 7 no tienen contenido** y sus solicitudes no se han visto en pantalla, solo sus validadores están probados.
-- **Revisión visual limitada.** La interfaz se comprobó con capturas automáticas a 1280x720; no se ha revisado a 1920x1080 nativo ni en proporciones distintas de 16:9.
+- La revisión gráfica cubrió 1280×720 y 1920×1080 en formato 16:9.
 - **El equilibrio de tiempo y dificultad no se ha probado con jugadores.**
 - **Los hashes de `references.json` son cadenas ficticias de 32 caracteres**, no SHA-256 reales.
 

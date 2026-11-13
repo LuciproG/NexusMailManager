@@ -5,13 +5,17 @@
     "panel_alt": "#182635",
     "document": "#0e1721",
     "border": "#25405a",
-    "accent": "#35d0c3",
+    "accent": "#8DE3CB",
     "text": "#d7e3ee",
-    "text_dim": "#8298ab",
+    "text_dim": "#A4B7C7",
     "allow": "#2fbf71",
     "allow_dark": "#1b6e42",
     "block": "#e5484d",
     "block_dark": "#8a272b",
+    "paper": "#F4F2E9",
+    "ink": "#162C36",
+    "muted_ink": "#455C66",
+    "paper_line": "#C4D2CA",
     "warning": "#f2b84b"
   }
 }

@@ -37,6 +37,7 @@ func test_translations_load() -> void:
 
 func test_data_text_keys_exist() -> void:
 	_load_keys()
+	_check_keys_in(data["config"], "game_config.json")
 	_check_keys_in(data["rule_list"], "rules.json")
 	_check_keys_in(data["request_types"], "request_types.json")
 	_check_keys_in(data["employee_list"], "employees.json")
