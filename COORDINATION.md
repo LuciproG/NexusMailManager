@@ -59,3 +59,11 @@ Cada persona debe pedir a su agente que consulte las novedades.
 - Godot 4.7.2 pasó 804 comprobaciones. El recorrido completó los tres días con clics y pasó tanto sin ventana como con renderizado a 1280×720 y 1920×1080. Capturas seleccionadas en `docs/screenshots/`.
 - La copia que usan `play.cmd` y `editor.cmd` queda en la rama de la tarea. `update.cmd` ejecuta `git pull --ff-only` sobre su rama de seguimiento. La solicitud se dirige a `main` y conserva los commits de la base para revisión conjunta con la #1.
 - Pendientes de producto: prueba de ritmo con jugadores, exportación independiente y contenido de los Días 4 a 7.
+
+## Cambio de dominio · 12 de noviembre de 2026
+
+- Responsable: LuciproG con Codex. Rama: `codex/update-mail-domain`.
+- Objetivo: usar `nexus-asg.com` en la empresa, el directorio, los correos legítimos y la carta de Bell.
+- Archivos: datos de empresa, empleados y Días 1 a 3; pruebas y README. Sin cambios en la interfaz de los validadores.
+- Las imitaciones conservan la decisión BLOQUEAR; el dominio anterior queda como ejemplo de remitente no autorizado.
+- Verificación: 804 comprobaciones sin fallos y prueba de interfaz superada en los tres días, cierre por tiempo y despido.

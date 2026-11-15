@@ -35,7 +35,7 @@
     },
     {
       "id": "d3_r08", "type": "email", "expected": "allow",
-      "fields": { "sender_name": "Luisa Donado", "sender_address": "luisa.donado@nexus.asg.com", "subject": "D3_R08_SUBJECT", "body": "D3_R08_BODY" }
+      "fields": { "sender_name": "Luisa Donado", "sender_address": "luisa.donado@nexus-asg.com", "subject": "D3_R08_SUBJECT", "body": "D3_R08_BODY" }
     },
     {
       "id": "d3_r09", "type": "login", "expected": "block",

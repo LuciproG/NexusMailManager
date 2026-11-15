@@ -11,7 +11,7 @@ El jugador es analista en la puerta de entrada digital de la empresa ficticia NE
 1. Cada día comienza con un briefing que presenta las reglas nuevas. Las reglas se acumulan.
 2. El turno dura unos tres minutos. El reglamento y el directorio de empleados se pueden consultar en cualquier momento.
 3. Abre los mensajes, inspecciona la dirección completa o la ficha adjunta y tramita la solicitud en turno. Puedes consultar otros mensajes y volver al pendiente. Cada decisión recibe la misma confirmación. El saldo y las incidencias se registran internamente.
-4. Cuando se vacía la cola o se acaba el tiempo, José Bell escribe desde `jose.bell@nexus.asg.com`. Sin errores envía un reconocimiento. Con uno o dos pide explicaciones. Al tercer error de cualquier tipo el despido queda decidido y se comunica al cierre. Desde el correo puedes reintentar, volver al menú o continuar al día siguiente si conservas el puesto.
+4. Cuando se vacía la cola o se acaba el tiempo, José Bell escribe desde `jose.bell@nexus-asg.com`. Sin errores envía un reconocimiento. Con uno o dos pide explicaciones. Al tercer error de cualquier tipo el despido queda decidido y se comunica al cierre. Desde el correo puedes reintentar, volver al menú o continuar al día siguiente si conservas el puesto.
 
 | Día | Regla nueva | Solicitudes |
 | --- | --- | --- |
@@ -119,7 +119,7 @@ Los campos de cada tipo están en `data/request_types.json`. Opcionales en cualq
 ```json
 {
   "id": "BL-1011", "name": "Paola Cantillo", "role": "ROLE_ANALYST", "department": "DEPT_IT",
-  "email": "paola.cantillo@nexus.asg.com", "phone": "Ext. 111",
+  "email": "paola.cantillo@nexus-asg.com", "phone": "Ext. 111",
   "locations": ["Barranquilla"], "shift_start": "08:00", "shift_end": "17:00"
 }
 ```
@@ -205,7 +205,7 @@ Pon en `art/` un archivo con el mismo nombre que el que quieres reemplazar (`png
 - **Interfaz construida por código.** Las pantallas se arman en GDScript en lugar de escenas `.tscn` hechas a mano, para poder generarlas y probarlas sin el editor. Solo existe `scenes/main.tscn`.
 - **La decisión correcta se calcula, no se escribe.** El juego aplica los validadores de las reglas vigentes a cada solicitud. `expected` solo sirve para que las pruebas detecten errores de contenido.
 - **Traducción cargada en tiempo de ejecución.** `translations.csv` se lee directamente y se registra en `TranslationServer`, sin el importador de Godot, para que siga siendo un único archivo editable. Si una clave no existe se muestra el texto tal cual, así que un JSON también admite texto literal.
-- **Dominio oficial.** Los validadores comparan la dirección con `nexus.asg.com`. Las falsificaciones incluyen sustituciones (`nexus.a5g.com`), sufijos y dominios distintos. El cliente trata todas las direcciones como texto.
+- **Dominio oficial.** Los validadores comparan la dirección con `nexus-asg.com`. Las falsificaciones incluyen sustituciones (`nexus-a5g.com`), sufijos y dominios distintos. El cliente trata todas las direcciones como texto.
 - **Gravedad por regla.** Dejar pasar un correo falso o un inicio de sesión sospechoso es brecha grave; aprobar una contraseña débil es incidente leve. Se ajusta con `"severity"` en `rules.json` o en una solicitud.
 - **Economía.** +20 créditos por acierto, -15 por bloqueo erróneo, -25 por el primer incidente del día, -50 por el segundo, y así sucesivamente. Todo está en `game_config.json`.
 - **El turno termina** al vaciar la cola o al agotarse el tiempo. Las solicitudes sin atender no cuentan como errores. Dos variantes por categoría en `game_config.json` enlazan asunto y cuerpo en el CSV. El cliente elige una al cierre y la mantiene al releer el correo.
