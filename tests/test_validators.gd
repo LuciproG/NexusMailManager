@@ -138,7 +138,7 @@ func test_time_tools() -> void:
 	check_equal(TimeTools.format_clock(9.2), "0:10", "Reloj redondea hacia arriba")
 
 
-# --- Regla 4: hash de software aprobado ---
+# --- Regla opcional: hash de software aprobado ---
 
 func test_file_hash_valid() -> void:
 	expect_pass("file_hash", _download("EditorNube", "9f2c41aa07d3e5b86c1f0e4d7a9b3c5e"), "Hash aprobado")
@@ -207,3 +207,23 @@ func test_mail_key_matches_sender_directory() -> void:
 	expect_fail("mail_key", mail, "REASON_MAIL_IDENTITY", "El código no puede pertenecer a otro remitente")
 	mail.fields.employee_id = "desconocido"
 	expect_fail("mail_key", mail, "REASON_UNKNOWN_EMPLOYEE", "Empleado inexistente")
+
+
+func _attachments(names: Array) -> Dictionary:
+	var documents: Array = []
+	for file_name in names:
+		documents.append({"fields": [{"key": "file_name", "value": file_name}]})
+	return {"type": "email", "documents": documents}
+
+
+func test_file_extensions() -> void:
+	expect_pass("file_extension", {"type": "email"}, "Correo sin archivos")
+	expect_pass("file_extension", _attachments([]), "Lista vacía")
+	for extension in ["pdf", "docx", "xlsx", "pptx", "png", "jpg", "txt"]:
+		expect_pass("file_extension", _attachments(["informe." + extension]), extension)
+		expect_pass("file_extension", _attachments(["informe." + extension.to_upper()]), "Mayúsculas: " + extension)
+	for name in ["archivo.exe", "archivo.cmd", "archivo.py", "archivo.bat", "archivo.scr", "archivo.js", "archivo.vbs", "informe.pdf.exe", "imagen.jpg.JS", "archivo.zip", "archivo", "archivo.", "", ".pdf", "archivo.pdf "]:
+		expect_fail("file_extension", _attachments([name]), "REASON_FILE_EXTENSION", "Archivo rechazado: " + name)
+	expect_pass("file_extension", _attachments(["informe.pdf", "datos.xlsx"]), "Varios archivos aprobados")
+	expect_fail("file_extension", _attachments(["informe.pdf", "datos.exe"]), "REASON_FILE_EXTENSION", "Un adjunto malicioso entre archivos aprobados")
+	expect_fail("file_extension", {"type": "email", "documents": [{"fields": []}]}, "REASON_FILE_EXTENSION", "Documento sin nombre")

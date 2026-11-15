@@ -25,7 +25,7 @@ func _ready() -> void:
 	logo.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	box.add_child(logo)
 
-	var title := UiKit.label(Loc.text("GAME_TITLE"), 96, "accent")
+	var title := UiKit.label(Loc.text("GAME_TITLE"), 76, "accent")
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(title)
 

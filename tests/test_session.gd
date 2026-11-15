@@ -40,6 +40,25 @@ func test_rules_accumulate() -> void:
 	check_equal(GameSession.new(data, 0).active_rules.size(), 1, "Día 1: una regla")
 	check_equal(GameSession.new(data, 1).active_rules.size(), 2, "Día 2: dos reglas")
 	check_equal(GameSession.new(data, 2).active_rules.size(), 3, "Día 3: tres reglas")
+	check_equal(GameSession.new(data, 3).active_rules.size(), 4, "Día 4: cuatro reglas")
+
+
+func test_day_four_attachments_and_previous_rules() -> void:
+	var session := GameSession.new(data, 3)
+	var categories := {}
+	for request in data.days[3].requests:
+		var has_files: bool = not request.get("documents", []).is_empty()
+		categories[str(has_files) + request.expected] = true
+	check_equal(categories.size(), 4, "Hay correos legítimos e intrusivos con y sin archivos")
+	var mail: Dictionary = data.days[3].requests[0].duplicate(true)
+	check(session.evaluate(mail).should_allow, "Archivo aprobado y remitente válido")
+	for key in ["sender_address", "mail_key", "location", "time"]:
+		var changed := mail.duplicate(true)
+		changed.fields[key] = "incorrecto"
+		check(not session.evaluate(changed).should_allow, "Un adjunto aprobado no compensa el fallo de " + key)
+	mail.documents[0].fields[0].value = "informe.exe"
+	check(not session.evaluate(mail).should_allow, "Día 4 rechaza el archivo malicioso")
+	check(GameSession.new(data, 2).evaluate(mail).should_allow, "La regla de adjuntos empieza el Día 4")
 
 
 func test_mixed_errors_are_latched_until_close() -> void:

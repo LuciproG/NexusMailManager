@@ -1,5 +1,5 @@
 keys,es
-GAME_TITLE,"MeGustaSabis"
+GAME_TITLE,"Nexus Mail Manager"
 GAME_TAGLINE,"Eres analista de seguridad en la puerta de entrada digital de {company}. Inspecciona cada solicitud y decide."
 GAME_DISCLAIMER,"Simulación ficticia con fines educativos. Los mensajes y las direcciones se inspeccionan sin conexión."
 TITLE_PLAY,"Comenzar desde el Día 1"
@@ -9,7 +9,7 @@ TITLE_QUIT,"Salir"
 BRIEFING_HEADING,"Día {day} — Briefing"
 BRIEFING_NEW_RULES,"Reglas nuevas de hoy"
 BRIEFING_ACTIVE_RULES,"Reglas de días anteriores que siguen vigentes: {count}. Puedes consultarlas en el reglamento durante el turno."
-BRIEFING_SHIFT_INFO,"Hay {count} correos en cola, sin límite de tiempo. Lee cada mensaje y consulta el directorio antes de decidir. José Bell revisará tus decisiones al cerrar la bandeja. Tres errores implican el despido."
+BRIEFING_SHIFT_INFO,"Hay {count} correos en cola. Lee cada mensaje y consulta el directorio antes de decidir. José Bell revisará tus decisiones al cerrar la bandeja. Tres errores implican el despido."
 BRIEFING_START,"Iniciar turno"
 BRIEFING_BACK,"Volver al menú"
 HUD_DAY,"Día {day}"
@@ -180,7 +180,7 @@ MAIL_ACCOUNT,"Mesa de inspección"
 MAIL_DAY_FOLDER,"Correspondencia · Día {day}"
 MAIL_END_NOTE,"Correspondencia de dirección"
 MAIL_SIGNATURE,"{name}\nDirección de operaciones"
-MAIL_ATTACHMENT,"Ficha adjunta"
+MAIL_ATTACHMENT,"Ficha de verificación del remitente"
 ROLE_SUPERVISOR,"Jefe de operaciones"
 SENDER_SUPPORT,"Soporte NEXUS"
 SENDER_SECURITY,"Seguridad NEXUS"
@@ -205,7 +205,6 @@ DOC_AUDIT_DATE,"2 de diciembre · 09:00"
 DOC_PAYROLL_FORM,"Formulario de nómina"
 DOC_FORM_OWNER,"Unidad responsable"
 DOC_FORM_OFFICE,"Servicios de nómina"
-MAIL_UNTIMED,Sin límite de tiempo
 FIELD_MAIL_KEY,Clave de verificación
 RULE_MAIL_KEY_TITLE,Clave de los correos
 RULE_MAIL_KEY_TEXT,"Además del dominio oficial, comprueba el código del empleado y su dirección completa en el directorio. La clave del correo debe coincidir exactamente con la de esa ficha. Si falta o no coincide, BLOQUEAR. Son claves ficticias de verificación, no contraseñas de acceso."
@@ -235,3 +234,13 @@ MAIL_CASE_11_SUBJECT,Entrega de material
 MAIL_CASE_11_BODY,El material solicitado está preparado. Necesito confirmar la entrega mediante este trámite.
 MAIL_CASE_12_SUBJECT,Revisión del calendario
 MAIL_CASE_12_BODY,Solicito revisar los cambios del calendario del área. Quedo pendiente de la autorización.
+DAY_4_BRIEFING,"Desde hoy, comprueba la extensión final de cada archivo adjunto. Solo se aprueban .pdf, .docx, .xlsx, .pptx, .png, .jpg y .txt. Bloquea cualquier otra extensión, incluidas .exe, .cmd, .py, .bat, .scr, .js y .vbs. Algunos correos no contienen archivos. Sigue verificando el dominio, la clave, la ubicación y la hora en todos los correos."
+RULE_FILE_EXTENSION_TITLE,Extensiones de archivos adjuntos
+RULE_FILE_EXTENSION_TEXT,"Cada archivo adjunto debe terminar en .pdf, .docx, .xlsx, .pptx, .png, .jpg o .txt. Cualquier otra extensión se bloquea: .exe, .cmd, .py, .bat, .scr, .js y .vbs no están aprobadas. Revisa la última extensión: informe.pdf.exe termina en .exe. Las mayúsculas no cambian la extensión. Un correo sin archivos debe cumplir las demás reglas."
+REASON_FILE_EXTENSION,El archivo {file} no tiene una extensión aprobada.
+DOC_MAIL_FILE,Archivo adjunto
+D4_FILE_SUBJECT,Documentación para revisión
+D4_FILE_BODY,Comparto la documentación del área para continuar con la revisión. Quedo pendiente de la autorización.
+D4_NOTE_SUBJECT,Confirmación de la reunión
+D4_NOTE_BODY,Confirmo mi asistencia a la reunión del equipo. Revisaremos los pendientes y acordaremos los próximos pasos.
+DAY_4_TITLE,"Archivos bajo revisión"
