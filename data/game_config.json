@@ -1,21 +1,38 @@
 {
-  "shift_seconds": 180,
   "reward_correct": 20,
   "penalty_false_block": 15,
   "incident_penalty_base": 25,
   "dismissal_error_limit": 3,
   "bell_letters": {
     "recognition": [
-      ["BELL_RECOGNITION_A_SUBJECT", "BELL_RECOGNITION_A_BODY"],
-      ["BELL_RECOGNITION_B_SUBJECT", "BELL_RECOGNITION_B_BODY"]
+      [
+        "BELL_RECOGNITION_A_SUBJECT",
+        "BELL_RECOGNITION_A_BODY"
+      ],
+      [
+        "BELL_RECOGNITION_B_SUBJECT",
+        "BELL_RECOGNITION_B_BODY"
+      ]
     ],
     "warning": [
-      ["BELL_WARNING_A_SUBJECT", "BELL_WARNING_A_BODY"],
-      ["BELL_WARNING_B_SUBJECT", "BELL_WARNING_B_BODY"]
+      [
+        "BELL_WARNING_A_SUBJECT",
+        "BELL_WARNING_A_BODY"
+      ],
+      [
+        "BELL_WARNING_B_SUBJECT",
+        "BELL_WARNING_B_BODY"
+      ]
     ],
     "dismissal": [
-      ["BELL_DISMISSAL_A_SUBJECT", "BELL_DISMISSAL_A_BODY"],
-      ["BELL_DISMISSAL_B_SUBJECT", "BELL_DISMISSAL_B_BODY"]
+      [
+        "BELL_DISMISSAL_A_SUBJECT",
+        "BELL_DISMISSAL_A_BODY"
+      ],
+      [
+        "BELL_DISMISSAL_B_SUBJECT",
+        "BELL_DISMISSAL_B_BODY"
+      ]
     ]
   },
   "starting_money": 0,

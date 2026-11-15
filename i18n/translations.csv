@@ -9,7 +9,7 @@ TITLE_QUIT,"Salir"
 BRIEFING_HEADING,"Día {day} — Briefing"
 BRIEFING_NEW_RULES,"Reglas nuevas de hoy"
 BRIEFING_ACTIVE_RULES,"Reglas de días anteriores que siguen vigentes: {count}. Puedes consultarlas en el reglamento durante el turno."
-BRIEFING_SHIFT_INFO,"El turno dura {minutes} minutos y hay {count} solicitudes en cola. José Bell revisará tus decisiones al cierre. Tres errores en un turno implican el despido."
+BRIEFING_SHIFT_INFO,"Hay {count} correos en cola, sin límite de tiempo. Lee cada mensaje y consulta el directorio antes de decidir. José Bell revisará tus decisiones al cerrar la bandeja. Tres errores implican el despido."
 BRIEFING_START,"Iniciar turno"
 BRIEFING_BACK,"Volver al menú"
 HUD_DAY,"Día {day}"
@@ -46,7 +46,7 @@ RULE_SENDER_DOMAIN_TEXT,"Solo se permite correo cuyo remitente use exactamente e
 RULE_PASSWORD_POLICY_TITLE,"Política de contraseñas"
 RULE_PASSWORD_POLICY_TEXT,"Una contraseña nueva debe tener al menos {min_length} caracteres e incluir mayúsculas, minúsculas, números y símbolos. Si falta algo, se bloquea el cambio."
 RULE_LOGIN_PROFILE_TITLE,"Perfil de inicio de sesión"
-RULE_LOGIN_PROFILE_TEXT,"La ubicación y la hora de un inicio de sesión deben coincidir con las ubicaciones autorizadas y el horario del empleado en el directorio. El código del empleado debe existir. Ojo con los turnos nocturnos."
+RULE_LOGIN_PROFILE_TEXT,"En cada correo, la ubicación y la hora de la sesión de envío deben coincidir con las ubicaciones autorizadas y el horario del empleado en el directorio. El código del empleado debe existir. Las reglas de dominio y clave siguen vigentes. Presta atención a los turnos nocturnos."
 RULE_FILE_HASH_TITLE,"Software aprobado"
 RULE_FILE_HASH_TEXT,"Solo se permiten descargas de software que esté en la lista aprobada y cuyo hash coincida exactamente con el de la lista."
 RULE_CERTIFICATE_TITLE,"Certificados de sitios web"
@@ -131,10 +131,10 @@ DEPT_OPERATIONS,"Operaciones"
 DEPT_MARKETING,"Mercadeo"
 DAY_1_TITLE,"Primer día en la consola"
 DAY_1_BRIEFING,"Bienvenido a {company}. Hoy solo revisarás correo entrante. Los atacantes se hacen pasar por compañeros usando dominios casi idénticos al nuestro. Lee con calma la dirección completa del remitente antes de decidir."
-DAY_2_TITLE,"Contraseñas nuevas"
-DAY_2_BRIEFING,"Varios empleados deben renovar su contraseña. Desde hoy también apruebas esos cambios: solo pasan las contraseñas que cumplen la política. El medidor de entropía te ayuda a entender qué tan difícil es adivinarlas."
-DAY_3_TITLE,"¿Quién está entrando?"
-DAY_3_BRIEFING,"Detectamos intentos de acceso con credenciales robadas. Desde hoy revisas inicios de sesión: compara la ubicación y la hora con el perfil del empleado en el directorio. Si algo no cuadra, bloquea."
+DAY_2_TITLE,Una clave para cada remitente
+DAY_2_BRIEFING,"La empresa ha notado comportamientos sospechosos y ha decidido implementar claves de verificación en los correos. Desde hoy, la clave de cada mensaje debe coincidir con la del empleado en el directorio, donde ya puedes consultarla. Continúa revisando también el dominio: todas las políticas anteriores siguen vigentes."
+DAY_3_TITLE,El origen también cuenta
+DAY_3_BRIEFING,"Los comportamientos sospechosos continúan. Desde hoy, revisa también la ubicación y la hora de la sesión desde la que se envió cada correo. Deben coincidir con el perfil del empleado. Sigue comprobando el dominio y la clave: cada correo debe cumplir las tres políticas."
 D1_R01_SUBJECT,"Recordatorio: jornada de inducción"
 D1_R01_BODY,"Hola, equipo. Mañana a las 9:00 es la inducción de los nuevos ingresos en la sala 2. Por favor confirmen asistencia. Gracias, Luisa."
 D1_R02_SUBJECT,"Tu buzón está lleno"
@@ -205,3 +205,33 @@ DOC_AUDIT_DATE,"2 de diciembre · 09:00"
 DOC_PAYROLL_FORM,"Formulario de nómina"
 DOC_FORM_OWNER,"Unidad responsable"
 DOC_FORM_OFFICE,"Servicios de nómina"
+MAIL_UNTIMED,Sin límite de tiempo
+FIELD_MAIL_KEY,Clave de verificación
+RULE_MAIL_KEY_TITLE,Clave de los correos
+RULE_MAIL_KEY_TEXT,"Además del dominio oficial, comprueba el código del empleado y su dirección completa en el directorio. La clave del correo debe coincidir exactamente con la de esa ficha. Si falta o no coincide, BLOQUEAR. Son claves ficticias de verificación, no contraseñas de acceso."
+REASON_MAIL_IDENTITY,La dirección del remitente no corresponde al empleado indicado en el directorio.
+REASON_MAIL_KEY,La clave del correo falta o no coincide exactamente con el directorio.
+MAIL_CASE_1_SUBJECT,Confirmación de entrega
+MAIL_CASE_1_BODY,Necesito confirmar la recepción de los documentos antes de cerrar el registro. Revisa esta solicitud para que podamos continuar.
+MAIL_CASE_2_SUBJECT,Actualización del inventario
+MAIL_CASE_2_BODY,Adjunto la solicitud de actualización del inventario del área. Quedo pendiente de tu autorización para registrar los cambios.
+MAIL_CASE_3_SUBJECT,Revisión de un pago
+MAIL_CASE_3_BODY,Tenemos un pago pendiente de revisión. Solicito autorización para continuar con el trámite de tesorería.
+MAIL_CASE_4_SUBJECT,Acceso al informe semanal
+MAIL_CASE_4_BODY,"El equipo necesita consultar el informe semanal. Por favor, revisa la solicitud de acceso."
+MAIL_CASE_5_SUBJECT,Cambio en la reunión
+MAIL_CASE_5_BODY,La reunión del equipo cambió de horario. Solicito que se autorice la actualización del calendario compartido.
+MAIL_CASE_6_SUBJECT,Validación de una factura
+MAIL_CASE_6_BODY,Solicito revisar la factura del proveedor antes de enviarla a contabilidad. Los datos de este mensaje acompañan el trámite.
+MAIL_CASE_7_SUBJECT,Solicitud de soporte
+MAIL_CASE_7_BODY,Solicito soporte para el equipo de mi puesto. Necesito que revisen la autorización para atender el incidente.
+MAIL_CASE_8_SUBJECT,Documentos para auditoría
+MAIL_CASE_8_BODY,Ya está preparada la documentación para auditoría. Solicito permiso para enviarla al área correspondiente.
+MAIL_CASE_9_SUBJECT,Confirmación de un pedido
+MAIL_CASE_9_BODY,El pedido del área está listo para confirmación. Revisa la solicitud antes de continuar con el despacho.
+MAIL_CASE_10_SUBJECT,Organización de la jornada
+MAIL_CASE_10_BODY,Estamos organizando la jornada del equipo. Solicito autorización para compartir la programación interna.
+MAIL_CASE_11_SUBJECT,Entrega de material
+MAIL_CASE_11_BODY,El material solicitado está preparado. Necesito confirmar la entrega mediante este trámite.
+MAIL_CASE_12_SUBJECT,Revisión del calendario
+MAIL_CASE_12_BODY,Solicito revisar los cambios del calendario del área. Quedo pendiente de la autorización.

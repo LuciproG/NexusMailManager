@@ -6,7 +6,6 @@ signal retry_requested
 signal menu_requested
 
 const UiKit := preload("res://scripts/ui/ui_kit.gd")
-const TimeTools := preload("res://scripts/core/time_tools.gd")
 const RequestView := preload("res://scripts/ui/request_view.gd")
 const ReferencePanel := preload("res://scripts/ui/reference_panel.gd")
 
@@ -140,17 +139,11 @@ func _open_folder(index: int) -> void:
 		nav_buttons[i].add_theme_stylebox_override("normal", Art.box("panel_alt" if i == index else "document", "accent" if i == index else "border", 2, 12))
 
 
-func _process(delta: float) -> void:
-	if session.running:
-		session.tick(delta)
-		_refresh_clock()
-
-
 func _refresh_clock() -> void:
 	if session.ended:
 		_clock.text = Loc.text("MAIL_CLOSED")
 	else:
-		_clock.text = Loc.text("HUD_TIME", {"time": TimeTools.format_clock(session.time_left)})
+		_clock.text = Loc.text("MAIL_UNTIMED")
 
 
 func _decide(allow: bool) -> void:
