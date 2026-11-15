@@ -1,5 +1,5 @@
 extends "res://scripts/rules/rule_validator.gd"
-## Regla 4: el programa debe estar en la lista de software aprobado
+## Regla opcional: el programa debe estar en la lista de software aprobado
 ## (references.json) y el hash del archivo debe coincidir con el de la lista.
 
 

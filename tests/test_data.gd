@@ -61,7 +61,7 @@ func test_code_text_keys_exist() -> void:
 
 
 func test_rules_have_validators() -> void:
-	check_equal(data["rule_list"].size(), 8, "Hay ocho reglas registradas")
+	check_equal(data["rule_list"].size(), 9, "Hay nueve reglas registradas")
 	for rule in data["rule_list"]:
 		var validator := GameSession.create_validator(rule)
 		check(validator != null, "La regla '%s' carga su validador" % rule["id"])

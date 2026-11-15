@@ -29,7 +29,7 @@ var _list_scroll: ScrollContainer
 var _reader_scroll: ScrollContainer
 var _actions: HBoxContainer
 var _status: Label
-var _clock: Label
+var _shift_state: Label
 var _selected := 0
 var _bell: Dictionary = {}
 
@@ -52,9 +52,9 @@ func _ready() -> void:
 	top.add_child(UiKit.label(Loc.text("MAIL_APP"), 26))
 	top.add_child(UiKit.spacer())
 	top.add_child(UiKit.label(Loc.text("HUD_DAY", {"day": int(session.day.id)}), 26))
-	_clock = UiKit.label("", 28, "accent")
-	top.add_child(_clock)
-	_refresh_clock()
+	_shift_state = UiKit.label("", 28, "accent")
+	top.add_child(_shift_state)
+	_refresh_shift_state()
 
 	var workspace := UiKit.hbox(0)
 	workspace.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -139,11 +139,11 @@ func _open_folder(index: int) -> void:
 		nav_buttons[i].add_theme_stylebox_override("normal", Art.box("panel_alt" if i == index else "document", "accent" if i == index else "border", 2, 12))
 
 
-func _refresh_clock() -> void:
+func _refresh_shift_state() -> void:
 	if session.ended:
-		_clock.text = Loc.text("MAIL_CLOSED")
+		_shift_state.text = Loc.text("MAIL_CLOSED")
 	else:
-		_clock.text = Loc.text("MAIL_UNTIMED")
+		_shift_state.text = ""
 
 
 func _decide(allow: bool) -> void:
@@ -183,7 +183,7 @@ func _on_finished(result: Dictionary) -> void:
 	var boss: Dictionary = GameData.data.employees[GameData.data.company.supervisor_id]
 	_bell = {"type": "email", "fields": {"subject": keys[0], "body": keys[1],
 		"sender_name": boss.name, "sender_address": boss.email}}
-	_refresh_clock()
+	_refresh_shift_state()
 	_open_current()
 
 
