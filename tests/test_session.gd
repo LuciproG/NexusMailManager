@@ -49,7 +49,7 @@ func test_mixed_errors_are_latched_until_close() -> void:
 		session.decide(not session.evaluate(session.current_request()).should_allow)
 		check_equal(session.dismissed, i == 2, "El despido queda registrado solo al tercer error")
 		check(session.running and session.summary.is_empty(), "La decisión no termina el turno")
-	check(session.incidents > 0 and session.false_blocks > 0, "Se contaron errores de ambos tipos")
+	check_equal(session.incidents + session.false_blocks, 3, "Se contaron los tres errores")
 	while session.running:
 		session.decide(session.evaluate(session.current_request()).should_allow)
 	check_equal(session.summary.assessment, "dismissal", "Los aciertos posteriores conservan el despido")
@@ -58,14 +58,15 @@ func test_mixed_errors_are_latched_until_close() -> void:
 	check(session.decide(true).is_empty(), "No se aceptan decisiones después del final")
 
 
-func test_letters_at_timeout() -> void:
+func test_letters_at_queue_end() -> void:
 	for errors in 4:
 		var session := GameSession.new(data, 0)
 		session.start()
 		for i in errors:
 			session.decide(not session.evaluate(session.current_request()).should_allow)
-		session.tick(session.time_total)
-		check_equal(session.summary.reason, "timeout", "El reloj cierra el turno con cualquier desempeño")
+		while session.running:
+			session.decide(session.evaluate(session.current_request()).should_allow)
+		check_equal(session.summary.reason, "completed", "Solo cerrar la cola termina el turno")
 		check_equal(session.summary.assessment, ["recognition", "warning", "warning", "dismissal"][errors], "Carta según los errores del día")
 		check_equal(session.summary.has_next_day, errors < 3, "El avance depende del despido")
 
@@ -97,32 +98,43 @@ func test_false_blocks_cost_productivity() -> void:
 	check_equal(summary["mistakes"].size(), summary["false_blocks"], "El resumen lista los errores")
 
 
-func test_minor_incidents_do_not_count_as_grave() -> void:
-	var session := GameSession.new(data, 1)
-	session.start()
-	while session.running:
-		var request: Dictionary = session.current_request()
-		var should_allow: bool = session.evaluate(request)["should_allow"]
-		# Solo se permite por error una contraseña débil (incidente leve).
-		session.decide(true if request["type"] == "password_change" else should_allow)
-	var summary: Dictionary = session.summary
-	check(summary["incidents"] > 0, "Hay incidentes leves")
-	check_equal(summary["grave_breaches"], 0, "Las contraseñas débiles no son brechas graves")
-	check_equal(summary["reason"], "completed", "El día termina con normalidad")
-	check_equal(summary["assessment"], "dismissal", "Los incidentes leves también cuentan para el despido")
+func test_mail_rules_apply_together() -> void:
+	var employee: Dictionary = data.employees["BL-1003"]
+	var mail := {"type": "email", "fields": {
+		"sender_address": employee.email, "employee_id": employee.id,
+		"mail_key": employee.mail_key, "location": "Barranquilla", "time": "10:00"}}
+	var session := GameSession.new(data, 2)
+	check(session.evaluate(mail).should_allow, "Correo con las tres políticas correctas")
+	for key in ["sender_address", "mail_key", "location", "time", "employee_id"]:
+		var changed := mail.duplicate(true)
+		changed.fields[key] = "incorrecto"
+		check(not session.evaluate(changed).should_allow, "Se bloquea al fallar " + key)
+		changed.fields.erase(key)
+		check(not session.evaluate(changed).should_allow, "Se bloquea si falta " + key)
+	mail.fields.mail_key = "incorrecta"
+	check(GameSession.new(data, 0).evaluate(mail).should_allow, "El día 1 solo exige dominio")
+	check(not GameSession.new(data, 1).evaluate(mail).should_allow, "El día 2 ya exige clave")
+	mail.fields.mail_key = employee.mail_key
+	mail.fields.location = "Puerto Niebla"
+	check(GameSession.new(data, 1).evaluate(mail).should_allow, "La ubicación empieza a exigirse el día 3")
 
 
-func test_timeout_ends_the_shift() -> void:
-	var session := GameSession.new(data, 0)
-	session.start()
-	session.decide(session.evaluate(session.current_request())["should_allow"])
-	session.tick(session.time_total - 1.0)
-	check(session.running, "El turno sigue mientras quede tiempo")
-	session.tick(5.0)
-	check(session.ended, "El turno termina al agotarse el tiempo")
-	check_equal(session.summary["reason"], "timeout", "Motivo: tiempo agotado")
-	check_equal(session.summary["unattended"], session.summary["total"] - 1, "Cuenta las solicitudes sin atender")
-	check_equal(session.time_left, 0.0, "El reloj no baja de cero")
+func test_variants_change_content_without_mutating_data() -> void:
+	for day_index in data.days.size():
+		var before := JSON.stringify(data.days[day_index])
+		var seen := {}
+		for attempt in 20:
+			seed(attempt + 50)
+			var session := GameSession.new(data, day_index)
+			var ids: Array = []
+			for request in session.queue:
+				check(not ids.has(request.id), "No se repite un correo en la bandeja")
+				ids.append(request.id)
+			ids.sort()
+			seen[str(ids)] = true
+			check_equal(session.queue.size(), data.days[day_index].requests.size(), "La cantidad de correos se mantiene")
+		check(seen.size() > 1, "Cambia el contenido, no solo el orden")
+		check_equal(JSON.stringify(data.days[day_index]), before, "La selección no modifica el banco de datos")
 
 
 func test_signals_are_emitted() -> void:

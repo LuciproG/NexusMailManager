@@ -1,7 +1,7 @@
 extends Node
 ## Prueba automática de la interfaz. Recorre el juego completo pulsando los
 ## botones reales: cada día con decisiones perfectas, un fin del juego por
-## errores acumulados y un turno que se queda sin tiempo.
+## errores acumulados y un turno sin límite de tiempo.
 ##   godot --headless --path . -- --smoke-test
 ## Termina con código 0 si todo funciona y 1 si algo falla.
 
@@ -99,6 +99,10 @@ func _play_shift(strategy: String, screenshot_name: String = "") -> void:
 	await _click(shift.nav_buttons[2])
 	shift.reference_panel.employee_list.select(3)
 	shift.reference_panel.employee_list.item_selected.emit(3)
+	var directory_text := _visible_text(shift.reference_panel)
+	var key: String = GameData.data.employee_list[3].mail_key
+	if directory_text.has(key) != (session.day_index >= 1):
+		_fail("La clave del directorio debe aparecer a partir del día 2")
 	if session.day_index == 2:
 		await _screenshot("directory")
 	await _click(shift.nav_buttons[0])
@@ -156,6 +160,7 @@ func _run() -> void:
 		if not _expect_screen("briefing"):
 			break
 		await _screenshot("briefing_%d" % (day_index + 1))
+		seed(1000 + day_index)
 		await _click(_main.current_screen.start_button)
 		await _frames()
 		if not _expect_screen("shift"):
@@ -181,6 +186,7 @@ func _run() -> void:
 	await _frames()
 	if _expect_screen("title"):
 		await _click(_main.current_screen.day_buttons[0])
+		seed(1000)
 		await _frames()
 		await _click(_main.current_screen.start_button)
 		await _frames()
@@ -199,7 +205,7 @@ func _run() -> void:
 			await _frames()
 			_expect_screen("briefing")
 
-	# 3. Turno que se queda sin tiempo.
+	# 3. Reintento sin reloj; la carta llega solo al resolver toda la cola.
 	if _expect_screen("briefing"):
 		await _click(_main.current_screen.start_button)
 		await _frames()
@@ -207,16 +213,20 @@ func _run() -> void:
 			var shift: Control = _main.current_screen
 			if shift.session.dismissed or shift.session.position != 0 or not shift.session.history.is_empty():
 				_fail("Reintentar debe limpiar el estado del turno")
-			await _click(shift.block_button)
-			shift.session.time_left = 0.05
+			if shift.has_method("_process") or shift.session.has_method("tick"):
+				_fail("El turno no debe tener una cuenta atrás")
+			if shift._clock.text != Loc.text("MAIL_UNTIMED"):
+				_fail("La cabecera debe indicar que no hay límite de tiempo")
+			var correct: bool = shift.session.evaluate(shift.session.current_request()).should_allow
+			await _click(shift.block_button if correct else shift.allow_button)
 			await _frames(30)
+			_expect_screen("shift")
+			while shift.session.running:
+				correct = shift.session.evaluate(shift.session.current_request()).should_allow
+				await _click(shift.allow_button if correct else shift.block_button)
 			if _expect_screen("summary"):
 				_check_letter("warning")
 				await _screenshot("warning")
-				if _main.current_screen.summary["reason"] != "timeout":
-					_fail("El turno debería terminar por tiempo")
-				else:
-					print("OK     El turno termina al agotarse el tiempo")
 				await _click(_main.current_screen.menu_button)
 				await _frames()
 				_expect_screen("title")

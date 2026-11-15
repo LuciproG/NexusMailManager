@@ -189,3 +189,21 @@ func test_callback_valid() -> void:
 func test_callback_invalid() -> void:
 	expect_fail("callback", _call(false), "REASON_CALLBACK_DENIED", "La persona niega la solicitud")
 	expect_fail("callback", {"type": "call", "fields": {}}, "REASON_CALLBACK_DENIED", "Llamada sin verificación")
+
+
+func test_mail_key_matches_sender_directory() -> void:
+	var employee: Dictionary = data.employees["BL-1003"]
+	var mail := {"type": "email", "fields": {"employee_id": employee.id,
+		"sender_address": employee.email, "mail_key": employee.mail_key}}
+	expect_pass("mail_key", mail, "Clave de la ficha del remitente")
+	mail.fields.mail_key = ""
+	expect_fail("mail_key", mail, "REASON_MAIL_KEY", "No acepta clave vacía")
+	mail.fields.mail_key = employee.mail_key.to_lower()
+	expect_fail("mail_key", mail, "REASON_MAIL_KEY", "Distingue mayúsculas")
+	mail.fields.mail_key = data.employees["BL-1002"].mail_key
+	expect_fail("mail_key", mail, "REASON_MAIL_KEY", "No acepta la clave de otro empleado")
+	mail.fields.mail_key = employee.mail_key
+	mail.fields.sender_address = data.employees["BL-1002"].email
+	expect_fail("mail_key", mail, "REASON_MAIL_IDENTITY", "El código no puede pertenecer a otro remitente")
+	mail.fields.employee_id = "desconocido"
+	expect_fail("mail_key", mail, "REASON_UNKNOWN_EMPLOYEE", "Empleado inexistente")

@@ -8,7 +8,7 @@ Presentación: 26 de noviembre de 2026; hora y zona horaria por confirmar.
 Acceso a Fable 5.2: hasta el 16 de noviembre de 2026.
 
 ## Fuente de requisitos
-[FABLE_PROMPT.md](FABLE_PROMPT.md) conserva el encargo inicial. El encargo de actualización del 12 de noviembre de 2026 sustituye sus requisitos sobre empresa, interfaz, señales durante el turno y condición de despido. El resto del alcance sigue vigente.
+[FABLE_PROMPT.md](FABLE_PROMPT.md) conserva el encargo inicial. El encargo de actualización del 12 de noviembre de 2026 sustituye sus requisitos sobre empresa, interfaz, señales durante el turno y condición de despido. El encargo del 14 de noviembre sustituye además el temporizador y la separación por tipos: correos sin límite de tiempo, variantes aleatorias y políticas acumuladas sobre cada correo. El resto del alcance sigue vigente.
 
 ## Idioma
 - Texto del juego, datos JSON, comentarios, documentación y mensajes de commit en español.
@@ -17,11 +17,11 @@ Acceso a Fable 5.2: hasta el 16 de noviembre de 2026.
 - Todo el texto visible para el jugador debe centralizarse en un solo archivo de traducción en español, preparado para añadir inglés.
 
 ## Alcance jugable
-Implementar el motor completo y los Días 1 a 3, con reglas acumulativas: dominio del remitente, política de contraseñas con medidor de entropía, y ubicación y hora del inicio de sesión.
+Implementar el motor completo y los Días 1 a 3, con reglas acumulativas: dominio del remitente, clave del correo contrastada con el directorio desde el Día 2, y ubicación y hora de la sesión de envío desde el Día 3.
 El concepto admite correos, inicios de sesión, descargas, memorias USB y llamadas.
 Preparar la estructura para que los Días 4 a 7 sean principalmente datos, según el encargo.
 Las únicas decisiones de inspección son PERMITIR y BLOQUEAR.
-Cada turno dura unos tres minutos e incluye briefing, cola, documentos, reglamento, directorio, registro interno de consecuencias y correo de cierre. Tres decisiones erróneas de cualquier tipo implican despido al cierre, por cola agotada o por tiempo.
+Cada turno no tiene límite de tiempo e incluye briefing, cola, documentos, reglamento, directorio, registro interno de consecuencias y correo de cierre. Tres decisiones erróneas de cualquier tipo implican despido al cierre, por cola agotada.
 
 ## Arquitectura y verificación
 Datos de días, reglas, solicitudes y empleados en JSON bajo res://data/.
@@ -67,3 +67,11 @@ Cada persona debe pedir a su agente que consulte las novedades.
 - Archivos: datos de empresa, empleados y Días 1 a 3; pruebas y README. Sin cambios en la interfaz de los validadores.
 - Las imitaciones conservan la decisión BLOQUEAR; el dominio anterior queda como ejemplo de remitente no autorizado.
 - Verificación: 804 comprobaciones sin fallos y prueba de interfaz superada en los tres días, cierre por tiempo y despido.
+
+## Correos y políticas acumulativas — 14 de noviembre de 2026
+
+- Responsable: Luciano con Codex. Encargo actual: quitar el límite de tiempo, variar los correos falsos y acumular dominio, clave y perfil de sesión sobre los mismos correos.
+- Estado inicial: copia limpia en `codex/update-mail-domain`; consulta de GitHub sin incidencias ni solicitudes abiertas. Rama de entrega: `codex/cumulative-mail-policies`. La publicación del 14 de noviembre fue autorizada por Luciano; se habilitó la escritura de Git mediante el permiso del entorno. Sin incidencias abiertas; la solicitud #3 del dominio continúa abierta. No se publicaron mensajes a otros participantes.
+- Archivos compartidos: sesión, bandeja, ficha, directorio, briefing, datos de los tres días, empleados, reglas, traducción y pruebas. El validador de clave conserva la interfaz `validate(request, context)`.
+- Criterios: fin solo por cola, mezcla estable de correos legítimos y falsos con alternativas de contenido, clave visible desde el Día 2, comprobaciones acumuladas y reintento limpio. Los identificadores de empleados se conservan.
+- Verificación de lógica y datos: 2227 comprobaciones sin fallos, incluidos todos los originales y variantes. Recorrido completo de interfaz superado tanto sin ventana como con renderizado a 1280×720; comprobados los tres días, cierre, despido, advertencia, reintento, ausencia de reloj y visibilidad de claves por día. Capturas temporales de correo y directorio revisadas visualmente. El entorno impide guardar la caché gráfica de Godot, sin afectar el recorrido. Verificación repetida antes de publicar: 2227 comprobaciones sin fallos y recorrido de interfaz sin ventana. Godot no pudo escribir su archivo de registro del usuario. Entrega mediante commit y solicitud de cambios dirigida a `codex/update-mail-domain`, base de la solicitud #3.

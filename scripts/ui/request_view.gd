@@ -46,7 +46,7 @@ func show_request(request: Dictionary, number: int, total: int) -> void:
 
 	if fields.has("body"):
 		add_child(UiKit.label(Loc.text(fields.body), 30, "ink", true))
-	if request.type != "email":
+	if request.type != "email" or fields.has("employee_id"):
 		var attachment := UiKit.panel("document", "border", 22)
 		var record := UiKit.vbox(10)
 		attachment.add_child(record)
@@ -54,7 +54,7 @@ func show_request(request: Dictionary, number: int, total: int) -> void:
 		record.add_child(UiKit.label(Loc.text("MAIL_ATTACHMENT"), 22, "accent"))
 		for field_info in type_info.get("fields", []):
 			var key := String(field_info.key)
-			if fields.has(key):
+			if fields.has(key) and (request.type != "email" or key not in ["sender_name", "sender_address", "subject", "body"]):
 				var value := str(fields[key])
 				record.add_child(UiKit.labeled_value(Loc.text(field_info.label), Loc.text(value), field_info.get("highlight", false)))
 				if field_info.get("widget", "") == WIDGET_ENTROPY:
