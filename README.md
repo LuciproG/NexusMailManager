@@ -117,6 +117,8 @@ Los campos de cada tipo están en `data/request_types.json`. Opcionales en cualq
 ### Variantes y políticas acumulativas
 Cada solicitud puede incluir `"variants": [...]`: una lista de correos completos alternativos, con identificadores únicos. Al iniciar o reintentar, se elige al azar el original o una variante para cada posición y después se baraja la cola. Así se mantienen 10, 11, 13 y 20 correos por día y cambia su contenido, no solo el orden. Una selección aleatoria puede coincidir con otra anterior.
 
+Al armar la cola se evita repetir el mismo asunto dentro de un día. Para que todas las variantes puedan salir, cada opción de un día (original o variante) debe tener un `subject` distinto al de las demás solicitudes de ese día; las pruebas lo comprueban. Los asuntos y cuerpos genéricos reutilizables son las claves `MAIL_CASE_n_SUBJECT` y `MAIL_CASE_n_BODY` del CSV.
+
 En los Días 1 a 3 hay dos alternativas por cada correo bloqueable: 36 correos falsos adicionales en los Días 1 a 3. El Día 4 incluye una variante para sus primeros 18 correos. Cada variante debe conservar una dificultad comparable y su `expected` se comprueba automáticamente. Tanto originales como variantes se validan en las pruebas.
 
 Desde el Día 2, cada correo necesita `employee_id` y `mail_key`; el código identifica una ficha y la dirección completa debe corresponder a ella. Desde el Día 3 también necesita `location` y `time`. No basta con cumplir la regla nueva: todas las vigentes deben pasar. Los campos opcionales del tipo `email` permiten que el Día 1 y las cartas de Bell no muestren datos que no necesitan; los validadores rechazan los campos ausentes cuando la regla ya está activa.
