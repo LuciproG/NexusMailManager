@@ -166,3 +166,32 @@ func test_signals_are_emitted() -> void:
 	check_equal(counters["requests"], session.queue.size(), "Una señal por solicitud mostrada")
 	check_equal(counters["decisions"], session.queue.size(), "Una señal por decisión")
 	check_equal(counters["finished"], 1, "Una sola señal de final")
+
+
+func test_subjects_do_not_repeat_within_a_day() -> void:
+	for index in data["days"].size():
+		for attempt in 40:
+			seed(7000 + attempt)
+			var session := GameSession.new(data, index)
+			var subjects := {}
+			var repeated := ""
+			for request in session.queue:
+				var subject := str(request.get("fields", {}).get("subject", ""))
+				if subjects.has(subject):
+					repeated = subject
+				subjects[subject] = true
+			check(repeated.is_empty(), "Día %d, semilla %d: se repite el asunto '%s'" % [index + 1, attempt, repeated])
+			check_equal(session.queue.size(), data["days"][index]["requests"].size(), "Día %d: una solicitud por plantilla" % (index + 1))
+
+
+func test_every_variant_can_be_selected() -> void:
+	for index in data["days"].size():
+		var seen := {}
+		for attempt in 300:
+			seed(9000 + attempt)
+			for request in GameSession.build_queue(data["days"][index]["requests"]):
+				seen[request["id"]] = true
+		for template in data["days"][index]["requests"]:
+			check(seen.has(template["id"]), "La solicitud base '%s' puede salir" % template["id"])
+			for variant in template.get("variants", []):
+				check(seen.has(variant["id"]), "La variante '%s' puede salir" % variant["id"])

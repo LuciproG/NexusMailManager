@@ -125,6 +125,9 @@ func _play_shift(strategy: String, screenshot_name: String = "") -> void:
 				for entry in document.fields:
 					if entry.key == "file_name" and not displayed.has(entry.value):
 						_fail("No se muestra el nombre completo del archivo adjunto")
+			var reader_bar: VScrollBar = shift._reader_scroll.get_v_scroll_bar()
+			if reader_bar.max_value - reader_bar.page > 1.0:
+				_fail("El correo '%s' obliga a desplazar el panel para ver los adjuntos" % session.current_request().id)
 		var allow: bool = session.evaluate(session.current_request()).should_allow
 		if strategy == "mixed" and index < 3:
 			allow = not allow
