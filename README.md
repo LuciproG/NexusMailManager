@@ -3,7 +3,7 @@
 Juego de inspección sobre ciberseguridad para Uninorte Gamers Fest, con presentación el 26 de noviembre de 2026. Inspirado únicamente en la mecánica de Papers, Please; arte, nombre e interfaz originales. Todo es una simulación ficticia: empresas, personas, dominios y datos son inventados.
 
 ## Estado
-El motor y los Días 1 a 4 son jugables en el cliente de correo de NEXUS Administrative Group. [FABLE_PROMPT.md](FABLE_PROMPT.md) conserva el encargo inicial. La revisión del 12 de noviembre cambió la empresa, la interfaz y el cierre de los turnos. El encargo del 14 de noviembre añade variantes de correos y aplica las políticas acumuladas a cada correo; sustituye esos apartados del encargo inicial sin modificar FABLE_PROMPT.md. Los Días 5 a 7 ya tienen validador, tipo de solicitud y textos; falta escribir sus archivos de día (ver [Días 5 a 7](#días-5-a-7)).
+El motor y los Días 1 a 7 son jugables en el cliente de correo de NEXUS Administrative Group. [FABLE_PROMPT.md](FABLE_PROMPT.md) conserva el encargo inicial. La revisión del 12 de noviembre cambió la empresa, la interfaz y el cierre de los turnos. El encargo del 14 de noviembre añade variantes de correos y aplica las políticas acumuladas a cada correo; sustituye esos apartados del encargo inicial sin modificar FABLE_PROMPT.md. Los Días 5 a 7 combinan todas las reglas con eventos especiales, correos de seguimiento, posponer y comparar (ver [Días 5 a 7](#días-5-a-7-eventos-seguimientos-posponer-y-comparar)).
 
 ## Concepto y ciclo
 El jugador es analista en la puerta de entrada digital de la empresa ficticia NEXUS Administrative Group. Inspecciona solicitudes una por una y decide PERMITIR o BLOQUEAR.
@@ -19,6 +19,9 @@ El jugador es analista en la puerta de entrada digital de la empresa ficticia NE
 | 2 | La clave debe coincidir con la ficha del remitente en el directorio; se mantiene el dominio | Correos con clave |
 | 3 | Se suman ubicación y hora de la sesión de envío al dominio y la clave | Correos con clave, ubicación y hora |
 | 4 | Cada adjunto debe tener una extensión aprobada; se conservan las reglas anteriores | Correos con y sin archivos |
+| 5 | Sin regla nueva: todas a la vez. Se puede posponer | Avalancha, ejecutivos con prisa y remitentes conocidos con datos sospechosos |
+| 6 | Sin regla nueva. Se pueden comparar dos correos | Mensajes gemelos, falsas correcciones y conversaciones secuestradas |
+| 7 | Sin regla nueva | Reclamos tras un bloqueo y ataques que corrigen sus fallos en nuevos intentos |
 
 ## Cómo ejecutarlo
 Requiere Godot 4.7.2 (versión estándar, no .NET).
@@ -49,7 +52,7 @@ Pruebas de validadores, datos y lógica del turno:
 godot --headless --path . --script res://tests/run_tests.gd
 ```
 
-Prueba de interfaz, que recorre el juego completo pulsando los botones reales (los cuatro días con decisiones perfectas, un turno con tres errores, un reintento y una advertencia al completar la cola):
+Prueba de interfaz, que recorre el juego completo pulsando los botones reales (los siete días con decisiones perfectas, el uso de POSPONER y COMPARAR con el mouse, un turno con tres errores, un reintento y una advertencia al completar la cola):
 
 ```bash
 godot --headless --path . -- --smoke-test
@@ -57,7 +60,7 @@ godot --headless --path . -- --smoke-test
 
 Ambas terminan con código 0 si todo pasa y 1 si algo falla. Sin `--headless`, la prueba de interfaz acepta `--screenshots=<carpeta>` para guardar las pantallas en una carpeta existente y `--capture-size=1280x720` o `--capture-size=1920x1080` para fijar y verificar su resolución.
 
-La revisión del Día 4 pasa 3289 comprobaciones automáticas y el recorrido completo de los cuatro días sin ventana y con renderizado a 1280×720 y 1920×1080. Las capturas en `docs/screenshots/` corresponden a la interfaz anterior.
+La revisión del Día 4 pasó 3289 comprobaciones automáticas y el recorrido completo de los cuatro días sin ventana y con renderizado a 1280×720 y 1920×1080. La revisión de los Días 5 a 7 pasa 10578 comprobaciones y el recorrido de los siete días sin ventana; los días nuevos se jugaron además con ventana a 1280×720. Las capturas en `docs/screenshots/` corresponden a la interfaz anterior.
 
 Las pruebas de datos revisan también el contenido: que cada clave de texto exista en la traducción, que cada solicitud tenga los campos de su tipo y que la decisión calculada por los validadores coincida con el campo `expected`. Conviene ejecutarlas después de añadir contenido.
 
@@ -171,20 +174,58 @@ El Día 4 mezcla correos legítimos e intrusivos con y sin archivos, archivos co
 
 Opcionales del día: `"shuffle": true` baraja la cola y `"date": "AAAA-MM-DD"` cambia la fecha de «hoy» que usan los certificados.
 
-### Días 5 a 7
-Ya existen el validador, el tipo de solicitud, los textos de la regla y las pruebas de cada uno. Falta crear los archivos de día.
+### Días 5 a 7: eventos, seguimientos, posponer y comparar
+Los Días 5 a 7 no añaden reglas: combinan dominio, clave, ubicación, hora y adjuntos en cada correo y suben la dificultad con eventos especiales. Todo se define en el archivo del día.
 
-| Día | Regla (`new_rules`) | Tipo de solicitud | Datos de consulta |
+| Día | Novedad | Eventos del banco | Eventos por turno |
 | --- | --- | --- | --- |
-| 5 | `certificate` | `website` | `trusted_issuers` en `references.json` y la fecha del día |
-| 6 | `two_factor` | `two_factor` | Documento `device_panel` adjunto a la solicitud |
-| 7 | `callback` | `call` | Verificación `callback` en la solicitud |
+| 5 | Posponer | Avalancha, ejecutivos con prisa, remitentes conocidos con un dato cambiado | 2 de 3 |
+| 6 | Comparar | Mensajes gemelos, falsas correcciones, conversación secuestrada | 3 de 5 |
+| 7 | Reclamos y reintentos | Avalancha, gemelos, presión, conversación secuestrada, falsa corrección | 3 de 5 |
+
+**Eventos.** `"events"` es el banco de eventos del día y `"event_count"` cuántos se eligen al azar en cada turno. Sus correos no están en la bandeja al empezar: llegan durante el turno y pasan al frente de la cola.
+
+```json
+{
+  "id": "d5_e1", "placement": "burst", "notice": "EVENT_BURST_NOTICE",
+  "requests": [ { "id": "d5_e1_a1", "type": "email", "expected": "allow", "fields": { } } ]
+}
+```
+
+- `"placement": "burst"`: todos los correos llegan juntos (avalancha).
+- `"placement": "spread"`: llegan en orden, con otros correos entre ellos (gemelos, hilos, correcciones).
+- `"notice"` es opcional: la clave del aviso que se muestra al llegar, con `{count}`. Sin ella se usa un aviso genérico.
+
+**Correos de seguimiento.** Cualquier solicitud puede llevar `"follow_ups"`: correos que llegan después de la decisión del jugador.
+
+```json
+"follow_ups": [
+  { "when": "blocked", "delay": 2, "request": { "id": "d7_r05_c1", "type": "email", "expected": "allow", "fields": { } } }
+]
+```
+
+- `"when"`: `"blocked"`, `"allowed"` o `"any"`. Depende de lo que hizo el jugador, no de si acertó, así que la llegada del correo no revela el resultado. Por eso hay reclamos tanto de remitentes legítimos como de atacantes.
+- `"delay"`: cuántas decisiones después llega.
+- Un seguimiento puede tener sus propios `"follow_ups"`: así se encadenan los reintentos de un atacante que corrige un fallo cada vez.
+
+**Posponer.** `"postpone_limit": 3` permite enviar la solicitud en turno al final de la cola ese número de veces por día. No cuenta como decisión y ningún correo queda sin resolver. Sin la clave, o con 0, el botón no aparece.
+
+**Comparar.** `"compare": true` muestra el botón COMPARAR: abre junto al correo en turno cualquier otro de la lista, para buscar la diferencia entre dos mensajes parecidos.
+
+**Novedades del briefing.** `"notes": [{ "title": "CLAVE", "text": "CLAVE" }]` añade avisos que no son reglas.
+
+**Límite de errores por día.** `"dismissal_error_limit"` en un día sustituye el valor de `game_config.json`.
+
+Cada correo de un evento o de un seguimiento es una solicitud completa: necesita `id` único y admite `expected`, que las pruebas comprueban igual que en las demás.
+
+### Reglas disponibles sin usar
+Los validadores `password_policy`, `file_hash`, `certificate`, `two_factor` y `callback` y sus tipos de solicitud siguen en el proyecto con pruebas, pero ningún día los usa. Para activar uno, añade su `id` a `"new_rules"` en un día y escribe solicitudes de su tipo.
 
 Ejemplo de solicitud 2FA con el panel del dispositivo:
 
 ```json
 {
-  "id": "d6_r01", "type": "two_factor", "expected": "block",
+  "id": "d8_r01", "type": "two_factor", "expected": "block",
   "fields": { "employee_name": "Sara Benítez", "employee_id": "BL-1005", "twofa_code": "482913" },
   "documents": [
     { "id": "device_panel", "title": "DOC_DEVICE_PANEL",
@@ -197,10 +238,10 @@ Ejemplo de llamada con verificación (el botón revela el texto de `"result"`; `
 
 ```json
 {
-  "id": "d7_r01", "type": "call", "expected": "block",
-  "fields": { "caller_name": "Valentina Rojas", "caller_number": "Número oculto", "call_request": "D7_R01_REQUEST" },
+  "id": "d8_r02", "type": "call", "expected": "block",
+  "fields": { "caller_name": "Valentina Rojas", "caller_number": "Número oculto", "call_request": "D8_R02_REQUEST" },
   "verifications": [
-    { "id": "callback", "label": "VERIFY_CALLBACK", "result": "D7_R01_CALLBACK", "confirms": false }
+    { "id": "callback", "label": "VERIFY_CALLBACK", "result": "D8_R02_CALLBACK", "confirms": false }
   ]
 }
 ```
@@ -232,14 +273,20 @@ Pon en `art/` un archivo con el mismo nombre que el que quieres reemplazar (`png
 - **El turno termina** únicamente al vaciar la cola. Dos variantes por categoría en `game_config.json` enlazan asunto y cuerpo en el CSV. El cliente elige una al cierre y la mantiene al releer el correo.
 - **Claves ficticias de verificación.** Se muestran en el directorio desde el Día 2 y se comparan de forma exacta. No son contraseñas de acceso. El validador de contraseñas y su medidor se conservan como recursos opcionales, fuera de los Días 1 a 4.
 - **Selección de día en el menú** para poder mostrar cualquier día en la feria. El saldo se acumula solo al avanzar de un día al siguiente.
-- **Validadores y tipos de solicitud de los Días 5 a 7 incluidos**, con pruebas, para que esos días sean solo datos.
+- **Días 5 a 7 sin reglas nuevas.** La dificultad sube por volumen, por combinar todas las reglas y por eventos elegidos al azar en cada turno. Sustituyen a los días de certificados, 2FA y llamadas previstos en el encargo inicial, cuyos validadores se conservan sin usar.
+- **Los correos nuevos pasan al frente de la cola**, detrás de los que llegaron antes, para que una avalancha interrumpa de verdad y los hilos conserven su orden.
+- **Los seguimientos dependen de la decisión, no del acierto.** Tanto los remitentes legítimos como los atacantes reclaman tras un bloqueo, de modo que recibir un reclamo no revela si la decisión fue correcta.
+- **Posponer tiene usos limitados** (3 o 4 por día) y no evita decidir: la solicitud vuelve al final de la cola.
+- **Comparar no señala la diferencia.** Solo pone dos correos lado a lado; encontrarla es tarea del jugador.
 - **Sin dependencias externas.** Las pruebas usan un ejecutor propio en `tests/`.
 
 ## Problemas conocidos
 - **No se ha probado una exportación.** Al exportar hay que incluir los archivos de datos con el filtro `*.json` en «Recursos» del ajuste de exportación; de lo contrario el juego exportado no encuentra `data/` ni `art/palette.json`.
 - **Sin guardado de progreso.** Al volver al menú el saldo se reinicia.
 - **Sin sonido, animaciones ni tutorial interactivo.**
-- **Los Días 5 a 7 no tienen contenido** y sus solicitudes no se han visto en pantalla, solo sus validadores están probados.
+- **Los Días 5 a 7 no se han probado con jugadores.** El despido sigue a los tres errores aunque esos días tienen entre 19 y 30 correos; puede resultar demasiado exigente.
+- **Las cartas de José Bell no mencionan los eventos** ni cambian en los días nuevos.
+- **En la comparación, la vista compacta puede necesitar desplazamiento** en correos con varios adjuntos.
 - La revisión gráfica cubrió 1280×720 y 1920×1080 en formato 16:9.
 - **El equilibrio de lectura y dificultad no se ha probado con jugadores.**
 - **Los hashes de `references.json` son cadenas ficticias de 32 caracteres**, no SHA-256 reales.
