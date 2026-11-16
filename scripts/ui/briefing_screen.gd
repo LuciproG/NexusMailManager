@@ -54,6 +54,18 @@ func _ready() -> void:
 		rule_box.add_child(UiKit.label(Loc.text(String(rule.get("text", "")), args), 26, "text", true))
 		content.add_child(rule_frame)
 
+	# Novedades que no son reglas: mecánicas o avisos del día ("notes" en el JSON).
+	var notes: Array = day.get("notes", [])
+	if not notes.is_empty():
+		content.add_child(UiKit.label(Loc.text("BRIEFING_NOTES"), 28, "warning"))
+	for note in notes:
+		var note_frame := UiKit.panel("document", "border", 18)
+		var note_box := UiKit.vbox(8)
+		note_frame.add_child(note_box)
+		note_box.add_child(UiKit.label(Loc.text(String(note.get("title", ""))), 30, "accent", true))
+		note_box.add_child(UiKit.label(Loc.text(String(note.get("text", "")), args), 26, "text", true))
+		content.add_child(note_frame)
+
 	var previous_rules: int = GameSession.collect_active_rules(GameData.data, day_index).size() - new_rules.size()
 	if previous_rules > 0:
 		content.add_child(UiKit.label(Loc.text("BRIEFING_ACTIVE_RULES", {"count": previous_rules}), 24, "text_dim", true))

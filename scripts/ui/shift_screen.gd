@@ -15,6 +15,9 @@ var summary: Dictionary = {}
 var allow_button: Button
 var block_button: Button
 var resume_button: Button
+var postpone_button: Button
+var compare_button: Button
+var compare_view: VBoxContainer
 var next_button: Button
 var retry_button: Button
 var menu_button: Button
@@ -31,6 +34,8 @@ var _actions: HBoxContainer
 var _status: Label
 var _shift_state: Label
 var _selected := 0
+var _comparing := false
+var _compare_scroll: ScrollContainer
 var _bell: Dictionary = {}
 
 
@@ -94,9 +99,18 @@ func _ready() -> void:
 	_mail_columns.add_child(paper)
 	var reader := UiKit.vbox(18)
 	paper.add_child(reader)
+	var panes := UiKit.hbox(24)
+	panes.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	reader.add_child(panes)
 	request_view = RequestView.new()
 	_reader_scroll = UiKit.scroll(request_view)
-	reader.add_child(_reader_scroll)
+	panes.add_child(_reader_scroll)
+	# Segundo panel para comparar el correo en turno con otro de la lista.
+	compare_view = RequestView.new()
+	compare_view.compact = true
+	_compare_scroll = UiKit.scroll(compare_view)
+	_compare_scroll.visible = false
+	panes.add_child(_compare_scroll)
 	reader.add_child(HSeparator.new())
 	_status = UiKit.label("", 23, "muted_ink", true)
 	reader.add_child(_status)
@@ -108,6 +122,12 @@ func _ready() -> void:
 	block_button.pressed.connect(_decide.bind(false))
 	_actions.add_child(allow_button)
 	_actions.add_child(block_button)
+	postpone_button = UiKit.button("", Vector2(250, 104), 24)
+	postpone_button.pressed.connect(_postpone)
+	_actions.add_child(postpone_button)
+	compare_button = UiKit.button(Loc.text("BUTTON_COMPARE"), Vector2(230, 104), 24)
+	compare_button.pressed.connect(_toggle_compare)
+	_actions.add_child(compare_button)
 	resume_button = UiKit.button(Loc.text("MAIL_RETURN"))
 	resume_button.pressed.connect(_open_current)
 	_actions.add_child(resume_button)
@@ -116,6 +136,7 @@ func _ready() -> void:
 	_open_folder(0)
 	session.request_changed.connect(_on_request_changed)
 	session.finished.connect(_on_finished)
+	session.mail_arrived.connect(_on_mail_arrived)
 
 
 func _add_nav(nav: VBoxContainer, caption: String, icon_name: String) -> void:
@@ -156,7 +177,38 @@ func _on_request_changed(_request: Dictionary) -> void:
 	_open_current()
 
 
+## Aviso neutral de correos nuevos; no indica si la decisión fue acertada.
+func _on_mail_arrived(count: int, notice: String) -> void:
+	var key := notice
+	if key.is_empty():
+		key = "MAIL_ARRIVED_ONE" if count == 1 else "MAIL_ARRIVED_MANY"
+	_status.text = Loc.text("MAIL_RECEIPT") + " " + Loc.text(key, {"count": count})
+
+
+## Deja la solicitud en turno para el final de la cola.
+func _postpone() -> void:
+	if session.running and _selected == session.position and session.postpone():
+		_status.text = Loc.text("MAIL_POSTPONED")
+		_refresh_actions()
+
+
+func _toggle_compare() -> void:
+	_set_comparing(not _comparing)
+	_show_message(session.position)
+
+
+func _set_comparing(enabled: bool) -> void:
+	_comparing = enabled
+	request_view.compact = enabled
+	_compare_scroll.visible = enabled
+	compare_button.text = Loc.text("BUTTON_COMPARE_CLOSE" if enabled else "BUTTON_COMPARE")
+	if enabled:
+		UiKit.clear(compare_view)
+		compare_view.add_child(UiKit.label(Loc.text("COMPARE_HINT"), 24, "muted_ink", true))
+
+
 func _open_current() -> void:
+	_set_comparing(false)
 	_refresh_list()
 	_show_message(-1 if session.ended else session.position)
 	_open_folder(0)
@@ -188,6 +240,11 @@ func _on_finished(result: Dictionary) -> void:
 
 
 func _show_message(index: int) -> void:
+	# En modo comparación, otro correo de la lista se abre en el segundo panel.
+	if _comparing and session.running and index >= 0 and index != session.position:
+		_compare_scroll.scroll_vertical = 0
+		compare_view.show_request(session.queue[index], index + 1, session.queue.size())
+		return
 	_selected = index
 	_reader_scroll.scroll_vertical = 0
 	var request: Dictionary = _bell if index == -1 else session.queue[index]
@@ -205,6 +262,10 @@ func _refresh_actions() -> void:
 	allow_button.visible = current
 	block_button.visible = current
 	resume_button.visible = not current and not session.ended
+	postpone_button.visible = current and session.postpone_limit() > 0
+	postpone_button.disabled = not session.can_postpone()
+	postpone_button.text = Loc.text("BUTTON_POSTPONE", {"count": session.postpones_left()})
+	compare_button.visible = current and bool(session.day.get("compare", false))
 	if session.ended and retry_button == null:
 		if summary.has_next_day:
 			next_button = UiKit.button(Loc.text("SUMMARY_NEXT_DAY", {"day": int(session.day.id) + 1}))
