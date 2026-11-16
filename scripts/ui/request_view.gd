@@ -6,12 +6,13 @@ const UiKit := preload("res://scripts/ui/ui_kit.gd")
 const PasswordTools := preload("res://scripts/core/password_tools.gd")
 const WIDGET_ENTROPY := "entropy"
 const ENTROPY_METER_MAX := 120.0
+const COMPACT_RECORD_FIELDS := 4
 
 var verification_buttons: Array = []
 
 
 func _init() -> void:
-	add_theme_constant_override("separation", 18)
+	add_theme_constant_override("separation", 14)
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 
@@ -28,7 +29,7 @@ func show_request(request: Dictionary, number: int, total: int) -> void:
 	var sender := Loc.text(str(fields.get("sender_name", fields.get("employee_name", fields.get("caller_name", type_info.title)))))
 	var info := UiKit.label(Loc.text("REQUEST_COUNTER", {"position": number, "total": total}) if number > 0 else Loc.text("MAIL_END_NOTE"), 22, "muted_ink")
 	add_child(info)
-	add_child(UiKit.label(subject, 46, "ink", true))
+	add_child(UiKit.label(subject, 40, "ink", true))
 	var header := UiKit.hbox(18)
 	var stamp := UiKit.panel("panel", "border", 12)
 	stamp.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -40,35 +41,67 @@ func show_request(request: Dictionary, number: int, total: int) -> void:
 	if fields.has("sender_address"):
 		contact.add_child(UiKit.label(fields.sender_address, 25, "muted_ink", true))
 	header.add_child(contact)
+	var recipient := UiKit.label(Loc.text("MAIL_TO"), 22, "muted_ink")
+	recipient.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	header.add_child(recipient)
 	add_child(header)
-	add_child(UiKit.label(Loc.text("MAIL_TO"), 22, "muted_ink"))
 	add_child(HSeparator.new())
 
 	if fields.has("body"):
-		add_child(UiKit.label(Loc.text(fields.body), 30, "ink", true))
+		add_child(UiKit.label(Loc.text(fields.body), 28, "ink", true))
 	if request.type != "email" or fields.has("employee_id"):
-		var attachment := UiKit.panel("document", "border", 22)
-		var record := UiKit.vbox(10)
-		attachment.add_child(record)
-		add_child(attachment)
-		record.add_child(UiKit.label(Loc.text("MAIL_ATTACHMENT"), 22, "accent"))
+		var shown: Array = []
+		var has_widget := false
 		for field_info in type_info.get("fields", []):
 			var key := String(field_info.key)
 			if fields.has(key) and (request.type != "email" or key not in ["sender_name", "sender_address", "subject", "body"]):
-				var value := str(fields[key])
-				record.add_child(UiKit.labeled_value(Loc.text(field_info.label), Loc.text(value), field_info.get("highlight", false)))
-				if field_info.get("widget", "") == WIDGET_ENTROPY:
-					record.add_child(_entropy_meter(value))
+				shown.append(field_info)
+				has_widget = has_widget or field_info.get("widget", "") != ""
+		var attachment := UiKit.panel("document", "border", 16)
+		var record := UiKit.vbox(8)
+		attachment.add_child(record)
+		add_child(attachment)
+		record.add_child(UiKit.label(Loc.text("MAIL_ATTACHMENT"), 22, "accent"))
+		# Con cuatro datos o más la ficha usa dos columnas para que los
+		# adjuntos queden a la vista sin desplazar el panel.
+		var rows: Container = record
+		if shown.size() >= COMPACT_RECORD_FIELDS and not has_widget:
+			var grid := GridContainer.new()
+			grid.columns = 2
+			grid.add_theme_constant_override("h_separation", 28)
+			grid.add_theme_constant_override("v_separation", 8)
+			record.add_child(grid)
+			rows = grid
+		for field_info in shown:
+			var value := str(fields[String(field_info.key)])
+			var row := UiKit.labeled_value(Loc.text(field_info.label), Loc.text(value), field_info.get("highlight", false))
+			row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			rows.add_child(row)
+			if field_info.get("widget", "") == WIDGET_ENTROPY:
+				rows.add_child(_entropy_meter(value))
 
-	var documents: Array = request.get("documents", [])
-	if not documents.is_empty():
-		add_child(UiKit.label(Loc.text("REQUEST_DOCUMENTS"), 24, "muted_ink"))
-	for document in documents:
-		add_child(_document(document))
+	_add_documents(request.get("documents", []))
 
 	for verification in request.get("verifications", []):
 		add_child(_verification(verification))
 
+
+## Los documentos de un solo dato (por ejemplo, un archivo adjunto) se listan
+## juntos en una tarjeta compacta; los demás conservan su tarjeta propia.
+func _add_documents(documents: Array) -> void:
+	if documents.is_empty():
+		return
+	var frame := UiKit.panel("document", "border", 16)
+	var box := UiKit.vbox(8)
+	frame.add_child(box)
+	box.add_child(UiKit.label(Loc.text("REQUEST_DOCUMENTS"), 22, "accent"))
+	add_child(frame)
+	for document in documents:
+		var entries: Array = document.get("fields", [])
+		if entries.size() == 1:
+			box.add_child(UiKit.labeled_value(Loc.text(String(document.get("title", ""))), Loc.text(str(entries[0].get("value", ""))), true))
+		else:
+			add_child(_document(document))
 
 ## Medidor educativo: longitud y entropía estimada de la contraseña.
 func _entropy_meter(password: String) -> Control:
