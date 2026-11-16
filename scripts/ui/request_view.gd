@@ -20,6 +20,7 @@ func _init() -> void:
 
 func show_request(request: Dictionary, number: int, total: int) -> void:
 	UiKit.clear(self)
+	add_theme_constant_override("separation", 10 if compact else 14)
 	verification_buttons.clear()
 	if request.is_empty():
 		add_child(UiKit.label(Loc.text("QUEUE_EMPTY"), 30, "text_dim", true))
@@ -31,7 +32,7 @@ func show_request(request: Dictionary, number: int, total: int) -> void:
 	var sender := Loc.text(str(fields.get("sender_name", fields.get("employee_name", fields.get("caller_name", type_info.title)))))
 	var info := UiKit.label(Loc.text("REQUEST_COUNTER", {"position": number, "total": total}) if number > 0 else Loc.text("MAIL_END_NOTE"), 22, "muted_ink")
 	add_child(info)
-	add_child(UiKit.label(subject, 30 if compact else 40, "ink", true))
+	add_child(UiKit.label(subject, 28 if compact else 40, "ink", true))
 	var header := UiKit.hbox(18)
 	var stamp := UiKit.panel("panel", "border", 12)
 	stamp.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -51,7 +52,7 @@ func show_request(request: Dictionary, number: int, total: int) -> void:
 	add_child(HSeparator.new())
 
 	if fields.has("body"):
-		add_child(UiKit.label(Loc.text(fields.body), 23 if compact else 28, "ink", true))
+		add_child(UiKit.label(Loc.text(fields.body), 22 if compact else 28, "ink", true))
 	if request.type != "email" or fields.has("employee_id"):
 		var shown: Array = []
 		var has_widget := false
@@ -77,7 +78,7 @@ func show_request(request: Dictionary, number: int, total: int) -> void:
 			rows = grid
 		for field_info in shown:
 			var value := str(fields[String(field_info.key)])
-			var row := UiKit.labeled_value(Loc.text(field_info.label), Loc.text(value), field_info.get("highlight", false))
+			var row := UiKit.labeled_value(Loc.text(field_info.label), Loc.text(value), field_info.get("highlight", false), 1.0 if compact else 0.55)
 			row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			rows.add_child(row)
 			if field_info.get("widget", "") == WIDGET_ENTROPY:
@@ -101,7 +102,11 @@ func _add_documents(documents: Array) -> void:
 	add_child(frame)
 	for document in documents:
 		var entries: Array = document.get("fields", [])
-		if entries.size() == 1:
+		if entries.size() == 1 and compact:
+			# En la comparación el nombre ocupa todo el ancho para que la
+			# extensión no se parta en dos líneas.
+			box.add_child(UiKit.label(Loc.text(str(entries[0].get("value", ""))), 26, "accent", true))
+		elif entries.size() == 1:
 			box.add_child(UiKit.labeled_value(Loc.text(String(document.get("title", ""))), Loc.text(str(entries[0].get("value", ""))), true))
 		else:
 			add_child(_document(document))

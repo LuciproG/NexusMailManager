@@ -27,18 +27,18 @@ func _ready() -> void:
 	for side in ["margin_left", "margin_right"]:
 		margin.add_theme_constant_override(side, 260)
 	for side in ["margin_top", "margin_bottom"]:
-		margin.add_theme_constant_override(side, 70)
+		margin.add_theme_constant_override(side, 36)
 	add_child(margin)
 
 	var frame := UiKit.panel("panel", "border", 36)
 	margin.add_child(frame)
-	var box := UiKit.vbox(20)
+	var box := UiKit.vbox(16)
 	frame.add_child(box)
 
 	box.add_child(UiKit.label(Loc.text("BRIEFING_HEADING", {"day": day_number}), 28, "text_dim"))
 	box.add_child(UiKit.label(Loc.text(String(day.get("title", ""))), 56, "accent", true))
 
-	var content := UiKit.vbox(20)
+	var content := UiKit.vbox(14)
 	box.add_child(UiKit.scroll(content))
 	content.add_child(UiKit.label(Loc.text(String(day.get("briefing", "")), args), 30, "text", true))
 
