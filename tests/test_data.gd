@@ -129,9 +129,41 @@ func test_employees_are_complete() -> void:
 		check(String(employee.get("email", "")).ends_with("@" + domain), "El correo de '%s' usa el dominio oficial" % employee.get("id", "?"))
 
 
+## Todas las solicitudes de un día: originales, variantes, correos de eventos
+## y correos de seguimiento, por anidados que estén.
 func _all_requests(day: Dictionary) -> Array:
 	var requests: Array = []
 	for request in day.requests:
-		requests.append(request)
-		requests.append_array(request.get("variants", []))
+		_collect(request, requests)
+	for event in day.get("events", []):
+		for request in event.get("requests", []):
+			_collect(request, requests)
 	return requests
+
+
+func _collect(request: Dictionary, requests: Array) -> void:
+	requests.append(request)
+	for variant in request.get("variants", []):
+		_collect(variant, requests)
+	for follow_up in request.get("follow_ups", []):
+		_collect(follow_up.get("request", {}), requests)
+
+
+func test_events_are_well_formed() -> void:
+	for index in data["days"].size():
+		var day: Dictionary = data["days"][index]
+		var events: Array = day.get("events", [])
+		if events.is_empty():
+			continue
+		check(int(day.get("event_count", 0)) > 0 and int(day.get("event_count", 0)) <= events.size(), "Día %d: 'event_count' válido" % (index + 1))
+		var ids := {}
+		for event in events:
+			check(not ids.has(event.get("id", "")), "Día %d: id de evento único '%s'" % [index + 1, event.get("id", "")])
+			ids[event.get("id", "")] = true
+			check(event.get("placement", "burst") in ["burst", "spread"], "El evento '%s' usa una colocación conocida" % event.get("id", ""))
+			check(not event.get("requests", []).is_empty(), "El evento '%s' tiene correos" % event.get("id", ""))
+		for request in _all_requests(day):
+			for follow_up in request.get("follow_ups", []):
+				check(follow_up.get("when", "any") in ["blocked", "allowed", "any"], "Seguimiento de '%s': condición conocida" % request["id"])
+				check(int(follow_up.get("delay", 2)) >= 1, "Seguimiento de '%s': retraso de al menos una decisión" % request["id"])
+				check(not follow_up.get("request", {}).is_empty(), "Seguimiento de '%s': incluye un correo" % request["id"])
