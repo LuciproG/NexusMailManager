@@ -114,9 +114,34 @@ func _play_shift(strategy: String, screenshot_name: String = "") -> void:
 	if shift.allow_button.is_visible_in_tree():
 		_fail("La vista previa no debe permitir tramitar otra solicitud")
 	await _click(shift.resume_button)
+	# Bandeja de pendientes: disponible desde el Día 5.
+	if session.postpone_limit() > 0:
+		var postponed: String = session.current_request().id
+		var uses_left: int = session.postpones_left()
+		await _click(shift.postpone_button)
+		if session.current_request().id == postponed or session.postpones_left() != uses_left - 1 or session.position != 0:
+			_fail("POSPONER debe pasar a otra solicitud sin registrar una decisión")
+		if not _visible_text(shift).has(Loc.text("MAIL_POSTPONED")):
+			_fail("Falta el aviso de solicitud pospuesta")
+	elif shift.postpone_button.is_visible_in_tree():
+		_fail("POSPONER no debe aparecer antes del Día 5")
+	# Comparación lado a lado: disponible desde el Día 6.
+	if session.day.get("compare", false):
+		await _click(shift.compare_button)
+		await _click(shift.message_buttons[2])
+		if not shift._compare_scroll.is_visible_in_tree() or _visible_text(shift.compare_view).size() < 4 or session.position != 0:
+			_fail("COMPARAR debe abrir otro correo junto al que está en turno")
+		if not shift.allow_button.is_visible_in_tree() or not shift.block_button.is_visible_in_tree():
+			_fail("Durante la comparación se debe poder decidir")
+		await _screenshot("compare_%d" % (session.day_index + 1))
+		await _click(shift.compare_button)
+		if shift._compare_scroll.is_visible_in_tree():
+			_fail("La comparación debe poder cerrarse")
+	elif shift.compare_button.is_visible_in_tree():
+		_fail("COMPARAR no debe aparecer antes del Día 6")
 	while session.running:
 		var index: int = session.position
-		if session.day_index == 3:
+		if session.day_index >= 3:
 			var displayed := _visible_text(shift.request_view)
 			var documents: Array = session.current_request().get("documents", [])
 			if displayed.has(Loc.text("REQUEST_DOCUMENTS")) != (not documents.is_empty()):

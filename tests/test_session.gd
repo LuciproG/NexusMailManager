@@ -150,9 +150,11 @@ func test_variants_change_content_without_mutating_data() -> void:
 				check(not ids.has(request.id), "No se repite un correo en la bandeja")
 				ids.append(request.id)
 			ids.sort()
-			seen[str(ids)] = true
+			var events: Array = session.active_events.duplicate()
+			events.sort()
+			seen[str(ids) + str(events)] = true
 			check_equal(session.queue.size(), data.days[day_index].requests.size(), "La cantidad de correos se mantiene")
-		check(seen.size() > 1, "Cambia el contenido, no solo el orden")
+		check(seen.size() > 1, "Cambia el contenido (variantes o eventos), no solo el orden")
 		check_equal(JSON.stringify(data.days[day_index]), before, "La selección no modifica el banco de datos")
 
 
@@ -195,3 +197,228 @@ func test_every_variant_can_be_selected() -> void:
 			check(seen.has(template["id"]), "La solicitud base '%s' puede salir" % template["id"])
 			for variant in template.get("variants", []):
 				check(seen.has(variant["id"]), "La variante '%s' puede salir" % variant["id"])
+
+
+# --- Eventos especiales, correos de seguimiento y bandeja de pendientes ---
+
+func _event_days() -> Array:
+	var result: Array = []
+	for index in data["days"].size():
+		if not data["days"][index].get("events", []).is_empty():
+			result.append(index)
+	return result
+
+
+func _history_ids(session: RefCounted) -> Array:
+	var ids: Array = []
+	for result in session.history:
+		ids.append(result["request"]["id"])
+	return ids
+
+
+func _find(day_index: int, request_id: String) -> Dictionary:
+	for request in data["days"][day_index]["requests"]:
+		if request["id"] == request_id:
+			return request
+	return {}
+
+
+## Juega hasta que la solicitud indicada quede en turno y decide sobre ella.
+func _play_until(session: RefCounted, request_id: String, allow: bool) -> void:
+	var guard := 0
+	while session.running and guard < 500:
+		guard += 1
+		var current: Dictionary = session.current_request()
+		if current["id"] == request_id:
+			session.decide(allow)
+			return
+		session.decide(session.evaluate(current)["should_allow"])
+
+
+func test_days_five_to_seven_exist_without_new_rules() -> void:
+	check_equal(data["days"].size(), 7, "Hay siete días")
+	for index in [4, 5, 6]:
+		var day: Dictionary = data["days"][index]
+		check(day.get("new_rules", []).is_empty(), "El día %d no añade reglas" % (index + 1))
+		check_equal(GameSession.new(data, index).active_rules.size(), 4, "El día %d combina las cuatro reglas" % (index + 1))
+		check(not day.get("events", []).is_empty(), "El día %d tiene eventos especiales" % (index + 1))
+		check(int(day.get("postpone_limit", 0)) > 0, "El día %d permite posponer" % (index + 1))
+	check(not data["days"][4].get("compare", false), "Comparar aparece desde el Día 6")
+	check(data["days"][5].get("compare", false) and data["days"][6].get("compare", false), "Los Días 6 y 7 permiten comparar")
+	check(data["days"][6]["requests"].size() > data["days"][3]["requests"].size() or data["days"][6]["events"].size() > 3, "El último día es el más cargado")
+
+
+func test_events_are_chosen_at_random_and_fully_delivered() -> void:
+	for index in _event_days():
+		var day: Dictionary = data["days"][index]
+		var seen_events := {}
+		for attempt in 40:
+			seed(300 + attempt)
+			var session := GameSession.new(data, index)
+			check_equal(session.active_events.size(), int(day["event_count"]), "Día %d: cantidad de eventos del turno" % (index + 1))
+			var expected_mails: int = day["requests"].size()
+			for event in day["events"]:
+				if session.active_events.has(event["id"]):
+					expected_mails += event["requests"].size()
+					seen_events[event["id"]] = true
+			check_equal(session.queue.size(), day["requests"].size(), "Día %d: los eventos no están en la bandeja al empezar" % (index + 1))
+			_play(session, "perfect")
+			check(session.ended and session._arrivals.is_empty(), "Día %d: no quedan correos sin entregar" % (index + 1))
+			check(session.summary["total"] >= expected_mails, "Día %d: llegaron todos los correos de los eventos" % (index + 1))
+			check_equal(session.summary["correct"], session.summary["total"], "Día %d: partida perfecta con eventos" % (index + 1))
+			check_equal(session.history.size(), session.queue.size(), "Día %d: cada correo recibió una decisión" % (index + 1))
+			var ids := _history_ids(session)
+			for request_id in ids:
+				check_equal(ids.count(request_id), 1, "Día %d: '%s' aparece una sola vez" % [index + 1, request_id])
+		check_equal(seen_events.size(), day["events"].size(), "Día %d: todos los eventos pueden salir" % (index + 1))
+
+
+func test_burst_arrives_together_with_a_notice() -> void:
+	var day: Dictionary = data["days"][4]
+	var burst: Dictionary = {}
+	for event in day["events"]:
+		if event.get("placement", "burst") == "burst" and event["requests"].size() > 1:
+			burst = event
+	check(not burst.is_empty(), "El Día 5 tiene una avalancha")
+	var found := false
+	for attempt in 60:
+		seed(500 + attempt)
+		var session := GameSession.new(data, 4)
+		if not session.active_events.has(burst["id"]):
+			continue
+		found = true
+		var arrivals: Array = []
+		session.mail_arrived.connect(func(count: int, notice: String) -> void: arrivals.append([count, notice]))
+		_play(session, "perfect")
+		var burst_arrival: Array = []
+		for arrival in arrivals:
+			if arrival[1] == burst.get("notice", ""):
+				burst_arrival = arrival
+		check(not burst_arrival.is_empty(), "La avalancha anuncia su llegada")
+		check(burst_arrival[0] >= burst["requests"].size(), "Llegan todos los correos de la avalancha a la vez")
+		var ids := _history_ids(session)
+		var first: int = ids.find(burst["requests"][0]["id"])
+		for offset in burst["requests"].size():
+			check_equal(ids[first + offset], burst["requests"][offset]["id"], "La avalancha se atiende seguida y en orden")
+		break
+	check(found, "La avalancha sale en alguna partida")
+
+
+func test_spread_events_keep_their_order() -> void:
+	for index in _event_days():
+		for attempt in 40:
+			seed(700 + attempt)
+			var session := GameSession.new(data, index)
+			_play(session, "perfect")
+			var ids := _history_ids(session)
+			for event in data["days"][index]["events"]:
+				if event.get("placement", "burst") != "spread" or not session.active_events.has(event["id"]):
+					continue
+				var previous := -1
+				for request in event["requests"]:
+					var place: int = ids.find(request["id"])
+					check(place > previous, "'%s' llega después del correo anterior de su hilo" % request["id"])
+					previous = place
+
+
+func test_attacker_retries_only_after_a_block() -> void:
+	var template := _find(6, "d7_r02")
+	check(not template.get("follow_ups", []).is_empty(), "El Día 7 tiene un ataque que insiste")
+	seed(11)
+	var blocked := GameSession.new(data, 6)
+	blocked.start()
+	_play_until(blocked, "d7_r02", false)
+	check(blocked.running, "Bloquear no termina el turno")
+	_play(blocked, "perfect")
+	var ids := _history_ids(blocked)
+	for retry in ["d7_r02_t1", "d7_r02_t2", "d7_r02_t3"]:
+		check(ids.has(retry), "Tras el bloqueo llega el intento '%s'" % retry)
+	check(ids.find("d7_r02") < ids.find("d7_r02_t1") and ids.find("d7_r02_t1") < ids.find("d7_r02_t2") and ids.find("d7_r02_t2") < ids.find("d7_r02_t3"), "Los intentos llegan en orden")
+	for result in blocked.history:
+		if String(result["request"]["id"]).begins_with("d7_r02"):
+			check(not result["should_allow"], "Cada intento del atacante sigue incumpliendo una regla")
+	seed(11)
+	var allowed := GameSession.new(data, 6)
+	allowed.start()
+	_play_until(allowed, "d7_r02", true)
+	_play(allowed, "perfect")
+	check(not _history_ids(allowed).has("d7_r02_t1"), "Si el ataque pasó, no hay reintentos")
+	check_equal(allowed.incidents, 1, "Permitir el ataque cuenta como un error")
+
+
+func test_complaints_follow_blocks_without_revealing_the_result() -> void:
+	# Un bloqueo equivocado de un correo legítimo genera un reclamo legítimo.
+	seed(21)
+	var wrong := GameSession.new(data, 6)
+	wrong.start()
+	_play_until(wrong, "d7_r05", false)
+	_play(wrong, "perfect")
+	var wrong_ids := _history_ids(wrong)
+	check(wrong_ids.has("d7_r05_c1"), "El remitente legítimo reclama tras el bloqueo")
+	check_equal(wrong.false_blocks, 1, "El bloqueo equivocado cuenta como un error")
+	for result in wrong.history:
+		if result["request"]["id"] == "d7_r05_c1":
+			check(result["should_allow"], "El reclamo legítimo debe permitirse")
+	# Un bloqueo acertado también genera un reclamo, que sigue siendo inválido.
+	seed(21)
+	var right := GameSession.new(data, 6)
+	_play(right, "perfect")
+	var right_ids := _history_ids(right)
+	check(right_ids.has("d7_r08_c1") and right_ids.has("d7_r11_c1"), "Los remitentes bloqueados con razón también reclaman")
+	check(not right_ids.has("d7_r05_c1") and not right_ids.has("d7_r13_c1"), "Quien no fue bloqueado no reclama")
+	for result in right.history:
+		if result["request"]["id"] in ["d7_r08_c1", "d7_r11_c1"]:
+			check(not result["should_allow"], "El reclamo de un remitente inválido se bloquea")
+	check_equal(right.summary["assessment"], "recognition", "La partida perfecta con reclamos recibe reconocimiento")
+
+
+func test_postpone_moves_the_request_to_the_end() -> void:
+	for index in 4:
+		var early := GameSession.new(data, index)
+		early.start()
+		check(not early.can_postpone() and not early.postpone(), "El día %d no permite posponer" % (index + 1))
+	seed(31)
+	var session := GameSession.new(data, 4)
+	session.start()
+	var limit: int = session.postpone_limit()
+	var first: Dictionary = session.current_request()
+	var size: int = session.queue.size()
+	check(session.postpone(), "Se puede posponer la solicitud en turno")
+	check(session.current_request()["id"] != first["id"], "Pasa a otra solicitud")
+	check_equal(session.queue[session.queue.size() - 1]["id"], first["id"], "La pospuesta queda al final de la cola")
+	check_equal(session.queue.size(), size, "Posponer no añade ni quita correos")
+	check_equal(session.position, 0, "Posponer no cuenta como decisión")
+	check(session.history.is_empty() and session.incidents + session.false_blocks == 0, "Posponer no registra aciertos ni errores")
+	check_equal(session.postpones_left(), limit - 1, "Se descuenta un uso")
+	for i in limit - 1:
+		check(session.postpone(), "Quedan usos disponibles")
+	check(not session.can_postpone() and not session.postpone(), "Al agotar los usos ya no se puede posponer")
+	_play(session, "perfect")
+	check(_history_ids(session).has(first["id"]), "La solicitud pospuesta se decide antes de cerrar el día")
+	check_equal(session.summary["correct"], session.summary["total"], "Posponer no impide una partida perfecta")
+	check_equal(session.summary["unattended"], 0, "Ningún correo queda sin decisión")
+
+
+func test_last_request_cannot_be_postponed() -> void:
+	seed(41)
+	var session := GameSession.new(data, 4)
+	session.start()
+	while session.running and (session.remaining() > 1 or not session._arrivals.is_empty()):
+		session.decide(session.evaluate(session.current_request())["should_allow"])
+	check(session.running and session.remaining() == 1, "Queda una sola solicitud")
+	check(not session.can_postpone(), "La última solicitud no se puede posponer")
+
+
+func test_dismissal_still_needs_three_errors_with_events() -> void:
+	for index in _event_days():
+		seed(51 + index)
+		var session := GameSession.new(data, index)
+		session.start()
+		for i in 3:
+			session.decide(not session.evaluate(session.current_request())["should_allow"])
+			check_equal(session.dismissed, i == 2, "Día %d: el despido se registra al tercer error" % (index + 1))
+			check(session.running, "Día %d: el turno continúa" % (index + 1))
+		_play(session, "perfect")
+		check_equal(session.summary["assessment"], "dismissal", "Día %d: el cierre comunica el despido" % (index + 1))
+		check(not session.summary["has_next_day"], "Día %d: no se puede avanzar tras el despido" % (index + 1))
+		check(session._arrivals.is_empty(), "Día %d: el turno cierra con la bandeja completa" % (index + 1))

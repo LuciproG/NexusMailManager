@@ -9,6 +9,8 @@ const ENTROPY_METER_MAX := 120.0
 const COMPACT_RECORD_FIELDS := 4
 
 var verification_buttons: Array = []
+## Vista reducida para comparar dos correos lado a lado.
+var compact := false
 
 
 func _init() -> void:
@@ -29,7 +31,7 @@ func show_request(request: Dictionary, number: int, total: int) -> void:
 	var sender := Loc.text(str(fields.get("sender_name", fields.get("employee_name", fields.get("caller_name", type_info.title)))))
 	var info := UiKit.label(Loc.text("REQUEST_COUNTER", {"position": number, "total": total}) if number > 0 else Loc.text("MAIL_END_NOTE"), 22, "muted_ink")
 	add_child(info)
-	add_child(UiKit.label(subject, 40, "ink", true))
+	add_child(UiKit.label(subject, 30 if compact else 40, "ink", true))
 	var header := UiKit.hbox(18)
 	var stamp := UiKit.panel("panel", "border", 12)
 	stamp.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -37,18 +39,19 @@ func show_request(request: Dictionary, number: int, total: int) -> void:
 	header.add_child(stamp)
 	var contact := UiKit.vbox(2)
 	contact.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	contact.add_child(UiKit.label(sender, 28, "ink", true))
+	contact.add_child(UiKit.label(sender, 24 if compact else 28, "ink", true))
 	if fields.has("sender_address"):
-		contact.add_child(UiKit.label(fields.sender_address, 25, "muted_ink", true))
+		contact.add_child(UiKit.label(fields.sender_address, 22 if compact else 25, "muted_ink", true))
 	header.add_child(contact)
 	var recipient := UiKit.label(Loc.text("MAIL_TO"), 22, "muted_ink")
 	recipient.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	recipient.visible = not compact
 	header.add_child(recipient)
 	add_child(header)
 	add_child(HSeparator.new())
 
 	if fields.has("body"):
-		add_child(UiKit.label(Loc.text(fields.body), 28, "ink", true))
+		add_child(UiKit.label(Loc.text(fields.body), 23 if compact else 28, "ink", true))
 	if request.type != "email" or fields.has("employee_id"):
 		var shown: Array = []
 		var has_widget := false
@@ -65,7 +68,7 @@ func show_request(request: Dictionary, number: int, total: int) -> void:
 		# Con cuatro datos o más la ficha usa dos columnas para que los
 		# adjuntos queden a la vista sin desplazar el panel.
 		var rows: Container = record
-		if shown.size() >= COMPACT_RECORD_FIELDS and not has_widget:
+		if shown.size() >= COMPACT_RECORD_FIELDS and not has_widget and not compact:
 			var grid := GridContainer.new()
 			grid.columns = 2
 			grid.add_theme_constant_override("h_separation", 28)
