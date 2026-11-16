@@ -201,8 +201,8 @@
           "fields": {
             "sender_name": "SENDER_HELP_DESK",
             "sender_address": "ti@nexus-a5g.com",
-            "subject": "MAIL_CASE_8_SUBJECT",
-            "body": "MAIL_CASE_8_BODY"
+            "subject": "MAIL_CASE_1_SUBJECT",
+            "body": "MAIL_CASE_1_BODY"
           }
         },
         {
@@ -212,8 +212,8 @@
           "fields": {
             "sender_name": "SENDER_HELP_DESK",
             "sender_address": "ti@nexvs-asg.com",
-            "subject": "MAIL_CASE_1_SUBJECT",
-            "body": "MAIL_CASE_1_BODY"
+            "subject": "MAIL_CASE_2_SUBJECT",
+            "body": "MAIL_CASE_2_BODY"
           }
         }
       ]
@@ -247,8 +247,8 @@
           "fields": {
             "sender_name": "SENDER_SECURITY",
             "sender_address": "seguridad@nexus-asg.co",
-            "subject": "MAIL_CASE_10_SUBJECT",
-            "body": "MAIL_CASE_10_BODY"
+            "subject": "MAIL_CASE_3_SUBJECT",
+            "body": "MAIL_CASE_3_BODY"
           }
         },
         {
@@ -258,8 +258,8 @@
           "fields": {
             "sender_name": "SENDER_SECURITY",
             "sender_address": "seguridad@nexus-asg.com.soporte.example",
-            "subject": "MAIL_CASE_3_SUBJECT",
-            "body": "MAIL_CASE_3_BODY"
+            "subject": "MAIL_CASE_4_SUBJECT",
+            "body": "MAIL_CASE_4_BODY"
           }
         }
       ]

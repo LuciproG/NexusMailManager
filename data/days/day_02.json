@@ -40,8 +40,8 @@
             "employee_id": "BL-1008",
             "sender_name": "Tomás Ariza",
             "sender_address": "tomas.ariza@nexus-asg.com",
-            "subject": "MAIL_CASE_4_SUBJECT",
-            "body": "MAIL_CASE_4_BODY",
+            "subject": "MAIL_CASE_3_SUBJECT",
+            "body": "MAIL_CASE_3_BODY",
             "mail_key": "NX-1692"
           }
         },
@@ -53,8 +53,8 @@
             "employee_id": "BL-1008",
             "sender_name": "Tomás Ariza",
             "sender_address": "tomas.ariza@nexus-asg.com",
-            "subject": "MAIL_CASE_9_SUBJECT",
-            "body": "MAIL_CASE_9_BODY",
+            "subject": "MAIL_CASE_5_SUBJECT",
+            "body": "MAIL_CASE_5_BODY",
             "mail_key": "NX-1693"
           }
         }
@@ -80,8 +80,8 @@
           "fields": {
             "sender_name": "SENDER_HR",
             "sender_address": "rrhh@nexus-a5g.com",
-            "subject": "MAIL_CASE_5_SUBJECT",
-            "body": "MAIL_CASE_5_BODY",
+            "subject": "MAIL_CASE_8_SUBJECT",
+            "body": "MAIL_CASE_8_BODY",
             "employee_id": "BL-1003",
             "mail_key": "NX-1005"
           }
@@ -122,8 +122,8 @@
             "employee_id": "BL-1005",
             "sender_name": "Sara Benítez",
             "sender_address": "sara.benitez@nexus-asg.com",
-            "subject": "MAIL_CASE_6_SUBJECT",
-            "body": "MAIL_CASE_6_BODY",
+            "subject": "MAIL_CASE_10_SUBJECT",
+            "body": "MAIL_CASE_10_BODY",
             "mail_key": "NX-1271"
           }
         },
@@ -135,8 +135,8 @@
             "employee_id": "BL-1005",
             "sender_name": "Sara Benítez",
             "sender_address": "sara.benitez@nexus-asg.com",
-            "subject": "MAIL_CASE_11_SUBJECT",
-            "body": "MAIL_CASE_11_BODY",
+            "subject": "MAIL_CASE_12_SUBJECT",
+            "body": "MAIL_CASE_12_BODY",
             "mail_key": "NX-1272"
           }
         }
@@ -202,8 +202,8 @@
             "employee_id": "BL-1007",
             "sender_name": "Luisa Donado",
             "sender_address": "luisa.donado@nexus-asg.com",
-            "subject": "MAIL_CASE_9_SUBJECT",
-            "body": "MAIL_CASE_9_BODY",
+            "subject": "MAIL_CASE_13_SUBJECT",
+            "body": "MAIL_CASE_13_BODY",
             "mail_key": "NX-1555"
           }
         },
@@ -215,8 +215,8 @@
             "employee_id": "BL-1007",
             "sender_name": "Luisa Donado",
             "sender_address": "luisa.donado@nexus-asg.com",
-            "subject": "MAIL_CASE_2_SUBJECT",
-            "body": "MAIL_CASE_2_BODY",
+            "subject": "MAIL_CASE_14_SUBJECT",
+            "body": "MAIL_CASE_14_BODY",
             "mail_key": "NX-1556"
           }
         }
@@ -242,8 +242,8 @@
           "fields": {
             "sender_name": "Andrés Polo",
             "sender_address": "andres.polo@nexvs-asg.com",
-            "subject": "MAIL_CASE_10_SUBJECT",
-            "body": "MAIL_CASE_10_BODY",
+            "subject": "MAIL_CASE_15_SUBJECT",
+            "body": "MAIL_CASE_15_BODY",
             "employee_id": "BL-1002",
             "mail_key": "NX-868"
           }
@@ -255,8 +255,8 @@
           "fields": {
             "sender_name": "Andrés Polo",
             "sender_address": "andres.polo@nexus-asg.co",
-            "subject": "MAIL_CASE_3_SUBJECT",
-            "body": "MAIL_CASE_3_BODY",
+            "subject": "MAIL_CASE_16_SUBJECT",
+            "body": "MAIL_CASE_16_BODY",
             "employee_id": "BL-1002",
             "mail_key": "NX-868"
           }
@@ -284,8 +284,8 @@
             "employee_id": "BL-1009",
             "sender_name": "Daniela Insignares",
             "sender_address": "daniela.insignares@nexus-asg.com",
-            "subject": "MAIL_CASE_11_SUBJECT",
-            "body": "MAIL_CASE_11_BODY",
+            "subject": "MAIL_CASE_17_SUBJECT",
+            "body": "MAIL_CASE_17_BODY",
             "mail_key": "NX-1829"
           }
         },
@@ -297,8 +297,8 @@
             "employee_id": "BL-1009",
             "sender_name": "Daniela Insignares",
             "sender_address": "daniela.insignares@nexus-asg.com",
-            "subject": "MAIL_CASE_4_SUBJECT",
-            "body": "MAIL_CASE_4_BODY",
+            "subject": "MAIL_CASE_18_SUBJECT",
+            "body": "MAIL_CASE_18_BODY",
             "mail_key": "NX-1820"
           }
         }

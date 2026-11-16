@@ -10,6 +10,7 @@ const KIND_CORRECT := "correct"
 const KIND_INCIDENT := "incident"
 const KIND_FALSE_BLOCK := "false_block"
 const END_COMPLETED := "completed"
+const QUEUE_ATTEMPTS := 20
 
 
 var data: Dictionary = {}
@@ -44,14 +45,52 @@ func _init(game_data: Dictionary, index: int, starting_money: int = 0) -> void:
 	active_rules = collect_active_rules(data, index)
 	for rule in active_rules:
 		_validators[rule["id"]] = create_validator(rule)
-	queue = []
-	for template in day.get("requests", []):
-		var options: Array = [template] + template.get("variants", [])
-		var selected: Dictionary = options.pick_random().duplicate(true)
-		selected.erase("variants")
-		queue.append(selected)
+	queue = build_queue(day.get("requests", []))
 	if day.get("shuffle", false):
 		queue.shuffle()
+
+
+## Elige al azar una opción por plantilla (la solicitud base o una de sus
+## variantes), procurando que no se repita el mismo asunto dentro del día.
+static func build_queue(templates: Array) -> Array:
+	var best: Array = []
+	var best_repeats := -1
+	for attempt in QUEUE_ATTEMPTS:
+		var repeats := 0
+		var used_subjects := {}
+		var chosen: Array = []
+		chosen.resize(templates.size())
+		var order: Array = range(templates.size())
+		order.shuffle()
+		# Las plantillas con menos opciones eligen primero: tienen menos margen.
+		order.sort_custom(func(a: int, b: int) -> bool:
+			return templates[a].get("variants", []).size() < templates[b].get("variants", []).size())
+		for index in order:
+			var template: Dictionary = templates[index]
+			var options: Array = [template] + template.get("variants", [])
+			options.shuffle()
+			var selected: Dictionary = options[0]
+			for option in options:
+				if not used_subjects.has(_subject_of(option)):
+					selected = option
+					break
+			var subject := _subject_of(selected)
+			if not subject.is_empty():
+				if used_subjects.has(subject):
+					repeats += 1
+				used_subjects[subject] = true
+			var request: Dictionary = selected.duplicate(true)
+			request.erase("variants")
+			chosen[index] = request
+		if best_repeats < 0 or repeats < best_repeats:
+			best = chosen
+			best_repeats = repeats
+		if repeats == 0:
+			break
+	return best
+
+static func _subject_of(request: Dictionary) -> String:
+	return str(request.get("fields", {}).get("subject", ""))
 
 
 ## Las reglas son acumulativas: cada día conserva las de los días anteriores.
