@@ -6,6 +6,7 @@ extends Node
 ## Termina con código 0 si todo funciona y 1 si algo falla.
 
 const SCREENSHOT_PREFIX := "--screenshots="
+const REFERENCE_SIZE := Vector2i(1920, 1080)
 
 var _main: Control
 var _failed := false
@@ -25,6 +26,11 @@ func _ready() -> void:
 			get_window().size = _capture_size
 		if argument.begins_with(SCREENSHOT_PREFIX):
 			_screenshot_dir = argument.trim_prefix(SCREENSHOT_PREFIX)
+	# Sin ventana, Godot usa una vista cuadrada de 1920x1920 que oculta los
+	# desbordamientos verticales. Se fuerza la resolución de referencia.
+	if _capture_size == Vector2i.ZERO and DisplayServer.get_name() == "headless":
+		get_window().mode = Window.MODE_WINDOWED
+		get_window().size = REFERENCE_SIZE
 	_run.call_deferred()
 
 
@@ -73,6 +79,25 @@ func _click(button: Button) -> void:
 		event.pressed = down
 		get_viewport().push_input(event, true)
 	await _frames()
+
+
+## Todas las solicitudes de un día: originales, variantes, eventos y seguimientos.
+func _day_requests(day: Dictionary) -> Array:
+	var requests: Array = []
+	for request in day.requests:
+		_collect_request(request, requests)
+	for event in day.get("events", []):
+		for request in event.requests:
+			_collect_request(request, requests)
+	return requests
+
+
+func _collect_request(request: Dictionary, requests: Array) -> void:
+	requests.append(request)
+	for variant in request.get("variants", []):
+		_collect_request(variant, requests)
+	for follow_up in request.get("follow_ups", []):
+		_collect_request(follow_up.request, requests)
 
 
 func _visible_text(node: Node) -> PackedStringArray:
@@ -134,6 +159,18 @@ func _play_shift(strategy: String, screenshot_name: String = "") -> void:
 		if not shift.allow_button.is_visible_in_tree() or not shift.block_button.is_visible_in_tree():
 			_fail("Durante la comparación se debe poder decidir")
 		await _screenshot("compare_%d" % (session.day_index + 1))
+		# Ningún correo del día debe cortar datos en la vista de comparación.
+		for request in _day_requests(session.day):
+			shift.compare_view.show_request(request, 1, 1)
+			await _frames(2)
+			var compare_bar: VScrollBar = shift._compare_scroll.get_v_scroll_bar()
+			if compare_bar.max_value - compare_bar.page > 1.0:
+				_fail("Comparación: '%s' obliga a desplazar el panel (%d px ocultos)" % [request.id, int(compare_bar.max_value - compare_bar.page)])
+			for document in request.get("documents", []):
+				for entry in document.fields:
+					for label in shift.compare_view.find_children("*", "Label", true, false):
+						if label.text == str(entry.value) and label.get_line_count() > 1:
+							_fail("Comparación: el archivo '%s' se parte en varias líneas" % entry.value)
 		await _click(shift.compare_button)
 		if shift._compare_scroll.is_visible_in_tree():
 			_fail("La comparación debe poder cerrarse")
@@ -201,6 +238,10 @@ func _run() -> void:
 		if not _expect_screen("briefing"):
 			break
 		await _screenshot("briefing_%d" % (day_index + 1))
+		for area in _main.current_screen.find_children("*", "ScrollContainer", true, false):
+			var briefing_bar: VScrollBar = area.get_v_scroll_bar()
+			if briefing_bar.max_value - briefing_bar.page > 1.0:
+				_fail("El briefing del Día %d obliga a desplazar para leerlo completo (%d px ocultos)" % [day_index + 1, int(briefing_bar.max_value - briefing_bar.page)])
 		seed(1000 + day_index)
 		await _click(_main.current_screen.start_button)
 		await _frames()
