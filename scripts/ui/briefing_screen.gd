@@ -19,7 +19,6 @@ func setup(index: int) -> void:
 
 func _ready() -> void:
 	var day: Dictionary = GameData.data["days"][day_index]
-	var config: Dictionary = GameData.data.get("config", {})
 	var args: Dictionary = GameData.text_args()
 	var day_number := int(day.get("id", day_index + 1))
 
@@ -59,8 +58,7 @@ func _ready() -> void:
 	if previous_rules > 0:
 		content.add_child(UiKit.label(Loc.text("BRIEFING_ACTIVE_RULES", {"count": previous_rules}), 24, "text_dim", true))
 
-	var seconds := float(day.get("shift_seconds", config.get("shift_seconds", 180)))
-	var shift_info := {"minutes": int(round(seconds / 60.0)), "count": day.get("requests", []).size()}
+	var shift_info := {"count": day.get("requests", []).size()}
 	content.add_child(UiKit.label(Loc.text("BRIEFING_SHIFT_INFO", shift_info), 24, "text_dim", true))
 
 	var buttons := UiKit.hbox(20)

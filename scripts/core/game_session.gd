@@ -1,6 +1,6 @@
 extends RefCounted
 ## Lógica de un turno: cola de solicitudes, evaluación con los validadores,
-## puntaje, penalizaciones, tiempo y resumen. No depende de la interfaz.
+## puntaje, penalizaciones y resumen. No depende de la interfaz.
 
 signal request_changed(request: Dictionary)
 signal decision_resolved(result: Dictionary)
@@ -10,7 +10,7 @@ const KIND_CORRECT := "correct"
 const KIND_INCIDENT := "incident"
 const KIND_FALSE_BLOCK := "false_block"
 const END_COMPLETED := "completed"
-const END_TIMEOUT := "timeout"
+const QUEUE_ATTEMPTS := 20
 
 
 var data: Dictionary = {}
@@ -20,8 +20,6 @@ var day_index := 0
 var active_rules: Array = []
 var queue: Array = []
 var position := 0
-var time_total := 180.0
-var time_left := 180.0
 var running := false
 var ended := false
 var money_start := 0
@@ -44,14 +42,55 @@ func _init(game_data: Dictionary, index: int, starting_money: int = 0) -> void:
 	day = data["days"][index]
 	money_start = starting_money
 	money = starting_money
-	time_total = float(day.get("shift_seconds", config.get("shift_seconds", 180)))
-	time_left = time_total
 	active_rules = collect_active_rules(data, index)
 	for rule in active_rules:
 		_validators[rule["id"]] = create_validator(rule)
-	queue = day.get("requests", []).duplicate(true)
+	queue = build_queue(day.get("requests", []))
 	if day.get("shuffle", false):
 		queue.shuffle()
+
+
+## Elige al azar una opción por plantilla (la solicitud base o una de sus
+## variantes), procurando que no se repita el mismo asunto dentro del día.
+static func build_queue(templates: Array) -> Array:
+	var best: Array = []
+	var best_repeats := -1
+	for attempt in QUEUE_ATTEMPTS:
+		var repeats := 0
+		var used_subjects := {}
+		var chosen: Array = []
+		chosen.resize(templates.size())
+		var order: Array = range(templates.size())
+		order.shuffle()
+		# Las plantillas con menos opciones eligen primero: tienen menos margen.
+		order.sort_custom(func(a: int, b: int) -> bool:
+			return templates[a].get("variants", []).size() < templates[b].get("variants", []).size())
+		for index in order:
+			var template: Dictionary = templates[index]
+			var options: Array = [template] + template.get("variants", [])
+			options.shuffle()
+			var selected: Dictionary = options[0]
+			for option in options:
+				if not used_subjects.has(_subject_of(option)):
+					selected = option
+					break
+			var subject := _subject_of(selected)
+			if not subject.is_empty():
+				if used_subjects.has(subject):
+					repeats += 1
+				used_subjects[subject] = true
+			var request: Dictionary = selected.duplicate(true)
+			request.erase("variants")
+			chosen[index] = request
+		if best_repeats < 0 or repeats < best_repeats:
+			best = chosen
+			best_repeats = repeats
+		if repeats == 0:
+			break
+	return best
+
+static func _subject_of(request: Dictionary) -> String:
+	return str(request.get("fields", {}).get("subject", ""))
 
 
 ## Las reglas son acumulativas: cada día conserva las de los días anteriores.
@@ -172,15 +211,6 @@ func decide(allow: bool) -> Dictionary:
 	else:
 		request_changed.emit(queue[position])
 	return result
-
-
-## Avanza el reloj del turno.
-func tick(delta: float) -> void:
-	if not running:
-		return
-	time_left = maxf(time_left - delta, 0.0)
-	if time_left <= 0.0:
-		_finish(END_TIMEOUT)
 
 
 func _finish(reason: String) -> void:

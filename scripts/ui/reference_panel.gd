@@ -8,9 +8,11 @@ var employee_list: ItemList
 var employee_details: VBoxContainer
 
 var _employees: Array = []
+var _day_number := 1
 
 
 func setup(active_rules: Array, day_number: int) -> void:
+	_day_number = day_number
 	_add_tab(_build_rules(active_rules), "TAB_RULES")
 	_add_tab(_build_directory(), "TAB_DIRECTORY")
 	var references := _build_references(day_number)
@@ -75,6 +77,8 @@ func _show_employee(index: int) -> void:
 		["DIR_LOCATIONS", ", ".join(PackedStringArray(employee.get("locations", [])))],
 		["DIR_SHIFT", "%s - %s" % [employee.get("shift_start", ""), employee.get("shift_end", "")]],
 	]
+	if _day_number >= 2:
+		rows.insert(4, ["FIELD_MAIL_KEY", String(employee.get("mail_key", ""))])
 	for row in rows:
 		var line := UiKit.hbox(12)
 		var caption := UiKit.label(Loc.text(row[0]), 22, "text_dim")

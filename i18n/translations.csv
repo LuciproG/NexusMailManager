@@ -1,5 +1,5 @@
 keys,es
-GAME_TITLE,"MeGustaSabis"
+GAME_TITLE,"Nexus Mail Manager"
 GAME_TAGLINE,"Eres analista de seguridad en la puerta de entrada digital de {company}. Inspecciona cada solicitud y decide."
 GAME_DISCLAIMER,"Simulación ficticia con fines educativos. Los mensajes y las direcciones se inspeccionan sin conexión."
 TITLE_PLAY,"Comenzar desde el Día 1"
@@ -9,7 +9,7 @@ TITLE_QUIT,"Salir"
 BRIEFING_HEADING,"Día {day} — Briefing"
 BRIEFING_NEW_RULES,"Reglas nuevas de hoy"
 BRIEFING_ACTIVE_RULES,"Reglas de días anteriores que siguen vigentes: {count}. Puedes consultarlas en el reglamento durante el turno."
-BRIEFING_SHIFT_INFO,"El turno dura {minutes} minutos y hay {count} solicitudes en cola. José Bell revisará tus decisiones al cierre. Tres errores en un turno implican el despido."
+BRIEFING_SHIFT_INFO,"Hay {count} correos en cola. Lee cada mensaje y consulta el directorio antes de decidir. José Bell revisará tus decisiones al cerrar la bandeja. Tres errores implican el despido."
 BRIEFING_START,"Iniciar turno"
 BRIEFING_BACK,"Volver al menú"
 HUD_DAY,"Día {day}"
@@ -46,7 +46,7 @@ RULE_SENDER_DOMAIN_TEXT,"Solo se permite correo cuyo remitente use exactamente e
 RULE_PASSWORD_POLICY_TITLE,"Política de contraseñas"
 RULE_PASSWORD_POLICY_TEXT,"Una contraseña nueva debe tener al menos {min_length} caracteres e incluir mayúsculas, minúsculas, números y símbolos. Si falta algo, se bloquea el cambio."
 RULE_LOGIN_PROFILE_TITLE,"Perfil de inicio de sesión"
-RULE_LOGIN_PROFILE_TEXT,"La ubicación y la hora de un inicio de sesión deben coincidir con las ubicaciones autorizadas y el horario del empleado en el directorio. El código del empleado debe existir. Ojo con los turnos nocturnos."
+RULE_LOGIN_PROFILE_TEXT,"En cada correo, la ubicación y la hora de la sesión de envío deben coincidir con las ubicaciones autorizadas y el horario del empleado en el directorio. El código del empleado debe existir. Las reglas de dominio y clave siguen vigentes. Presta atención a los turnos nocturnos."
 RULE_FILE_HASH_TITLE,"Software aprobado"
 RULE_FILE_HASH_TEXT,"Solo se permiten descargas de software que esté en la lista aprobada y cuyo hash coincida exactamente con el de la lista."
 RULE_CERTIFICATE_TITLE,"Certificados de sitios web"
@@ -131,10 +131,10 @@ DEPT_OPERATIONS,"Operaciones"
 DEPT_MARKETING,"Mercadeo"
 DAY_1_TITLE,"Primer día en la consola"
 DAY_1_BRIEFING,"Bienvenido a {company}. Hoy solo revisarás correo entrante. Los atacantes se hacen pasar por compañeros usando dominios casi idénticos al nuestro. Lee con calma la dirección completa del remitente antes de decidir."
-DAY_2_TITLE,"Contraseñas nuevas"
-DAY_2_BRIEFING,"Varios empleados deben renovar su contraseña. Desde hoy también apruebas esos cambios: solo pasan las contraseñas que cumplen la política. El medidor de entropía te ayuda a entender qué tan difícil es adivinarlas."
-DAY_3_TITLE,"¿Quién está entrando?"
-DAY_3_BRIEFING,"Detectamos intentos de acceso con credenciales robadas. Desde hoy revisas inicios de sesión: compara la ubicación y la hora con el perfil del empleado en el directorio. Si algo no cuadra, bloquea."
+DAY_2_TITLE,Una clave para cada remitente
+DAY_2_BRIEFING,"La empresa ha notado comportamientos sospechosos y ha decidido implementar claves de verificación en los correos. Desde hoy, la clave de cada mensaje debe coincidir con la del empleado en el directorio, donde ya puedes consultarla. Continúa revisando también el dominio: todas las políticas anteriores siguen vigentes."
+DAY_3_TITLE,El origen también cuenta
+DAY_3_BRIEFING,"Los comportamientos sospechosos continúan. Desde hoy, revisa también la ubicación y la hora de la sesión desde la que se envió cada correo. Deben coincidir con el perfil del empleado. Sigue comprobando el dominio y la clave: cada correo debe cumplir las tres políticas."
 D1_R01_SUBJECT,"Recordatorio: jornada de inducción"
 D1_R01_BODY,"Hola, equipo. Mañana a las 9:00 es la inducción de los nuevos ingresos en la sala 2. Por favor confirmen asistencia. Gracias, Luisa."
 D1_R02_SUBJECT,"Tu buzón está lleno"
@@ -180,7 +180,7 @@ MAIL_ACCOUNT,"Mesa de inspección"
 MAIL_DAY_FOLDER,"Correspondencia · Día {day}"
 MAIL_END_NOTE,"Correspondencia de dirección"
 MAIL_SIGNATURE,"{name}\nDirección de operaciones"
-MAIL_ATTACHMENT,"Ficha adjunta"
+MAIL_ATTACHMENT,"Ficha de verificación del remitente"
 ROLE_SUPERVISOR,"Jefe de operaciones"
 SENDER_SUPPORT,"Soporte NEXUS"
 SENDER_SECURITY,"Seguridad NEXUS"
@@ -205,3 +205,108 @@ DOC_AUDIT_DATE,"2 de diciembre · 09:00"
 DOC_PAYROLL_FORM,"Formulario de nómina"
 DOC_FORM_OWNER,"Unidad responsable"
 DOC_FORM_OFFICE,"Servicios de nómina"
+FIELD_MAIL_KEY,Clave de verificación
+RULE_MAIL_KEY_TITLE,Clave de los correos
+RULE_MAIL_KEY_TEXT,"Además del dominio oficial, comprueba el código del empleado y su dirección completa en el directorio. La clave del correo debe coincidir exactamente con la de esa ficha. Si falta o no coincide, BLOQUEAR. Son claves ficticias de verificación, no contraseñas de acceso."
+REASON_MAIL_IDENTITY,La dirección del remitente no corresponde al empleado indicado en el directorio.
+REASON_MAIL_KEY,La clave del correo falta o no coincide exactamente con el directorio.
+MAIL_CASE_1_SUBJECT,Confirmación de entrega
+MAIL_CASE_1_BODY,Necesito confirmar la recepción de los documentos antes de cerrar el registro. Revisa esta solicitud para que podamos continuar.
+MAIL_CASE_2_SUBJECT,Actualización del inventario
+MAIL_CASE_2_BODY,Adjunto la solicitud de actualización del inventario del área. Quedo pendiente de tu autorización para registrar los cambios.
+MAIL_CASE_3_SUBJECT,Revisión de un pago
+MAIL_CASE_3_BODY,Tenemos un pago pendiente de revisión. Solicito autorización para continuar con el trámite de tesorería.
+MAIL_CASE_4_SUBJECT,Acceso al informe semanal
+MAIL_CASE_4_BODY,"El equipo necesita consultar el informe semanal. Por favor, revisa la solicitud de acceso."
+MAIL_CASE_5_SUBJECT,Cambio en la reunión
+MAIL_CASE_5_BODY,La reunión del equipo cambió de horario. Solicito que se autorice la actualización del calendario compartido.
+MAIL_CASE_6_SUBJECT,Validación de una factura
+MAIL_CASE_6_BODY,Solicito revisar la factura del proveedor antes de enviarla a contabilidad. Los datos de este mensaje acompañan el trámite.
+MAIL_CASE_7_SUBJECT,Solicitud de soporte
+MAIL_CASE_7_BODY,Solicito soporte para el equipo de mi puesto. Necesito que revisen la autorización para atender el incidente.
+MAIL_CASE_8_SUBJECT,Documentos para auditoría
+MAIL_CASE_8_BODY,Ya está preparada la documentación para auditoría. Solicito permiso para enviarla al área correspondiente.
+MAIL_CASE_9_SUBJECT,Confirmación de un pedido
+MAIL_CASE_9_BODY,El pedido del área está listo para confirmación. Revisa la solicitud antes de continuar con el despacho.
+MAIL_CASE_10_SUBJECT,Organización de la jornada
+MAIL_CASE_10_BODY,Estamos organizando la jornada del equipo. Solicito autorización para compartir la programación interna.
+MAIL_CASE_11_SUBJECT,Entrega de material
+MAIL_CASE_11_BODY,El material solicitado está preparado. Necesito confirmar la entrega mediante este trámite.
+MAIL_CASE_12_SUBJECT,Revisión del calendario
+MAIL_CASE_12_BODY,Solicito revisar los cambios del calendario del área. Quedo pendiente de la autorización.
+DAY_4_BRIEFING,"Desde hoy, comprueba la extensión final de cada archivo adjunto. Solo se aprueban .pdf, .docx, .xlsx, .pptx, .png, .jpg y .txt. Bloquea cualquier otra extensión, incluidas .exe, .cmd, .py, .bat, .scr, .js y .vbs. Algunos correos no contienen archivos. Sigue verificando el dominio, la clave, la ubicación y la hora en todos los correos."
+RULE_FILE_EXTENSION_TITLE,Extensiones de archivos adjuntos
+RULE_FILE_EXTENSION_TEXT,"Cada archivo adjunto debe terminar en .pdf, .docx, .xlsx, .pptx, .png, .jpg o .txt. Cualquier otra extensión se bloquea: .exe, .cmd, .py, .bat, .scr, .js y .vbs no están aprobadas. Revisa la última extensión: informe.pdf.exe termina en .exe. Las mayúsculas no cambian la extensión. Un correo sin archivos debe cumplir las demás reglas."
+REASON_FILE_EXTENSION,El archivo {file} no tiene una extensión aprobada.
+DOC_MAIL_FILE,Archivo adjunto
+DAY_4_TITLE,"Archivos bajo revisión"
+MAIL_CASE_13_SUBJECT,"Resumen de la visita a la sede"
+MAIL_CASE_13_BODY,"Comparto el resumen de la visita a la sede. Solicito que se registre en el seguimiento del área."
+D4_R01_SUBJECT,"Acta del comité directivo"
+D4_R01_BODY,"Adjunto el acta del comité de esta semana. Solicito autorización para archivarla en el registro de Dirección."
+D4_R02_SUBJECT,"Plan de mantenimiento"
+D4_R02_BODY,"Envío el plan de mantenimiento de servidores del próximo mes. Quedo pendiente de la autorización para compartirlo con el equipo."
+D4_R03_SUBJECT,"Balance de noviembre"
+D4_R03_BODY,"Adjunto el balance del mes para el cierre contable. Solicito que se registre antes del viernes."
+D4_R04_SUBJECT,"Casos del turno nocturno"
+D4_R04_BODY,"Preparé la presentación con los casos atendidos en el turno de noche. Solicito autorización para enviarla a Tecnología."
+D4_R05_SUBJECT,"Foto del evento comercial"
+D4_R05_BODY,"Adjunto la foto del stand para el informe de ventas. Solicito permiso para compartirla con Mercadeo."
+D4_R06_SUBJECT,"Captura de un error"
+D4_R06_BODY,"Adjunto la captura del fallo que apareció en la aplicación interna. Solicito que se registre en el seguimiento."
+D4_R07_SUBJECT,"Notas de la inducción"
+D4_R07_BODY,"Adjunto las notas de la inducción y su anexo para los nuevos ingresos. Solicito autorización para distribuirlas."
+D4_R08_SUBJECT,"Guía de despacho"
+D4_R08_BODY,"Adjunto la guía del despacho de esta mañana. Solicito autorización para enviarla al transportador."
+D4_R09_SUBJECT,"Afiche actualizado"
+D4_R09_BODY,"Adjunto la nueva versión del afiche del evento. Solicito permiso para publicarla en la cartelera interna."
+D4_R10_SUBJECT,"Hallazgos de auditoría"
+D4_R10_BODY,"Adjunto el resumen de hallazgos de la auditoría interna. Solicito autorización para enviarlo a las áreas."
+D4_R11_SUBJECT,"Informe para Dirección"
+D4_R11_BODY,"Adjunto el informe que llevaré a la reunión de Dirección. Solicito que se autorice su envío."
+D4_R12_SUBJECT,"Protector de pantalla corporativo"
+D4_R12_BODY,"Adjunto el nuevo protector de pantalla con la imagen de la empresa. Solicito autorización para instalarlo en los equipos."
+D4_R13_SUBJECT,"Formulario de acceso"
+D4_R13_BODY,"Adjunto el formulario para solicitar acceso a la carpeta del proyecto. Solicito que se tramite hoy."
+D4_R14_SUBJECT,"Plantilla de facturación"
+D4_R14_BODY,"Adjunto la plantilla que usamos para registrar facturas. Solicito autorización para compartirla con Finanzas."
+D4_R15_SUBJECT,"Confirmación de la reunión"
+D4_R15_BODY,"Confirmo mi asistencia a la reunión del equipo. Revisaremos los pendientes y acordaremos los próximos pasos."
+D4_R16_SUBJECT,"Visita a un cliente"
+D4_R16_BODY,"Mañana visitaré a un cliente fuera de la oficina. Solicito que se registre mi salida en el calendario del área."
+D4_R17_SUBJECT,"Recordatorio de capacitación"
+D4_R17_BODY,"Recuerdo que la capacitación de seguridad es el jueves. Solicito que se confirme la lista de asistentes."
+D4_R18_SUBJECT,"Reserva de sala"
+D4_R18_BODY,"Necesito reservar la sala 2 para las entrevistas de la próxima semana. Solicito autorización para registrar la reserva."
+D4_R19_SUBJECT,"Contrato para firma"
+D4_R19_BODY,"Adjunto el contrato del proveedor para la firma de Gerencia. Solicito autorización para enviarlo hoy."
+D4_R20_SUBJECT,"Manual de equipos"
+D4_R20_BODY,"Adjunto el manual de los equipos nuevos y su comprobante de entrega. Solicito autorización para archivarlos."
+MAIL_CASE_14_SUBJECT,"Solicitud de papelería"
+MAIL_CASE_14_BODY,"Se agotaron los insumos de papelería del área. Solicito autorización para tramitar el pedido."
+MAIL_CASE_15_SUBJECT,"Renovación de una licencia"
+MAIL_CASE_15_BODY,"La licencia del programa de diseño vence esta semana. Solicito autorización para tramitar la renovación."
+MAIL_CASE_16_SUBJECT,"Reporte de horas"
+MAIL_CASE_16_BODY,"Envío el reporte de horas del equipo para el cierre de la quincena. Solicito que se registre."
+MAIL_CASE_17_SUBJECT,"Ingreso de un visitante"
+MAIL_CASE_17_BODY,"Mañana recibiremos a un proveedor en la oficina. Solicito autorización para registrar su ingreso."
+MAIL_CASE_18_SUBJECT,"Cambio de extensión telefónica"
+MAIL_CASE_18_BODY,"Mi puesto cambió de piso. Solicito que se actualice mi extensión en el directorio interno."
+MAIL_CASE_19_SUBJECT,"Encuesta de clima laboral"
+MAIL_CASE_19_BODY,"Ya está lista la encuesta de clima de este semestre. Solicito autorización para enviarla a todas las áreas."
+MAIL_CASE_20_SUBJECT,"Préstamo de un proyector"
+MAIL_CASE_20_BODY,"Necesito el proyector de la sala 1 para una presentación. Solicito que se registre el préstamo."
+MAIL_CASE_21_SUBJECT,"Corrección de una factura"
+MAIL_CASE_21_BODY,"La factura del proveedor llegó con un valor equivocado. Solicito autorización para pedir la corrección."
+MAIL_CASE_22_SUBJECT,"Traslado de equipos"
+MAIL_CASE_22_BODY,"Dos equipos pasarán de Operaciones a Comercial. Solicito autorización para registrar el traslado."
+MAIL_CASE_23_SUBJECT,"Solicitud de transporte"
+MAIL_CASE_23_BODY,"El equipo debe asistir a una reunión fuera de la oficina. Solicito autorización para reservar el transporte."
+MAIL_CASE_24_SUBJECT,"Actualización de datos de contacto"
+MAIL_CASE_24_BODY,"Cambié mi número de contacto de emergencia. Solicito que se actualice mi ficha."
+MAIL_CASE_25_SUBJECT,"Publicación en la cartelera"
+MAIL_CASE_25_BODY,"Tenemos un aviso sobre la jornada de salud. Solicito permiso para publicarlo en la cartelera interna."
+MAIL_CASE_26_SUBJECT,"Copia de seguridad del área"
+MAIL_CASE_26_BODY,"Terminó la copia de seguridad semanal del área. Solicito que se registre en el control de Tecnología."
+MAIL_CASE_27_SUBJECT,"Programación de turnos"
+MAIL_CASE_27_BODY,"Ya está lista la programación de turnos del próximo mes. Solicito autorización para compartirla con el equipo."

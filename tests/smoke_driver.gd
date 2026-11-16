@@ -1,7 +1,7 @@
 extends Node
 ## Prueba automática de la interfaz. Recorre el juego completo pulsando los
 ## botones reales: cada día con decisiones perfectas, un fin del juego por
-## errores acumulados y un turno que se queda sin tiempo.
+## errores acumulados y un reintento.
 ##   godot --headless --path . -- --smoke-test
 ## Termina con código 0 si todo funciona y 1 si algo falla.
 
@@ -91,6 +91,10 @@ func _play_shift(strategy: String, screenshot_name: String = "") -> void:
 	var session: RefCounted = shift.session
 	if not screenshot_name.is_empty():
 		await _screenshot(screenshot_name)
+	if session.day_index == 3 and not _screenshot_dir.is_empty():
+		shift._reader_scroll.scroll_vertical = int(shift._reader_scroll.get_v_scroll_bar().max_value)
+		await _screenshot("attachments_4")
+		shift._reader_scroll.scroll_vertical = 0
 	await _click(shift.nav_buttons[1])
 	if not shift.reference_panel.is_visible_in_tree():
 		_fail("El reglamento no se abrió con el mouse")
@@ -99,6 +103,10 @@ func _play_shift(strategy: String, screenshot_name: String = "") -> void:
 	await _click(shift.nav_buttons[2])
 	shift.reference_panel.employee_list.select(3)
 	shift.reference_panel.employee_list.item_selected.emit(3)
+	var directory_text := _visible_text(shift.reference_panel)
+	var key: String = GameData.data.employee_list[3].mail_key
+	if directory_text.has(key) != (session.day_index >= 1):
+		_fail("La clave del directorio debe aparecer a partir del día 2")
 	if session.day_index == 2:
 		await _screenshot("directory")
 	await _click(shift.nav_buttons[0])
@@ -108,6 +116,18 @@ func _play_shift(strategy: String, screenshot_name: String = "") -> void:
 	await _click(shift.resume_button)
 	while session.running:
 		var index: int = session.position
+		if session.day_index == 3:
+			var displayed := _visible_text(shift.request_view)
+			var documents: Array = session.current_request().get("documents", [])
+			if displayed.has(Loc.text("REQUEST_DOCUMENTS")) != (not documents.is_empty()):
+				_fail("La sección de adjuntos debe corresponder a los archivos del correo")
+			for document in documents:
+				for entry in document.fields:
+					if entry.key == "file_name" and not displayed.has(entry.value):
+						_fail("No se muestra el nombre completo del archivo adjunto")
+			var reader_bar: VScrollBar = shift._reader_scroll.get_v_scroll_bar()
+			if reader_bar.max_value - reader_bar.page > 1.0:
+				_fail("El correo '%s' obliga a desplazar el panel para ver los adjuntos" % session.current_request().id)
 		var allow: bool = session.evaluate(session.current_request()).should_allow
 		if strategy == "mixed" and index < 3:
 			allow = not allow
@@ -117,7 +137,7 @@ func _play_shift(strategy: String, screenshot_name: String = "") -> void:
 			break
 		if session.day_index == 0 and index < 3:
 			var visible_text := _visible_text(shift)
-			visible_text.erase(shift._clock.text)
+			visible_text.erase(shift._shift_state.text)
 			if strategy == "perfect":
 				_neutral_samples.append(visible_text)
 			elif _neutral_samples.size() <= index or _neutral_samples[index] != visible_text:
@@ -137,15 +157,15 @@ func _check_letter(expected: String) -> void:
 	for pair in GameData.data.config.bell_letters[expected]:
 		if visible_text.has(Loc.text(pair[0])) and visible_text.has(Loc.text(pair[1])):
 			matches_letter = true
-	if not matches_letter or not visible_text.has("jose.bell@nexus.asg.com"):
+	if not matches_letter or not visible_text.has("jose.bell@nexus-asg.com"):
 		_fail("No se leyó la carta correspondiente al desempeño: " + expected)
 
 
 func _run() -> void:
 	await _frames()
 	var day_count: int = GameData.day_count()
-	if day_count < 3:
-		_fail("Se esperaban al menos 3 días y hay %d" % day_count)
+	if day_count < 4:
+		_fail("Se esperaban al menos 4 días y hay %d" % day_count)
 
 	# 1. Campaña completa con decisiones perfectas.
 	if _expect_screen("title"):
@@ -156,6 +176,7 @@ func _run() -> void:
 		if not _expect_screen("briefing"):
 			break
 		await _screenshot("briefing_%d" % (day_index + 1))
+		seed(1000 + day_index)
 		await _click(_main.current_screen.start_button)
 		await _frames()
 		if not _expect_screen("shift"):
@@ -181,6 +202,7 @@ func _run() -> void:
 	await _frames()
 	if _expect_screen("title"):
 		await _click(_main.current_screen.day_buttons[0])
+		seed(1000)
 		await _frames()
 		await _click(_main.current_screen.start_button)
 		await _frames()
@@ -199,7 +221,7 @@ func _run() -> void:
 			await _frames()
 			_expect_screen("briefing")
 
-	# 3. Turno que se queda sin tiempo.
+	# 3. Reintento; la carta llega solo al resolver toda la cola.
 	if _expect_screen("briefing"):
 		await _click(_main.current_screen.start_button)
 		await _frames()
@@ -207,16 +229,18 @@ func _run() -> void:
 			var shift: Control = _main.current_screen
 			if shift.session.dismissed or shift.session.position != 0 or not shift.session.history.is_empty():
 				_fail("Reintentar debe limpiar el estado del turno")
-			await _click(shift.block_button)
-			shift.session.time_left = 0.05
+			if shift.has_method("_process") or shift.session.has_method("tick"):
+				_fail("El turno no debe tener una cuenta atrás")
+			var correct: bool = shift.session.evaluate(shift.session.current_request()).should_allow
+			await _click(shift.block_button if correct else shift.allow_button)
 			await _frames(30)
+			_expect_screen("shift")
+			while shift.session.running:
+				correct = shift.session.evaluate(shift.session.current_request()).should_allow
+				await _click(shift.allow_button if correct else shift.block_button)
 			if _expect_screen("summary"):
 				_check_letter("warning")
 				await _screenshot("warning")
-				if _main.current_screen.summary["reason"] != "timeout":
-					_fail("El turno debería terminar por tiempo")
-				else:
-					print("OK     El turno termina al agotarse el tiempo")
 				await _click(_main.current_screen.menu_button)
 				await _frames()
 				_expect_screen("title")

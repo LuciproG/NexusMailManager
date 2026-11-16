@@ -43,27 +43,27 @@ func _call(confirms: bool) -> Dictionary:
 # --- Regla 1: dominio del remitente ---
 
 func test_sender_domain_valid() -> void:
-	expect_pass("sender_domain", _email("luisa.donado@nexus.asg.com"), "Dominio oficial")
-	expect_pass("sender_domain", _email("Luisa.Donado@Nexus.Asg.Com"), "Dominio oficial con mayúsculas")
-	expect_pass("sender_domain", _email("  soporte@nexus.asg.com  "), "Dirección con espacios alrededor")
+	expect_pass("sender_domain", _email("luisa.donado@nexus-asg.com"), "Dominio oficial")
+	expect_pass("sender_domain", _email("Luisa.Donado@Nexus-Asg.Com"), "Dominio oficial con mayúsculas")
+	expect_pass("sender_domain", _email("  soporte@nexus-asg.com  "), "Dirección con espacios alrededor")
 
 
 func test_sender_domain_invalid() -> void:
 	for address in [
-		"soporte@nexvs.asg.com",
-		"ti@nexus.a5g.com",
-		"nomina@nexus-asg.com",
-		"rrhh@nexuss.asg.com",
-		"gerencia@nexus.asg.com.co",
-		"seguridad@nexus.asg.com.cuenta-segura.example",
+		"soporte@nexvs-asg.com",
+		"ti@nexus-a5g.com",
+		"nomina@nexus.asg.com",
+		"rrhh@nexuss-asg.com",
+		"gerencia@nexus-asg.com.co",
+		"seguridad@nexus-asg.com.cuenta-segura.example",
 		"andres.polo@nexus.soporte.example",
-		"x@correo.nexus.asg.com",
+		"x@correo.nexus-asg.com",
 	]:
 		expect_fail("sender_domain", _email(address), "REASON_SENDER_DOMAIN", address)
 
 
 func test_sender_domain_malformed() -> void:
-	for address in ["", "nexus.asg.com", "@nexus.asg.com", "luisa@", "a@b@nexus.asg.com"]:
+	for address in ["", "nexus-asg.com", "@nexus-asg.com", "luisa@", "a@b@nexus-asg.com"]:
 		expect_fail("sender_domain", _email(address), "REASON_SENDER_INVALID", "Dirección '%s'" % address)
 
 
@@ -138,7 +138,7 @@ func test_time_tools() -> void:
 	check_equal(TimeTools.format_clock(9.2), "0:10", "Reloj redondea hacia arriba")
 
 
-# --- Regla 4: hash de software aprobado ---
+# --- Regla opcional: hash de software aprobado ---
 
 func test_file_hash_valid() -> void:
 	expect_pass("file_hash", _download("EditorNube", "9f2c41aa07d3e5b86c1f0e4d7a9b3c5e"), "Hash aprobado")
@@ -189,3 +189,41 @@ func test_callback_valid() -> void:
 func test_callback_invalid() -> void:
 	expect_fail("callback", _call(false), "REASON_CALLBACK_DENIED", "La persona niega la solicitud")
 	expect_fail("callback", {"type": "call", "fields": {}}, "REASON_CALLBACK_DENIED", "Llamada sin verificación")
+
+
+func test_mail_key_matches_sender_directory() -> void:
+	var employee: Dictionary = data.employees["BL-1003"]
+	var mail := {"type": "email", "fields": {"employee_id": employee.id,
+		"sender_address": employee.email, "mail_key": employee.mail_key}}
+	expect_pass("mail_key", mail, "Clave de la ficha del remitente")
+	mail.fields.mail_key = ""
+	expect_fail("mail_key", mail, "REASON_MAIL_KEY", "No acepta clave vacía")
+	mail.fields.mail_key = employee.mail_key.to_lower()
+	expect_fail("mail_key", mail, "REASON_MAIL_KEY", "Distingue mayúsculas")
+	mail.fields.mail_key = data.employees["BL-1002"].mail_key
+	expect_fail("mail_key", mail, "REASON_MAIL_KEY", "No acepta la clave de otro empleado")
+	mail.fields.mail_key = employee.mail_key
+	mail.fields.sender_address = data.employees["BL-1002"].email
+	expect_fail("mail_key", mail, "REASON_MAIL_IDENTITY", "El código no puede pertenecer a otro remitente")
+	mail.fields.employee_id = "desconocido"
+	expect_fail("mail_key", mail, "REASON_UNKNOWN_EMPLOYEE", "Empleado inexistente")
+
+
+func _attachments(names: Array) -> Dictionary:
+	var documents: Array = []
+	for file_name in names:
+		documents.append({"fields": [{"key": "file_name", "value": file_name}]})
+	return {"type": "email", "documents": documents}
+
+
+func test_file_extensions() -> void:
+	expect_pass("file_extension", {"type": "email"}, "Correo sin archivos")
+	expect_pass("file_extension", _attachments([]), "Lista vacía")
+	for extension in ["pdf", "docx", "xlsx", "pptx", "png", "jpg", "txt"]:
+		expect_pass("file_extension", _attachments(["informe." + extension]), extension)
+		expect_pass("file_extension", _attachments(["informe." + extension.to_upper()]), "Mayúsculas: " + extension)
+	for name in ["archivo.exe", "archivo.cmd", "archivo.py", "archivo.bat", "archivo.scr", "archivo.js", "archivo.vbs", "informe.pdf.exe", "imagen.jpg.JS", "archivo.zip", "archivo", "archivo.", "", ".pdf", "archivo.pdf "]:
+		expect_fail("file_extension", _attachments([name]), "REASON_FILE_EXTENSION", "Archivo rechazado: " + name)
+	expect_pass("file_extension", _attachments(["informe.pdf", "datos.xlsx"]), "Varios archivos aprobados")
+	expect_fail("file_extension", _attachments(["informe.pdf", "datos.exe"]), "REASON_FILE_EXTENSION", "Un adjunto malicioso entre archivos aprobados")
+	expect_fail("file_extension", {"type": "email", "documents": [{"fields": []}]}, "REASON_FILE_EXTENSION", "Documento sin nombre")

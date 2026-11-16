@@ -2,55 +2,334 @@
   "id": 2,
   "title": "DAY_2_TITLE",
   "briefing": "DAY_2_BRIEFING",
-  "new_rules": ["password_policy"],
-  "shift_seconds": 180,
+  "new_rules": [
+    "mail_key"
+  ],
   "requests": [
     {
-      "id": "d2_r01", "type": "password_change", "expected": "allow",
-      "fields": { "employee_name": "Camila Ortega", "employee_id": "BL-1003", "new_password": "Marea-Azul-2026!" }
+      "id": "d2_r01",
+      "type": "email",
+      "expected": "allow",
+      "fields": {
+        "employee_id": "BL-1003",
+        "sender_name": "Camila Ortega",
+        "sender_address": "camila.ortega@nexus-asg.com",
+        "subject": "MAIL_CASE_1_SUBJECT",
+        "body": "MAIL_CASE_1_BODY",
+        "mail_key": "NX-1005"
+      }
     },
     {
-      "id": "d2_r02", "type": "password_change", "expected": "block",
-      "fields": { "employee_name": "Tomás Ariza", "employee_id": "BL-1008", "new_password": "barranquilla" }
-    },
-    {
-      "id": "d2_r03", "type": "email", "expected": "block",
-      "fields": { "sender_name": "SENDER_HR", "sender_address": "rrhh@nexuss.asg.com", "subject": "D2_R03_SUBJECT", "body": "D2_R03_BODY" }
-    },
-    {
-      "id": "d2_r04", "type": "password_change", "expected": "block",
-      "fields": { "employee_name": "Sara Benítez", "employee_id": "BL-1005", "new_password": "Clave2026!" }
-    },
-    {
-      "id": "d2_r05", "type": "email", "expected": "allow",
-      "fields": { "sender_name": "Ricardo Vives", "sender_address": "ricardo.vives@nexus.asg.com", "subject": "D2_R05_SUBJECT", "body": "D2_R05_BODY" },
-      "documents": [
-        { "id": "audit_schedule", "title": "DOC_AUDIT_SCHEDULE", "fields": [ { "key": "meeting", "label": "DOC_AUDIT_MEETING", "value": "DOC_AUDIT_DATE" } ] }
+      "id": "d2_r02",
+      "type": "email",
+      "expected": "block",
+      "fields": {
+        "employee_id": "BL-1008",
+        "sender_name": "Tomás Ariza",
+        "sender_address": "tomas.ariza@nexus-asg.com",
+        "subject": "MAIL_CASE_2_SUBJECT",
+        "body": "MAIL_CASE_2_BODY",
+        "mail_key": "NX-16900"
+      },
+      "variants": [
+        {
+          "id": "d2_r02_v1",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "employee_id": "BL-1008",
+            "sender_name": "Tomás Ariza",
+            "sender_address": "tomas.ariza@nexus-asg.com",
+            "subject": "MAIL_CASE_3_SUBJECT",
+            "body": "MAIL_CASE_3_BODY",
+            "mail_key": "NX-1692"
+          }
+        },
+        {
+          "id": "d2_r02_v2",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "employee_id": "BL-1008",
+            "sender_name": "Tomás Ariza",
+            "sender_address": "tomas.ariza@nexus-asg.com",
+            "subject": "MAIL_CASE_5_SUBJECT",
+            "body": "MAIL_CASE_5_BODY",
+            "mail_key": "NX-1693"
+          }
+        }
       ]
     },
     {
-      "id": "d2_r06", "type": "password_change", "expected": "allow",
-      "fields": { "employee_name": "Mateo Charris", "employee_id": "BL-1006", "new_password": "C0rdillera#Verde9" }
+      "id": "d2_r03",
+      "type": "email",
+      "expected": "block",
+      "fields": {
+        "sender_name": "SENDER_HR",
+        "sender_address": "rrhh@nexuss-asg.com",
+        "subject": "D2_R03_SUBJECT",
+        "body": "D2_R03_BODY",
+        "employee_id": "BL-1003",
+        "mail_key": "NX-1005"
+      },
+      "variants": [
+        {
+          "id": "d2_r03_v1",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "sender_name": "SENDER_HR",
+            "sender_address": "rrhh@nexus-a5g.com",
+            "subject": "MAIL_CASE_8_SUBJECT",
+            "body": "MAIL_CASE_8_BODY",
+            "employee_id": "BL-1003",
+            "mail_key": "NX-1005"
+          }
+        },
+        {
+          "id": "d2_r03_v2",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "sender_name": "SENDER_HR",
+            "sender_address": "rrhh@nexvs-asg.com",
+            "subject": "MAIL_CASE_10_SUBJECT",
+            "body": "MAIL_CASE_10_BODY",
+            "employee_id": "BL-1003",
+            "mail_key": "NX-1005"
+          }
+        }
+      ]
     },
     {
-      "id": "d2_r07", "type": "password_change", "expected": "block",
-      "fields": { "employee_name": "Luisa Donado", "employee_id": "BL-1007", "new_password": "ARENOSA2026##" }
+      "id": "d2_r04",
+      "type": "email",
+      "expected": "block",
+      "fields": {
+        "employee_id": "BL-1005",
+        "sender_name": "Sara Benítez",
+        "sender_address": "sara.benitez@nexus-asg.com",
+        "subject": "MAIL_CASE_4_SUBJECT",
+        "body": "MAIL_CASE_4_BODY",
+        "mail_key": "NX-12790"
+      },
+      "variants": [
+        {
+          "id": "d2_r04_v1",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "employee_id": "BL-1005",
+            "sender_name": "Sara Benítez",
+            "sender_address": "sara.benitez@nexus-asg.com",
+            "subject": "MAIL_CASE_10_SUBJECT",
+            "body": "MAIL_CASE_10_BODY",
+            "mail_key": "NX-1271"
+          }
+        },
+        {
+          "id": "d2_r04_v2",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "employee_id": "BL-1005",
+            "sender_name": "Sara Benítez",
+            "sender_address": "sara.benitez@nexus-asg.com",
+            "subject": "MAIL_CASE_12_SUBJECT",
+            "body": "MAIL_CASE_12_BODY",
+            "mail_key": "NX-1272"
+          }
+        }
+      ]
     },
     {
-      "id": "d2_r08", "type": "email", "expected": "block",
-      "fields": { "sender_name": "Andrés Polo", "sender_address": "andres.polo@nexus.soporte.example", "subject": "D2_R08_SUBJECT", "body": "D2_R08_BODY" }
+      "id": "d2_r05",
+      "type": "email",
+      "expected": "allow",
+      "fields": {
+        "sender_name": "Ricardo Vives",
+        "sender_address": "ricardo.vives@nexus-asg.com",
+        "subject": "D2_R05_SUBJECT",
+        "body": "D2_R05_BODY",
+        "employee_id": "BL-1010",
+        "mail_key": "NX-1964"
+      },
+      "documents": [
+        {
+          "id": "audit_schedule",
+          "title": "DOC_AUDIT_SCHEDULE",
+          "fields": [
+            {
+              "key": "meeting",
+              "label": "DOC_AUDIT_MEETING",
+              "value": "DOC_AUDIT_DATE"
+            }
+          ]
+        }
+      ]
     },
     {
-      "id": "d2_r09", "type": "password_change", "expected": "block",
-      "fields": { "employee_name": "Daniela Insignares", "employee_id": "BL-1009", "new_password": "JuniorCampeon!" }
+      "id": "d2_r06",
+      "type": "email",
+      "expected": "allow",
+      "fields": {
+        "employee_id": "BL-1006",
+        "sender_name": "Mateo Charris",
+        "sender_address": "mateo.charris@nexus-asg.com",
+        "subject": "MAIL_CASE_6_SUBJECT",
+        "body": "MAIL_CASE_6_BODY",
+        "mail_key": "NX-1416"
+      }
     },
     {
-      "id": "d2_r10", "type": "email", "expected": "allow",
-      "fields": { "sender_name": "Julián Mercado", "sender_address": "julian.mercado@nexus.asg.com", "subject": "D2_R10_SUBJECT", "body": "D2_R10_BODY" }
+      "id": "d2_r07",
+      "type": "email",
+      "expected": "block",
+      "fields": {
+        "employee_id": "BL-1007",
+        "sender_name": "Luisa Donado",
+        "sender_address": "luisa.donado@nexus-asg.com",
+        "subject": "MAIL_CASE_7_SUBJECT",
+        "body": "MAIL_CASE_7_BODY",
+        "mail_key": "NX-15530"
+      },
+      "variants": [
+        {
+          "id": "d2_r07_v1",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "employee_id": "BL-1007",
+            "sender_name": "Luisa Donado",
+            "sender_address": "luisa.donado@nexus-asg.com",
+            "subject": "MAIL_CASE_13_SUBJECT",
+            "body": "MAIL_CASE_13_BODY",
+            "mail_key": "NX-1555"
+          }
+        },
+        {
+          "id": "d2_r07_v2",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "employee_id": "BL-1007",
+            "sender_name": "Luisa Donado",
+            "sender_address": "luisa.donado@nexus-asg.com",
+            "subject": "MAIL_CASE_14_SUBJECT",
+            "body": "MAIL_CASE_14_BODY",
+            "mail_key": "NX-1556"
+          }
+        }
+      ]
     },
     {
-      "id": "d2_r11", "type": "password_change", "expected": "allow",
-      "fields": { "employee_name": "Ricardo Vives", "employee_id": "BL-1010", "new_password": "Tr3s.Tigres.Tristes" }
+      "id": "d2_r08",
+      "type": "email",
+      "expected": "block",
+      "fields": {
+        "sender_name": "Andrés Polo",
+        "sender_address": "andres.polo@nexus.soporte.example",
+        "subject": "D2_R08_SUBJECT",
+        "body": "D2_R08_BODY",
+        "employee_id": "BL-1002",
+        "mail_key": "NX-868"
+      },
+      "variants": [
+        {
+          "id": "d2_r08_v1",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "sender_name": "Andrés Polo",
+            "sender_address": "andres.polo@nexvs-asg.com",
+            "subject": "MAIL_CASE_15_SUBJECT",
+            "body": "MAIL_CASE_15_BODY",
+            "employee_id": "BL-1002",
+            "mail_key": "NX-868"
+          }
+        },
+        {
+          "id": "d2_r08_v2",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "sender_name": "Andrés Polo",
+            "sender_address": "andres.polo@nexus-asg.co",
+            "subject": "MAIL_CASE_16_SUBJECT",
+            "body": "MAIL_CASE_16_BODY",
+            "employee_id": "BL-1002",
+            "mail_key": "NX-868"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d2_r09",
+      "type": "email",
+      "expected": "block",
+      "fields": {
+        "employee_id": "BL-1009",
+        "sender_name": "Daniela Insignares",
+        "sender_address": "daniela.insignares@nexus-asg.com",
+        "subject": "MAIL_CASE_9_SUBJECT",
+        "body": "MAIL_CASE_9_BODY",
+        "mail_key": "NX-18270"
+      },
+      "variants": [
+        {
+          "id": "d2_r09_v1",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "employee_id": "BL-1009",
+            "sender_name": "Daniela Insignares",
+            "sender_address": "daniela.insignares@nexus-asg.com",
+            "subject": "MAIL_CASE_17_SUBJECT",
+            "body": "MAIL_CASE_17_BODY",
+            "mail_key": "NX-1829"
+          }
+        },
+        {
+          "id": "d2_r09_v2",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "employee_id": "BL-1009",
+            "sender_name": "Daniela Insignares",
+            "sender_address": "daniela.insignares@nexus-asg.com",
+            "subject": "MAIL_CASE_18_SUBJECT",
+            "body": "MAIL_CASE_18_BODY",
+            "mail_key": "NX-1820"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d2_r10",
+      "type": "email",
+      "expected": "allow",
+      "fields": {
+        "sender_name": "Julián Mercado",
+        "sender_address": "julian.mercado@nexus-asg.com",
+        "subject": "D2_R10_SUBJECT",
+        "body": "D2_R10_BODY",
+        "employee_id": "BL-1004",
+        "mail_key": "NX-1142"
+      }
+    },
+    {
+      "id": "d2_r11",
+      "type": "email",
+      "expected": "allow",
+      "fields": {
+        "employee_id": "BL-1010",
+        "sender_name": "Ricardo Vives",
+        "sender_address": "ricardo.vives@nexus-asg.com",
+        "subject": "MAIL_CASE_11_SUBJECT",
+        "body": "MAIL_CASE_11_BODY",
+        "mail_key": "NX-1964"
+      }
     }
-  ]
+  ],
+  "shuffle": true
 }

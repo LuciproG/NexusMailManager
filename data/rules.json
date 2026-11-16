@@ -3,15 +3,29 @@
     {
       "id": "sender_domain",
       "validator": "res://scripts/rules/sender_domain_validator.gd",
-      "applies_to": ["email"],
+      "applies_to": [
+        "email"
+      ],
       "severity": "grave",
       "title": "RULE_SENDER_DOMAIN_TITLE",
       "text": "RULE_SENDER_DOMAIN_TEXT"
     },
     {
+      "id": "mail_key",
+      "validator": "res://scripts/rules/mail_key_validator.gd",
+      "applies_to": [
+        "email"
+      ],
+      "severity": "grave",
+      "title": "RULE_MAIL_KEY_TITLE",
+      "text": "RULE_MAIL_KEY_TEXT"
+    },
+    {
       "id": "password_policy",
       "validator": "res://scripts/rules/password_policy_validator.gd",
-      "applies_to": ["password_change"],
+      "applies_to": [
+        "password_change"
+      ],
       "severity": "minor",
       "title": "RULE_PASSWORD_POLICY_TITLE",
       "text": "RULE_PASSWORD_POLICY_TEXT"
@@ -19,15 +33,41 @@
     {
       "id": "login_profile",
       "validator": "res://scripts/rules/login_profile_validator.gd",
-      "applies_to": ["login"],
+      "applies_to": [
+        "email",
+        "login"
+      ],
       "severity": "grave",
       "title": "RULE_LOGIN_PROFILE_TITLE",
       "text": "RULE_LOGIN_PROFILE_TEXT"
     },
     {
+      "id": "file_extension",
+      "validator": "res://scripts/rules/file_extension_validator.gd",
+      "applies_to": [
+        "email"
+      ],
+      "severity": "grave",
+      "title": "RULE_FILE_EXTENSION_TITLE",
+      "text": "RULE_FILE_EXTENSION_TEXT",
+      "params": {
+        "approved_extensions": [
+          ".pdf",
+          ".docx",
+          ".xlsx",
+          ".pptx",
+          ".png",
+          ".jpg",
+          ".txt"
+        ]
+      }
+    },
+    {
       "id": "file_hash",
       "validator": "res://scripts/rules/file_hash_validator.gd",
-      "applies_to": ["download"],
+      "applies_to": [
+        "download"
+      ],
       "severity": "grave",
       "title": "RULE_FILE_HASH_TITLE",
       "text": "RULE_FILE_HASH_TEXT"
@@ -35,7 +75,9 @@
     {
       "id": "certificate",
       "validator": "res://scripts/rules/certificate_validator.gd",
-      "applies_to": ["website"],
+      "applies_to": [
+        "website"
+      ],
       "severity": "minor",
       "title": "RULE_CERTIFICATE_TITLE",
       "text": "RULE_CERTIFICATE_TEXT"
@@ -43,7 +85,9 @@
     {
       "id": "two_factor",
       "validator": "res://scripts/rules/two_factor_validator.gd",
-      "applies_to": ["two_factor"],
+      "applies_to": [
+        "two_factor"
+      ],
       "severity": "grave",
       "title": "RULE_TWO_FACTOR_TITLE",
       "text": "RULE_TWO_FACTOR_TEXT"
@@ -51,11 +95,15 @@
     {
       "id": "callback",
       "validator": "res://scripts/rules/callback_validator.gd",
-      "applies_to": ["call"],
+      "applies_to": [
+        "call"
+      ],
       "severity": "grave",
       "title": "RULE_CALLBACK_TITLE",
       "text": "RULE_CALLBACK_TEXT",
-      "params": { "verification_id": "callback" }
+      "params": {
+        "verification_id": "callback"
+      }
     }
   ]
 }

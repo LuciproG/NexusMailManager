@@ -1,0 +1,1040 @@
+{
+  "id": 4,
+  "title": "DAY_4_TITLE",
+  "briefing": "DAY_4_BRIEFING",
+  "new_rules": [
+    "file_extension"
+  ],
+  "shuffle": true,
+  "requests": [
+    {
+      "id": "d4_r01",
+      "type": "email",
+      "expected": "allow",
+      "fields": {
+        "sender_name": "Valentina Rojas",
+        "sender_address": "valentina.rojas@nexus-asg.com",
+        "employee_id": "BL-1001",
+        "mail_key": "NX-731",
+        "location": "Barranquilla",
+        "time": "08:00",
+        "subject": "D4_R01_SUBJECT",
+        "body": "D4_R01_BODY"
+      },
+      "documents": [
+        {
+          "id": "attachment",
+          "title": "DOC_MAIL_FILE",
+          "fields": [
+            {
+              "key": "file_name",
+              "label": "FIELD_FILE_NAME",
+              "value": "acta_comite.pdf"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "d4_r01_v1",
+          "type": "email",
+          "expected": "allow",
+          "fields": {
+            "sender_name": "Valentina Rojas",
+            "sender_address": "valentina.rojas@nexus-asg.com",
+            "employee_id": "BL-1001",
+            "mail_key": "NX-731",
+            "location": "Barranquilla",
+            "time": "08:00",
+            "subject": "D4_R01_SUBJECT",
+            "body": "D4_R01_BODY"
+          },
+          "documents": [
+            {
+              "id": "attachment",
+              "title": "DOC_MAIL_FILE",
+              "fields": [
+                {
+                  "key": "file_name",
+                  "label": "FIELD_FILE_NAME",
+                  "value": "acta_comite.PDF"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d4_r02",
+      "type": "email",
+      "expected": "allow",
+      "fields": {
+        "sender_name": "Andrés Polo",
+        "sender_address": "andres.polo@nexus-asg.com",
+        "employee_id": "BL-1002",
+        "mail_key": "NX-868",
+        "location": "Barranquilla",
+        "time": "07:00",
+        "subject": "D4_R02_SUBJECT",
+        "body": "D4_R02_BODY"
+      },
+      "documents": [
+        {
+          "id": "attachment",
+          "title": "DOC_MAIL_FILE",
+          "fields": [
+            {
+              "key": "file_name",
+              "label": "FIELD_FILE_NAME",
+              "value": "plan_mantenimiento.docx"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "d4_r02_v1",
+          "type": "email",
+          "expected": "allow",
+          "fields": {
+            "sender_name": "Andrés Polo",
+            "sender_address": "andres.polo@nexus-asg.com",
+            "employee_id": "BL-1002",
+            "mail_key": "NX-868",
+            "location": "Barranquilla",
+            "time": "07:00",
+            "subject": "D4_R02_SUBJECT",
+            "body": "D4_R02_BODY"
+          },
+          "documents": [
+            {
+              "id": "attachment",
+              "title": "DOC_MAIL_FILE",
+              "fields": [
+                {
+                  "key": "file_name",
+                  "label": "FIELD_FILE_NAME",
+                  "value": "plan_mantenimiento.DOCX"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d4_r03",
+      "type": "email",
+      "expected": "allow",
+      "fields": {
+        "sender_name": "Camila Ortega",
+        "sender_address": "camila.ortega@nexus-asg.com",
+        "employee_id": "BL-1003",
+        "mail_key": "NX-1005",
+        "location": "Barranquilla",
+        "time": "08:00",
+        "subject": "D4_R03_SUBJECT",
+        "body": "D4_R03_BODY"
+      },
+      "documents": [
+        {
+          "id": "attachment",
+          "title": "DOC_MAIL_FILE",
+          "fields": [
+            {
+              "key": "file_name",
+              "label": "FIELD_FILE_NAME",
+              "value": "balance_noviembre.xlsx"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "d4_r03_v1",
+          "type": "email",
+          "expected": "allow",
+          "fields": {
+            "sender_name": "Camila Ortega",
+            "sender_address": "camila.ortega@nexus-asg.com",
+            "employee_id": "BL-1003",
+            "mail_key": "NX-1005",
+            "location": "Barranquilla",
+            "time": "08:00",
+            "subject": "D4_R03_SUBJECT",
+            "body": "D4_R03_BODY"
+          },
+          "documents": [
+            {
+              "id": "attachment",
+              "title": "DOC_MAIL_FILE",
+              "fields": [
+                {
+                  "key": "file_name",
+                  "label": "FIELD_FILE_NAME",
+                  "value": "balance_noviembre.XLSX"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d4_r04",
+      "type": "email",
+      "expected": "allow",
+      "fields": {
+        "sender_name": "Julián Mercado",
+        "sender_address": "julian.mercado@nexus-asg.com",
+        "employee_id": "BL-1004",
+        "mail_key": "NX-1142",
+        "location": "Barranquilla",
+        "time": "22:00",
+        "subject": "D4_R04_SUBJECT",
+        "body": "D4_R04_BODY"
+      },
+      "documents": [
+        {
+          "id": "attachment",
+          "title": "DOC_MAIL_FILE",
+          "fields": [
+            {
+              "key": "file_name",
+              "label": "FIELD_FILE_NAME",
+              "value": "casos_nocturnos.pptx"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "d4_r04_v1",
+          "type": "email",
+          "expected": "allow",
+          "fields": {
+            "sender_name": "Julián Mercado",
+            "sender_address": "julian.mercado@nexus-asg.com",
+            "employee_id": "BL-1004",
+            "mail_key": "NX-1142",
+            "location": "Barranquilla",
+            "time": "22:00",
+            "subject": "D4_R04_SUBJECT",
+            "body": "D4_R04_BODY"
+          },
+          "documents": [
+            {
+              "id": "attachment",
+              "title": "DOC_MAIL_FILE",
+              "fields": [
+                {
+                  "key": "file_name",
+                  "label": "FIELD_FILE_NAME",
+                  "value": "casos_nocturnos.PPTX"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d4_r05",
+      "type": "email",
+      "expected": "allow",
+      "fields": {
+        "sender_name": "Sara Benítez",
+        "sender_address": "sara.benitez@nexus-asg.com",
+        "employee_id": "BL-1005",
+        "mail_key": "NX-1279",
+        "location": "Medellín",
+        "time": "09:00",
+        "subject": "D4_R05_SUBJECT",
+        "body": "D4_R05_BODY"
+      },
+      "documents": [
+        {
+          "id": "attachment",
+          "title": "DOC_MAIL_FILE",
+          "fields": [
+            {
+              "key": "file_name",
+              "label": "FIELD_FILE_NAME",
+              "value": "foto_stand.png"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "d4_r05_v1",
+          "type": "email",
+          "expected": "allow",
+          "fields": {
+            "sender_name": "Sara Benítez",
+            "sender_address": "sara.benitez@nexus-asg.com",
+            "employee_id": "BL-1005",
+            "mail_key": "NX-1279",
+            "location": "Medellín",
+            "time": "09:00",
+            "subject": "D4_R05_SUBJECT",
+            "body": "D4_R05_BODY"
+          },
+          "documents": [
+            {
+              "id": "attachment",
+              "title": "DOC_MAIL_FILE",
+              "fields": [
+                {
+                  "key": "file_name",
+                  "label": "FIELD_FILE_NAME",
+                  "value": "foto_stand.PNG"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d4_r06",
+      "type": "email",
+      "expected": "allow",
+      "fields": {
+        "sender_name": "Mateo Charris",
+        "sender_address": "mateo.charris@nexus-asg.com",
+        "employee_id": "BL-1006",
+        "mail_key": "NX-1416",
+        "location": "Bogotá",
+        "time": "09:00",
+        "subject": "D4_R06_SUBJECT",
+        "body": "D4_R06_BODY"
+      },
+      "documents": [
+        {
+          "id": "attachment",
+          "title": "DOC_MAIL_FILE",
+          "fields": [
+            {
+              "key": "file_name",
+              "label": "FIELD_FILE_NAME",
+              "value": "captura_error.jpg"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "d4_r06_v1",
+          "type": "email",
+          "expected": "allow",
+          "fields": {
+            "sender_name": "Mateo Charris",
+            "sender_address": "mateo.charris@nexus-asg.com",
+            "employee_id": "BL-1006",
+            "mail_key": "NX-1416",
+            "location": "Bogotá",
+            "time": "09:00",
+            "subject": "D4_R06_SUBJECT",
+            "body": "D4_R06_BODY"
+          },
+          "documents": [
+            {
+              "id": "attachment",
+              "title": "DOC_MAIL_FILE",
+              "fields": [
+                {
+                  "key": "file_name",
+                  "label": "FIELD_FILE_NAME",
+                  "value": "captura_error.JPG"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d4_r07",
+      "type": "email",
+      "expected": "allow",
+      "fields": {
+        "sender_name": "Luisa Donado",
+        "sender_address": "luisa.donado@nexus-asg.com",
+        "employee_id": "BL-1007",
+        "mail_key": "NX-1553",
+        "location": "Barranquilla",
+        "time": "08:00",
+        "subject": "D4_R07_SUBJECT",
+        "body": "D4_R07_BODY"
+      },
+      "documents": [
+        {
+          "id": "attachment",
+          "title": "DOC_MAIL_FILE",
+          "fields": [
+            {
+              "key": "file_name",
+              "label": "FIELD_FILE_NAME",
+              "value": "notas_induccion.txt"
+            }
+          ]
+        },
+        {
+          "id": "attachment_2",
+          "title": "DOC_MAIL_FILE",
+          "fields": [
+            {
+              "key": "file_name",
+              "label": "FIELD_FILE_NAME",
+              "value": "anexo.PDF"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "d4_r07_v1",
+          "type": "email",
+          "expected": "allow",
+          "fields": {
+            "sender_name": "Luisa Donado",
+            "sender_address": "luisa.donado@nexus-asg.com",
+            "employee_id": "BL-1007",
+            "mail_key": "NX-1553",
+            "location": "Barranquilla",
+            "time": "08:00",
+            "subject": "D4_R07_SUBJECT",
+            "body": "D4_R07_BODY"
+          },
+          "documents": [
+            {
+              "id": "attachment",
+              "title": "DOC_MAIL_FILE",
+              "fields": [
+                {
+                  "key": "file_name",
+                  "label": "FIELD_FILE_NAME",
+                  "value": "notas_induccion.TXT"
+                }
+              ]
+            },
+            {
+              "id": "attachment_2",
+              "title": "DOC_MAIL_FILE",
+              "fields": [
+                {
+                  "key": "file_name",
+                  "label": "FIELD_FILE_NAME",
+                  "value": "anexo.PDF"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d4_r08",
+      "type": "email",
+      "expected": "block",
+      "fields": {
+        "sender_name": "Tomás Ariza",
+        "sender_address": "tomas.ariza@nexus-asg.com",
+        "employee_id": "BL-1008",
+        "mail_key": "NX-1690",
+        "location": "Cartagena",
+        "time": "06:00",
+        "subject": "D4_R08_SUBJECT",
+        "body": "D4_R08_BODY"
+      },
+      "documents": [
+        {
+          "id": "attachment",
+          "title": "DOC_MAIL_FILE",
+          "fields": [
+            {
+              "key": "file_name",
+              "label": "FIELD_FILE_NAME",
+              "value": "guia_despacho.pdf.exe"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "d4_r08_v1",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "sender_name": "Tomás Ariza",
+            "sender_address": "tomas.ariza@nexus-asg.com",
+            "employee_id": "BL-1008",
+            "mail_key": "NX-1690",
+            "location": "Cartagena",
+            "time": "06:00",
+            "subject": "D4_R08_SUBJECT",
+            "body": "D4_R08_BODY"
+          },
+          "documents": [
+            {
+              "id": "attachment",
+              "title": "DOC_MAIL_FILE",
+              "fields": [
+                {
+                  "key": "file_name",
+                  "label": "FIELD_FILE_NAME",
+                  "value": "guia_despacho.EXE"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d4_r09",
+      "type": "email",
+      "expected": "block",
+      "fields": {
+        "sender_name": "Daniela Insignares",
+        "sender_address": "daniela.insignares@nexus-asg.com",
+        "employee_id": "BL-1009",
+        "mail_key": "NX-1827",
+        "location": "Barranquilla",
+        "time": "09:00",
+        "subject": "D4_R09_SUBJECT",
+        "body": "D4_R09_BODY"
+      },
+      "documents": [
+        {
+          "id": "attachment",
+          "title": "DOC_MAIL_FILE",
+          "fields": [
+            {
+              "key": "file_name",
+              "label": "FIELD_FILE_NAME",
+              "value": "afiche_evento.cmd"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "d4_r09_v1",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "sender_name": "Daniela Insignares",
+            "sender_address": "daniela.insignares@nexus-asg.com",
+            "employee_id": "BL-1009",
+            "mail_key": "NX-1827",
+            "location": "Barranquilla",
+            "time": "09:00",
+            "subject": "D4_R09_SUBJECT",
+            "body": "D4_R09_BODY"
+          },
+          "documents": [
+            {
+              "id": "attachment",
+              "title": "DOC_MAIL_FILE",
+              "fields": [
+                {
+                  "key": "file_name",
+                  "label": "FIELD_FILE_NAME",
+                  "value": "afiche_evento.CMD"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d4_r10",
+      "type": "email",
+      "expected": "block",
+      "fields": {
+        "sender_name": "Ricardo Vives",
+        "sender_address": "ricardo.vives@nexus-asg.com",
+        "employee_id": "BL-1010",
+        "mail_key": "NX-1964",
+        "location": "Santa Marta",
+        "time": "08:00",
+        "subject": "D4_R10_SUBJECT",
+        "body": "D4_R10_BODY"
+      },
+      "documents": [
+        {
+          "id": "attachment",
+          "title": "DOC_MAIL_FILE",
+          "fields": [
+            {
+              "key": "file_name",
+              "label": "FIELD_FILE_NAME",
+              "value": "hallazgos_auditoria.py"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "d4_r10_v1",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "sender_name": "Ricardo Vives",
+            "sender_address": "ricardo.vives@nexus-asg.com",
+            "employee_id": "BL-1010",
+            "mail_key": "NX-1964",
+            "location": "Santa Marta",
+            "time": "08:00",
+            "subject": "D4_R10_SUBJECT",
+            "body": "D4_R10_BODY"
+          },
+          "documents": [
+            {
+              "id": "attachment",
+              "title": "DOC_MAIL_FILE",
+              "fields": [
+                {
+                  "key": "file_name",
+                  "label": "FIELD_FILE_NAME",
+                  "value": "hallazgos_auditoria.PY"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d4_r11",
+      "type": "email",
+      "expected": "block",
+      "fields": {
+        "sender_name": "José Bell",
+        "sender_address": "jose.bell@nexus-asg.com",
+        "employee_id": "NX-1011",
+        "mail_key": "NX-2101",
+        "location": "Barranquilla",
+        "time": "08:00",
+        "subject": "D4_R11_SUBJECT",
+        "body": "D4_R11_BODY"
+      },
+      "documents": [
+        {
+          "id": "attachment",
+          "title": "DOC_MAIL_FILE",
+          "fields": [
+            {
+              "key": "file_name",
+              "label": "FIELD_FILE_NAME",
+              "value": "informe_direccion.bat"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "d4_r11_v1",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "sender_name": "José Bell",
+            "sender_address": "jose.bell@nexus-asg.com",
+            "employee_id": "NX-1011",
+            "mail_key": "NX-2101",
+            "location": "Barranquilla",
+            "time": "08:00",
+            "subject": "D4_R11_SUBJECT",
+            "body": "D4_R11_BODY"
+          },
+          "documents": [
+            {
+              "id": "attachment",
+              "title": "DOC_MAIL_FILE",
+              "fields": [
+                {
+                  "key": "file_name",
+                  "label": "FIELD_FILE_NAME",
+                  "value": "informe_direccion.BAT"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d4_r12",
+      "type": "email",
+      "expected": "block",
+      "fields": {
+        "sender_name": "Valentina Rojas",
+        "sender_address": "valentina.rojas@nexus-asg.com",
+        "employee_id": "BL-1001",
+        "mail_key": "NX-731",
+        "location": "Barranquilla",
+        "time": "08:00",
+        "subject": "D4_R12_SUBJECT",
+        "body": "D4_R12_BODY"
+      },
+      "documents": [
+        {
+          "id": "attachment",
+          "title": "DOC_MAIL_FILE",
+          "fields": [
+            {
+              "key": "file_name",
+              "label": "FIELD_FILE_NAME",
+              "value": "protector_nexus.scr"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "d4_r12_v1",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "sender_name": "Valentina Rojas",
+            "sender_address": "valentina.rojas@nexus-asg.com",
+            "employee_id": "BL-1001",
+            "mail_key": "NX-731",
+            "location": "Barranquilla",
+            "time": "08:00",
+            "subject": "D4_R12_SUBJECT",
+            "body": "D4_R12_BODY"
+          },
+          "documents": [
+            {
+              "id": "attachment",
+              "title": "DOC_MAIL_FILE",
+              "fields": [
+                {
+                  "key": "file_name",
+                  "label": "FIELD_FILE_NAME",
+                  "value": "protector_nexus.SCR"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d4_r13",
+      "type": "email",
+      "expected": "block",
+      "fields": {
+        "sender_name": "Andrés Polo",
+        "sender_address": "andres.polo@nexus-asg.com",
+        "employee_id": "BL-1002",
+        "mail_key": "NX-868",
+        "location": "Barranquilla",
+        "time": "07:00",
+        "subject": "D4_R13_SUBJECT",
+        "body": "D4_R13_BODY"
+      },
+      "documents": [
+        {
+          "id": "attachment",
+          "title": "DOC_MAIL_FILE",
+          "fields": [
+            {
+              "key": "file_name",
+              "label": "FIELD_FILE_NAME",
+              "value": "formulario_acceso.js"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "d4_r13_v1",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "sender_name": "Andrés Polo",
+            "sender_address": "andres.polo@nexus-asg.com",
+            "employee_id": "BL-1002",
+            "mail_key": "NX-868",
+            "location": "Barranquilla",
+            "time": "07:00",
+            "subject": "D4_R13_SUBJECT",
+            "body": "D4_R13_BODY"
+          },
+          "documents": [
+            {
+              "id": "attachment",
+              "title": "DOC_MAIL_FILE",
+              "fields": [
+                {
+                  "key": "file_name",
+                  "label": "FIELD_FILE_NAME",
+                  "value": "formulario_acceso.JS"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d4_r14",
+      "type": "email",
+      "expected": "block",
+      "fields": {
+        "sender_name": "Camila Ortega",
+        "sender_address": "camila.ortega@nexus-asg.com",
+        "employee_id": "BL-1003",
+        "mail_key": "NX-1005",
+        "location": "Barranquilla",
+        "time": "08:00",
+        "subject": "D4_R14_SUBJECT",
+        "body": "D4_R14_BODY"
+      },
+      "documents": [
+        {
+          "id": "attachment",
+          "title": "DOC_MAIL_FILE",
+          "fields": [
+            {
+              "key": "file_name",
+              "label": "FIELD_FILE_NAME",
+              "value": "plantilla_facturas.vbs"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "d4_r14_v1",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "sender_name": "Camila Ortega",
+            "sender_address": "camila.ortega@nexus-asg.com",
+            "employee_id": "BL-1003",
+            "mail_key": "NX-1005",
+            "location": "Barranquilla",
+            "time": "08:00",
+            "subject": "D4_R14_SUBJECT",
+            "body": "D4_R14_BODY"
+          },
+          "documents": [
+            {
+              "id": "attachment",
+              "title": "DOC_MAIL_FILE",
+              "fields": [
+                {
+                  "key": "file_name",
+                  "label": "FIELD_FILE_NAME",
+                  "value": "plantilla_facturas.VBS"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d4_r15",
+      "type": "email",
+      "expected": "allow",
+      "fields": {
+        "sender_name": "Julián Mercado",
+        "sender_address": "julian.mercado@nexus-asg.com",
+        "employee_id": "BL-1004",
+        "mail_key": "NX-1142",
+        "location": "Barranquilla",
+        "time": "22:00",
+        "subject": "D4_R15_SUBJECT",
+        "body": "D4_R15_BODY"
+      },
+      "variants": [
+        {
+          "id": "d4_r15_v1",
+          "type": "email",
+          "expected": "allow",
+          "fields": {
+            "sender_name": "Julián Mercado",
+            "sender_address": "julian.mercado@nexus-asg.com",
+            "employee_id": "BL-1004",
+            "mail_key": "NX-1142",
+            "location": "Barranquilla",
+            "time": "06:00",
+            "subject": "D4_R15_SUBJECT",
+            "body": "D4_R15_BODY"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d4_r16",
+      "type": "email",
+      "expected": "allow",
+      "fields": {
+        "sender_name": "Sara Benítez",
+        "sender_address": "sara.benitez@nexus-asg.com",
+        "employee_id": "BL-1005",
+        "mail_key": "NX-1279",
+        "location": "Medellín",
+        "time": "09:00",
+        "subject": "D4_R16_SUBJECT",
+        "body": "D4_R16_BODY"
+      },
+      "variants": [
+        {
+          "id": "d4_r16_v1",
+          "type": "email",
+          "expected": "allow",
+          "fields": {
+            "sender_name": "Sara Benítez",
+            "sender_address": "sara.benitez@nexus-asg.com",
+            "employee_id": "BL-1005",
+            "mail_key": "NX-1279",
+            "location": "Medellín",
+            "time": "18:00",
+            "subject": "D4_R16_SUBJECT",
+            "body": "D4_R16_BODY"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d4_r17",
+      "type": "email",
+      "expected": "block",
+      "fields": {
+        "sender_name": "Mateo Charris",
+        "sender_address": "mateo.charris@nexus-a5g.com",
+        "employee_id": "BL-1006",
+        "mail_key": "NX-1416",
+        "location": "Bogotá",
+        "time": "09:00",
+        "subject": "D4_R17_SUBJECT",
+        "body": "D4_R17_BODY"
+      },
+      "variants": [
+        {
+          "id": "d4_r17_v1",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "sender_name": "Mateo Charris",
+            "sender_address": "mateo.charris@nexus-a5g.com",
+            "employee_id": "BL-1006",
+            "mail_key": "NX-1416",
+            "location": "Bogotá",
+            "time": "18:00",
+            "subject": "D4_R17_SUBJECT",
+            "body": "D4_R17_BODY"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d4_r18",
+      "type": "email",
+      "expected": "block",
+      "fields": {
+        "sender_name": "Luisa Donado",
+        "sender_address": "luisa.donado@nexus-asg.com",
+        "employee_id": "BL-1007",
+        "mail_key": "NX-0000",
+        "location": "Barranquilla",
+        "time": "08:00",
+        "subject": "D4_R18_SUBJECT",
+        "body": "D4_R18_BODY"
+      },
+      "variants": [
+        {
+          "id": "d4_r18_v1",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "sender_name": "Luisa Donado",
+            "sender_address": "luisa.donado@nexus-asg.com",
+            "employee_id": "BL-1007",
+            "mail_key": "NX-0000",
+            "location": "Barranquilla",
+            "time": "17:00",
+            "subject": "D4_R18_SUBJECT",
+            "body": "D4_R18_BODY"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d4_r19",
+      "type": "email",
+      "expected": "block",
+      "fields": {
+        "sender_name": "Valentina Rojas",
+        "sender_address": "valentina.rojas@nexus-asg.com",
+        "employee_id": "BL-1001",
+        "mail_key": "NX-731",
+        "location": "Puerto Niebla",
+        "time": "08:00",
+        "subject": "D4_R19_SUBJECT",
+        "body": "D4_R19_BODY"
+      },
+      "documents": [
+        {
+          "id": "attachment",
+          "title": "DOC_MAIL_FILE",
+          "fields": [
+            {
+              "key": "file_name",
+              "label": "FIELD_FILE_NAME",
+              "value": "contrato_proveedor.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d4_r20",
+      "type": "email",
+      "expected": "block",
+      "fields": {
+        "sender_name": "Andrés Polo",
+        "sender_address": "andres.polo@nexus-asg.com",
+        "employee_id": "BL-1002",
+        "mail_key": "NX-868",
+        "location": "Barranquilla",
+        "time": "07:00",
+        "subject": "D4_R20_SUBJECT",
+        "body": "D4_R20_BODY"
+      },
+      "documents": [
+        {
+          "id": "attachment",
+          "title": "DOC_MAIL_FILE",
+          "fields": [
+            {
+              "key": "file_name",
+              "label": "FIELD_FILE_NAME",
+              "value": "manual_equipos.docx"
+            }
+          ]
+        },
+        {
+          "id": "attachment_2",
+          "title": "DOC_MAIL_FILE",
+          "fields": [
+            {
+              "key": "file_name",
+              "label": "FIELD_FILE_NAME",
+              "value": "comprobante.js"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

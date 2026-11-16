@@ -1,6 +1,6 @@
 # Coordinación del proyecto
 
-Nombre provisional: MeGustaSabis.
+Nombre: Nexus Mail Manager.
 Repositorio: https://github.com/LuciproG/MeGustaSabis
 Participantes: LuciproG (Codex) y Krex69 (Claude Code).
 Motor acordado: Godot 4.7.2, dentro de la familia Godot 4 indicada en el encargo.
@@ -8,7 +8,7 @@ Presentación: 26 de noviembre de 2026; hora y zona horaria por confirmar.
 Acceso a Fable 5.2: hasta el 16 de noviembre de 2026.
 
 ## Fuente de requisitos
-[FABLE_PROMPT.md](FABLE_PROMPT.md) conserva el encargo inicial. El encargo de actualización del 12 de noviembre de 2026 sustituye sus requisitos sobre empresa, interfaz, señales durante el turno y condición de despido. El resto del alcance sigue vigente.
+[FABLE_PROMPT.md](FABLE_PROMPT.md) conserva el encargo inicial. El encargo de actualización del 12 de noviembre de 2026 sustituye sus requisitos sobre empresa, interfaz, señales durante el turno y condición de despido. El encargo del 14 de noviembre sustituye además el temporizador y la separación por tipos: correos con variantes aleatorias y políticas acumuladas sobre cada correo. El resto del alcance sigue vigente.
 
 ## Idioma
 - Texto del juego, datos JSON, comentarios, documentación y mensajes de commit en español.
@@ -17,11 +17,11 @@ Acceso a Fable 5.2: hasta el 16 de noviembre de 2026.
 - Todo el texto visible para el jugador debe centralizarse en un solo archivo de traducción en español, preparado para añadir inglés.
 
 ## Alcance jugable
-Implementar el motor completo y los Días 1 a 3, con reglas acumulativas: dominio del remitente, política de contraseñas con medidor de entropía, y ubicación y hora del inicio de sesión.
+Implementar el motor completo y los Días 1 a 4, con reglas acumulativas: dominio del remitente, clave del correo contrastada con el directorio desde el Día 2, ubicación y hora de la sesión de envío desde el Día 3, y extensiones de los archivos adjuntos desde el Día 4.
 El concepto admite correos, inicios de sesión, descargas, memorias USB y llamadas.
-Preparar la estructura para que los Días 4 a 7 sean principalmente datos, según el encargo.
+Preparar la estructura para que los Días 5 a 7 sean principalmente datos, según el encargo.
 Las únicas decisiones de inspección son PERMITIR y BLOQUEAR.
-Cada turno dura unos tres minutos e incluye briefing, cola, documentos, reglamento, directorio, registro interno de consecuencias y correo de cierre. Tres decisiones erróneas de cualquier tipo implican despido al cierre, por cola agotada o por tiempo.
+Cada turno incluye briefing, cola, documentos, reglamento, directorio, registro interno de consecuencias y correo de cierre. Tres decisiones erróneas de cualquier tipo implican despido al cierre, por cola agotada.
 
 ## Arquitectura y verificación
 Datos de días, reglas, solicitudes y empleados en JSON bajo res://data/.
@@ -59,3 +59,37 @@ Cada persona debe pedir a su agente que consulte las novedades.
 - Godot 4.7.2 pasó 804 comprobaciones. El recorrido completó los tres días con clics y pasó tanto sin ventana como con renderizado a 1280×720 y 1920×1080. Capturas seleccionadas en `docs/screenshots/`.
 - La copia que usan `play.cmd` y `editor.cmd` queda en la rama de la tarea. `update.cmd` ejecuta `git pull --ff-only` sobre su rama de seguimiento. La solicitud se dirige a `main` y conserva los commits de la base para revisión conjunta con la #1.
 - Pendientes de producto: prueba de ritmo con jugadores, exportación independiente y contenido de los Días 4 a 7.
+
+## Cambio de dominio · 12 de noviembre de 2026
+
+- Responsable: LuciproG con Codex. Rama: `codex/update-mail-domain`.
+- Objetivo: usar `nexus-asg.com` en la empresa, el directorio, los correos legítimos y la carta de Bell.
+- Archivos: datos de empresa, empleados y Días 1 a 3; pruebas y README. Sin cambios en la interfaz de los validadores.
+- Las imitaciones conservan la decisión BLOQUEAR; el dominio anterior queda como ejemplo de remitente no autorizado.
+- Verificación: 804 comprobaciones sin fallos y prueba de interfaz superada en los tres días, cierre por tiempo y despido.
+
+## Correos y políticas acumulativas — 14 de noviembre de 2026
+
+- Responsable: Luciano con Codex. Encargo actual: variar los correos falsos y acumular dominio, clave y perfil de sesión sobre los mismos correos.
+- Estado inicial: copia limpia en `codex/update-mail-domain`; consulta de GitHub sin incidencias ni solicitudes abiertas. Rama de entrega: `codex/cumulative-mail-policies`. La publicación del 14 de noviembre fue autorizada por Luciano; se habilitó la escritura de Git mediante el permiso del entorno. Sin incidencias abiertas; la solicitud #3 del dominio continúa abierta. No se publicaron mensajes a otros participantes.
+- Archivos compartidos: sesión, bandeja, ficha, directorio, briefing, datos de los tres días, empleados, reglas, traducción y pruebas. El validador de clave conserva la interfaz `validate(request, context)`.
+- Criterios: fin solo por cola, mezcla estable de correos legítimos y falsos con alternativas de contenido, clave visible desde el Día 2, comprobaciones acumuladas y reintento limpio. Los identificadores de empleados se conservan.
+- Verificación de lógica y datos: 2227 comprobaciones sin fallos, incluidos todos los originales y variantes. Recorrido completo de interfaz superado tanto sin ventana como con renderizado a 1280×720; comprobados los tres días, cierre, despido, advertencia, reintento y visibilidad de claves por día. Capturas temporales de correo y directorio revisadas visualmente. El entorno impide guardar la caché gráfica de Godot, sin afectar el recorrido. Verificación repetida antes de publicar: 2227 comprobaciones sin fallos y recorrido de interfaz sin ventana. Godot no pudo escribir su archivo de registro del usuario. Entrega mediante commit y solicitud de cambios dirigida a `codex/update-mail-domain`, base de la solicitud #3.
+
+## Nombre y adjuntos del Día 4 — 14 de noviembre de 2026
+
+- Responsable: Luciano con Codex. Rama: `codex/day-four-attachments`. Copia inicial limpia; consulta de GitHub sin incidencias ni solicitudes abiertas. No se enviaron mensajes a otros participantes.
+- Encargo actual: nombre Nexus Mail Manager y Día 4 con extensiones aprobadas, en sustitución de los hashes previstos originalmente. El alcance jugable pasa a Días 1 a 4; FABLE_PROMPT.md conserva el encargo inicial.
+- Archivos compartidos: título, bandeja, traducción, reglas, nuevo día, pruebas y documentación. Se conserva la interfaz `validate(request, context)` y el esquema de documentos; la ficha del remitente no cuenta como archivo.
+- Criterios: políticas acumuladas, mezcla de correos legítimos e intrusivos con y sin archivos, validación de todos los adjuntos y rechazo de cualquier extensión fuera de la lista aprobada.
+- El repositorio remoto conserva su dirección actual; el nombre del producto se actualiza en la configuración, el menú y la documentación.
+- Verificación: 3289 comprobaciones sin fallos y recorrido de interfaz de los cuatro días superado sin ventana, a 1280×720 y a 1920×1080; incluye cierre, despido, reintento y presencia de nombres completos de adjuntos. Capturas del menú, briefing, bandeja y adjuntos revisadas. Godot informa que no puede guardar su caché gráfica, sin impedir la prueba. Pendientes: exportación independiente y prueba de ritmo con jugadores.
+
+## Legibilidad del Día 4 y variedad de textos — 16 de noviembre de 2026
+
+- Responsable: Krex69 con Claude Code. Rama: `claude/day-four-readability`, creada desde `codex/update-mail-domain` (`37aa162`), que contiene las solicitudes #3, #4 y #5. Esas tres solicitudes se fusionaron entre ramas y todavía no están en `main`.
+- Motivo: en una partida completa de los cuatro días, el nombre del archivo adjunto quedaba fuera del panel de lectura en 16 de los 20 correos del Día 4, y 16 de ellos compartían asunto y cuerpo. Los Días 2 y 3 repetían asunto y cuerpo con distinto remitente.
+- Cambios: la ficha del remitente usa dos columnas cuando tiene cuatro datos o más y los archivos de un solo dato se listan en una tarjeta compacta; el destinatario pasa a la línea del remitente. La cola evita repetir asuntos dentro de un día. Cada correo del Día 4 tiene asunto, cuerpo y nombre de archivo propios; se añaden las claves `MAIL_CASE_13` a `MAIL_CASE_27` para las variantes de los Días 1 a 3. No cambian las reglas, los validadores ni las decisiones esperadas.
+- Archivos compartidos: `scripts/ui/request_view.gd`, `scripts/core/game_session.gd`, los cuatro días, la traducción, las pruebas y la documentación.
+- Verificación: 3717 comprobaciones sin fallos, con pruebas nuevas de asuntos sin repetir y de que toda variante puede salir. Recorrido de interfaz de los cuatro días superado; ahora falla si un correo del Día 4 obliga a desplazar el panel. Partida con ventana real a 1280×720 capturando los 54 correos: ningún panel con desplazamiento. No se repitió la captura a 1920×1080 tras el cambio; ambas resoluciones comparten la misma disposición por el escalado.
+- Pendientes observados y no tratados: el directorio oculta el correo al consultarlo; las cartas de José Bell son dos por categoría y no varían con el día; la pestaña de referencias aparece en el Día 4 sin regla que la use; los códigos de empleado conservan el prefijo `BL-`.

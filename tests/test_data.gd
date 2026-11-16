@@ -61,7 +61,7 @@ func test_code_text_keys_exist() -> void:
 
 
 func test_rules_have_validators() -> void:
-	check_equal(data["rule_list"].size(), 7, "Hay siete reglas registradas")
+	check_equal(data["rule_list"].size(), 9, "Hay nueve reglas registradas")
 	for rule in data["rule_list"]:
 		var validator := GameSession.create_validator(rule)
 		check(validator != null, "La regla '%s' carga su validador" % rule["id"])
@@ -82,14 +82,14 @@ func test_days_are_consistent() -> void:
 			check(data["rules"].has(rule_id), "La regla '%s' del día %d existe" % [rule_id, index + 1])
 			check(not seen_rules.has(rule_id), "La regla '%s' se presenta una sola vez" % rule_id)
 			seen_rules[rule_id] = true
-		for request in day["requests"]:
+		for request in _all_requests(day):
 			var request_id := String(request.get("id", ""))
 			check(not request_id.is_empty() and not seen_ids.has(request_id), "Id de solicitud único: '%s'" % request_id)
 			seen_ids[request_id] = true
 			check(data["request_types"].has(request.get("type", "")), "La solicitud '%s' tiene un tipo conocido" % request_id)
 			var type_info: Dictionary = data["request_types"].get(request.get("type", ""), {})
 			for field_info in type_info.get("fields", []):
-				check(request.get("fields", {}).has(field_info["key"]), "La solicitud '%s' tiene el campo '%s'" % [request_id, field_info["key"]])
+				check(field_info.get("optional", false) or request.get("fields", {}).has(field_info["key"]), "La solicitud '%s' tiene el campo '%s'" % [request_id, field_info["key"]])
 
 
 ## El campo opcional "expected" permite a quien escribe contenido confirmar
@@ -99,7 +99,7 @@ func test_expected_decisions_match_validators() -> void:
 		var session := GameSession.new(data, index)
 		var allowed := 0
 		var blocked := 0
-		for request in session.queue:
+		for request in _all_requests(data["days"][index]):
 			var should_allow: bool = session.evaluate(request)["should_allow"]
 			if should_allow:
 				allowed += 1
@@ -115,7 +115,7 @@ func test_new_rule_is_used_each_day() -> void:
 		var day: Dictionary = data["days"][index]
 		for rule_id in day.get("new_rules", []):
 			var used := false
-			for request in day["requests"]:
+			for request in _all_requests(day):
 				if data["rules"][rule_id]["applies_to"].has(request["type"]):
 					used = true
 			check(used, "El día %d tiene solicitudes para su regla nueva '%s'" % [index + 1, rule_id])
@@ -127,3 +127,11 @@ func test_employees_are_complete() -> void:
 		for key in ["id", "name", "role", "department", "email", "phone", "locations", "shift_start", "shift_end"]:
 			check(employee.has(key), "El empleado '%s' tiene '%s'" % [employee.get("id", "?"), key])
 		check(String(employee.get("email", "")).ends_with("@" + domain), "El correo de '%s' usa el dominio oficial" % employee.get("id", "?"))
+
+
+func _all_requests(day: Dictionary) -> Array:
+	var requests: Array = []
+	for request in day.requests:
+		requests.append(request)
+		requests.append_array(request.get("variants", []))
+	return requests
