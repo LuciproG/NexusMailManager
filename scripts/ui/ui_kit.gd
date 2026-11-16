@@ -133,10 +133,10 @@ static func scroll(content: Control) -> ScrollContainer:
 
 
 ## Fila de evidencia: la etiqueta y el valor se ajustan dentro de la ficha.
-static func labeled_value(caption: String, value: String, highlight: bool = false) -> HBoxContainer:
+static func labeled_value(caption: String, value: String, highlight: bool = false, caption_ratio: float = 0.55) -> HBoxContainer:
 	var row := hbox(18)
 	var label_node := label(caption, 22, "text_dim", true)
-	label_node.size_flags_stretch_ratio = 0.55
+	label_node.size_flags_stretch_ratio = caption_ratio
 	row.add_child(label_node)
 	row.add_child(label(value, 27, "accent" if highlight else "text", true))
 	return row

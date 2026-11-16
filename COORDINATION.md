@@ -104,3 +104,12 @@ Cada persona debe pedir a su agente que consulte las novedades.
 - Datos: `data/days/day_05.json` a `day_07.json` con 44 correos base, 13 eventos que suman 36 correos y 7 correos de seguimiento; 173 claves nuevas en la traducción.
 - Verificación: 10578 comprobaciones sin fallos. Pruebas nuevas de eventos al azar y entrega completa, avalancha contigua con aviso, orden de los hilos, reintentos solo tras un bloqueo, reclamos que no revelan el resultado, posponer y despido a los tres errores con eventos. Recorrido de interfaz de los siete días superado sin ventana, con clics reales en POSPONER y COMPARAR y sin desplazamiento en el panel de lectura. Días 5 a 7 jugados con ventana a 1280×720 capturando cada correo; capturas de briefing, avalancha, posponer y comparación revisadas. No se capturó a 1920×1080.
 - Pendientes: prueba con jugadores de la dificultad de los días nuevos; las cartas de José Bell no reflejan los eventos; exportación sin probar.
+
+## Pruebas a fondo y ajustes de presentación — 17 de noviembre de 2026
+
+- Responsable: Krex69 con Claude Code. Rama: `claude/compare-layout-fixes`, creada desde `main` (`79e494d`). Sin cambios de otros participantes desde la fusión de la #7.
+- Pruebas hechas sobre `main`, fuera del repositorio: 2800 turnos del motor con decisiones y aplazamientos al azar y 150 turnos de interfaz con 8521 clics reales al azar, sin fallos de lógica ni errores de script. Medición de los 195 correos en vista normal y comparada.
+- Hallazgo sobre las pruebas: sin ventana, Godot usa una vista de 1920×1920, por lo que el recorrido de interfaz no detectaba desbordamientos verticales. Ahora fuerza 1920×1080 cuando no hay ventana.
+- Fallos corregidos: en la comparación, siete nombres de archivo se partían en dos líneas y 17 correos obligaban a desplazar el panel; los briefings de los Días 4 y 5 necesitaban desplazamiento. La vista compacta muestra el nombre del archivo a todo el ancho y reparte mejor la ficha; el briefing reduce márgenes y separaciones.
+- Comprobaciones nuevas en el recorrido: ningún briefing con desplazamiento, y ningún correo del día con desplazamiento o nombre de archivo partido en la comparación.
+- Verificación: 10578 comprobaciones sin fallos; recorrido de interfaz superado a 1920×1080; medición con ventana a 1920×1080 y 1280×720 sin desplazamiento en ningún correo ni briefing; 80 turnos más de clics al azar sin fallos.

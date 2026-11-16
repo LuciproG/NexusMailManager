@@ -286,7 +286,7 @@ Pon en `art/` un archivo con el mismo nombre que el que quieres reemplazar (`png
 - **Sin sonido, animaciones ni tutorial interactivo.**
 - **Los Días 5 a 7 no se han probado con jugadores.** El despido sigue a los tres errores aunque esos días tienen entre 19 y 30 correos; puede resultar demasiado exigente.
 - **Las cartas de José Bell no mencionan los eventos** ni cambian en los días nuevos.
-- **En la comparación, la vista compacta puede necesitar desplazamiento** en correos con varios adjuntos.
+- **El recorrido de interfaz sin ventana fuerza 1920×1080.** Sin eso Godot usa una vista cuadrada de 1920×1920 y no detecta desbordamientos verticales.
 - La revisión gráfica cubrió 1280×720 y 1920×1080 en formato 16:9.
 - **El equilibrio de lectura y dificultad no se ha probado con jugadores.**
 - **Los hashes de `references.json` son cadenas ficticias de 32 caracteres**, no SHA-256 reales.
