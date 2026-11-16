@@ -5,6 +5,7 @@ extends RefCounted
 signal request_changed(request: Dictionary)
 signal decision_resolved(result: Dictionary)
 signal finished(summary: Dictionary)
+signal mail_arrived(count: int, notice: String)
 
 const KIND_CORRECT := "correct"
 const KIND_INCIDENT := "incident"
@@ -29,10 +30,15 @@ var false_blocks := 0
 var incidents := 0
 var grave_breaches := 0
 var dismissed := false
+var decided := 0
+var postpones_used := 0
+var active_events: Array = []
 var history: Array = []
 var summary: Dictionary = {}
 
 var _validators: Dictionary = {}
+var _arrivals: Array = []
+var _arrival_cursor := 0
 
 
 func _init(game_data: Dictionary, index: int, starting_money: int = 0) -> void:
@@ -48,6 +54,107 @@ func _init(game_data: Dictionary, index: int, starting_money: int = 0) -> void:
 	queue = build_queue(day.get("requests", []))
 	if day.get("shuffle", false):
 		queue.shuffle()
+	_schedule_events()
+
+
+## Elige al azar los eventos especiales del día y programa la llegada de sus
+## correos. Cada evento es {"id", "placement", "notice", "requests": [...]}:
+## - "burst": todos sus correos llegan juntos (avalancha).
+## - "spread": llegan en orden, separados por otros correos (gemelos, hilos).
+func _schedule_events() -> void:
+	var events: Array = day.get("events", []).duplicate()
+	events.shuffle()
+	var count := mini(int(day.get("event_count", events.size())), events.size())
+	var horizon := queue.size()
+	for index in count:
+		var event: Dictionary = events[index]
+		var requests: Array = event.get("requests", [])
+		var notice := str(event.get("notice", ""))
+		if event.get("placement", "burst") == "burst":
+			var moment := randi_range(mini(2, horizon), maxi(horizon - 2, mini(2, horizon)))
+			for request in requests:
+				_add_arrival(moment, request, notice)
+		else:
+			var moment := randi_range(1, maxi(1, horizon - 3 * requests.size()))
+			for request in requests:
+				_add_arrival(moment, request, notice)
+				moment += randi_range(2, 3)
+		active_events.append(str(event.get("id", "")))
+
+
+func _add_arrival(moment: int, request: Dictionary, notice: String) -> void:
+	_arrivals.append({"at": moment, "request": request.duplicate(true), "notice": notice})
+
+
+## Entrega a la bandeja los correos cuya hora de llegada ya pasó. Los recién
+## llegados pasan al frente de la cola, detrás de los que llegaron antes y
+## siguen pendientes, para respetar el orden de llegada. Si la cola se vació
+## y aún hay correos programados, adelanta el siguiente grupo.
+func _deliver_arrivals() -> void:
+	if _arrivals.is_empty():
+		return
+	var threshold := decided
+	if position >= queue.size():
+		threshold = int(_arrivals[0]["at"])
+		for arrival in _arrivals:
+			threshold = mini(threshold, int(arrival["at"]))
+		threshold = maxi(threshold, decided)
+	var pending: Array = []
+	var delivered := 0
+	var notice := ""
+	var insert_at := maxi(position, _arrival_cursor)
+	for arrival in _arrivals:
+		if int(arrival["at"]) <= threshold:
+			queue.insert(insert_at + delivered, arrival["request"])
+			delivered += 1
+			if notice.is_empty():
+				notice = str(arrival["notice"])
+		else:
+			pending.append(arrival)
+	_arrivals = pending
+	_arrival_cursor = insert_at + delivered
+	if delivered > 0:
+		mail_arrived.emit(delivered, notice)
+
+
+## Correos de seguimiento: {"when": "blocked"|"allowed"|"any", "delay": n,
+## "request": {...}}. Llegan n decisiones después, según lo que hizo el
+## jugador, sin importar si acertó (reclamos, reintentos, respuestas).
+func _schedule_follow_ups(request: Dictionary, allowed: bool) -> void:
+	for follow_up in request.get("follow_ups", []):
+		var when := str(follow_up.get("when", "any"))
+		if when == "any" or (when == "allowed") == allowed:
+			_add_arrival(decided + maxi(int(follow_up.get("delay", 2)), 1), follow_up.get("request", {}), str(follow_up.get("notice", "")))
+
+
+func postpone_limit() -> int:
+	return int(day.get("postpone_limit", 0))
+
+
+func postpones_left() -> int:
+	return maxi(postpone_limit() - postpones_used, 0)
+
+
+func can_postpone() -> bool:
+	return running and postpones_left() > 0 and remaining() > 1
+
+
+## Envía la solicitud actual al final de la cola para resolverla más tarde.
+func postpone() -> bool:
+	if not can_postpone():
+		return false
+	var request: Dictionary = queue[position]
+	queue.remove_at(position)
+	queue.append(request)
+	if _arrival_cursor > position:
+		_arrival_cursor -= 1
+	postpones_used += 1
+	request_changed.emit(queue[position])
+	return true
+
+
+func error_limit() -> int:
+	return int(day.get("dismissal_error_limit", config.get("dismissal_error_limit", 3)))
 
 
 ## Elige al azar una opción por plantilla (la solicitud base o una de sus
@@ -203,9 +310,12 @@ func decide(allow: bool) -> Dictionary:
 	money += int(result["money_delta"])
 	history.append(result)
 	position += 1
-	if incidents + false_blocks >= int(config.get("dismissal_error_limit", 3)):
+	decided += 1
+	if incidents + false_blocks >= error_limit():
 		dismissed = true
 	decision_resolved.emit(result)
+	_schedule_follow_ups(request, allow)
+	_deliver_arrivals()
 	if position >= queue.size():
 		_finish(END_COMPLETED)
 	else:
