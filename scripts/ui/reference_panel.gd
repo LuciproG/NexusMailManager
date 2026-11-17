@@ -1,11 +1,16 @@
 extends TabContainer
 ## Material de consulta del turno: reglamento vigente, directorio de empleados
-## y listas de referencia (references.json) disponibles según el día.
+## y las listas de referencia (references.json) que piden las reglas activas.
 
 const UiKit := preload("res://scripts/ui/ui_kit.gd")
+const GameSession := preload("res://scripts/core/game_session.gd")
+const TAB_DIRECTORY_INDEX := 1
+const DIRECTORY_CAPTION_WIDTH := 236
 
 var employee_list: ItemList
 var employee_details: VBoxContainer
+## Cierra el directorio cuando se consulta como panel lateral junto al correo.
+var directory_close_button: Button
 
 var _employees: Array = []
 var _day_number := 1
@@ -15,7 +20,7 @@ func setup(active_rules: Array, day_number: int) -> void:
 	_day_number = day_number
 	_add_tab(_build_rules(active_rules), "TAB_RULES")
 	_add_tab(_build_directory(), "TAB_DIRECTORY")
-	var references := _build_references(day_number)
+	var references := _build_references(GameSession.needed_reference_sources(active_rules))
 	if references != null:
 		_add_tab(references, "TAB_REFERENCES")
 	current_tab = 0
@@ -44,6 +49,13 @@ func _build_rules(active_rules: Array) -> Control:
 func _build_directory() -> Control:
 	_employees = GameData.data.get("employee_list", [])
 	var box := UiKit.vbox(14)
+	# El directorio se abre como panel lateral: el correo sigue a la vista.
+	var header := UiKit.hbox(12)
+	header.add_child(UiKit.label(Loc.text("TAB_DIRECTORY"), 28, "accent"))
+	header.add_child(UiKit.spacer())
+	directory_close_button = UiKit.button(Loc.text("DIRECTORY_CLOSE"), Vector2(0, 60), 22)
+	header.add_child(directory_close_button)
+	box.add_child(header)
 	employee_list = ItemList.new()
 	employee_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	employee_list.custom_minimum_size = Vector2(0, 260)
@@ -54,6 +66,7 @@ func _build_directory() -> Control:
 	box.add_child(employee_list)
 
 	var frame := UiKit.panel("document", "border", 18)
+	frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	frame.custom_minimum_size = Vector2(0, 430)
 	employee_details = UiKit.vbox(10)
 	frame.add_child(UiKit.scroll(employee_details))
@@ -82,18 +95,19 @@ func _show_employee(index: int) -> void:
 	for row in rows:
 		var line := UiKit.hbox(12)
 		var caption := UiKit.label(Loc.text(row[0]), 22, "text_dim")
-		caption.custom_minimum_size = Vector2(290, 0)
+		caption.custom_minimum_size = Vector2(DIRECTORY_CAPTION_WIDTH, 0)
 		line.add_child(caption)
 		line.add_child(UiKit.label(row[1], 24, "text", true))
 		employee_details.add_child(line)
 
 
-## Secciones de references.json visibles desde su "min_day".
-func _build_references(day_number: int) -> Control:
+## Solo las secciones de references.json cuya lista ("source") pide alguna
+## regla activa. Sin secciones pertinentes la pestaña no existe.
+func _build_references(sources: Array) -> Control:
 	var references: Dictionary = GameData.data.get("references", {})
 	var box := UiKit.vbox(16)
 	for section in references.get("sections", []):
-		if day_number < int(section.get("min_day", 1)):
+		if not sources.has(str(section.get("source", ""))):
 			continue
 		var frame := UiKit.panel("document", "border", 18)
 		var section_box := UiKit.vbox(8)

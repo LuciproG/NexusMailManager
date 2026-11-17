@@ -1,6 +1,11 @@
 {
   "id": 1,
   "title": "DAY_1_TITLE",
+  "letter_closing": {
+    "recognition": "BELL_CLOSING_D1_RECOGNITION",
+    "warning": "BELL_CLOSING_D1_WARNING",
+    "dismissal": "BELL_CLOSING_D1_DISMISSAL"
+  },
   "briefing": "DAY_1_BRIEFING",
   "new_rules": [
     "sender_domain"

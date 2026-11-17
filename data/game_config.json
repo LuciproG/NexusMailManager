@@ -12,6 +12,14 @@
       [
         "BELL_RECOGNITION_B_SUBJECT",
         "BELL_RECOGNITION_B_BODY"
+      ],
+      [
+        "BELL_RECOGNITION_C_SUBJECT",
+        "BELL_RECOGNITION_C_BODY"
+      ],
+      [
+        "BELL_RECOGNITION_D_SUBJECT",
+        "BELL_RECOGNITION_D_BODY"
       ]
     ],
     "warning": [
@@ -22,6 +30,14 @@
       [
         "BELL_WARNING_B_SUBJECT",
         "BELL_WARNING_B_BODY"
+      ],
+      [
+        "BELL_WARNING_C_SUBJECT",
+        "BELL_WARNING_C_BODY"
+      ],
+      [
+        "BELL_WARNING_D_SUBJECT",
+        "BELL_WARNING_D_BODY"
       ]
     ],
     "dismissal": [
@@ -32,8 +48,21 @@
       [
         "BELL_DISMISSAL_B_SUBJECT",
         "BELL_DISMISSAL_B_BODY"
+      ],
+      [
+        "BELL_DISMISSAL_C_SUBJECT",
+        "BELL_DISMISSAL_C_BODY"
+      ],
+      [
+        "BELL_DISMISSAL_D_SUBJECT",
+        "BELL_DISMISSAL_D_BODY"
       ]
     ]
+  },
+  "bell_context_limit": 3,
+  "bell_postponed": {
+    "one": "BELL_POSTPONED_ONE",
+    "many": "BELL_POSTPONED_MANY"
   },
   "starting_money": 0,
   "current_date": "2026-11-26"

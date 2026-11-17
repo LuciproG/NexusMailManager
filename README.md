@@ -9,9 +9,9 @@ El motor y los Días 1 a 7 son jugables en el cliente de correo de NEXUS Adminis
 El jugador es analista en la puerta de entrada digital de la empresa ficticia NEXUS Administrative Group. Inspecciona solicitudes una por una y decide PERMITIR o BLOQUEAR.
 
 1. Cada día comienza con un briefing que presenta las reglas nuevas. Las reglas se acumulan.
-2. El reglamento y el directorio de empleados se pueden consultar en cualquier momento.
+2. El reglamento y el directorio de empleados se pueden consultar en cualquier momento. El directorio se abre en un panel lateral, junto al correo que estás leyendo (o los dos que comparas), y se cierra con **Cerrar**, con la bandeja o volviendo a pulsar **Directorio**. La pestaña **Referencias** solo aparece si una regla activa necesita esas listas.
 3. Abre los mensajes, inspecciona la dirección completa o la ficha adjunta y tramita la solicitud en turno. Puedes consultar otros mensajes y volver al pendiente. Cada decisión recibe la misma confirmación. El saldo y las incidencias se registran internamente.
-4. Cuando se vacía la cola, José Bell escribe desde `jose.bell@nexus-asg.com`. Sin errores envía un reconocimiento. Con uno o dos pide explicaciones. Al tercer error de cualquier tipo el despido queda decidido y se comunica al cierre. Desde el correo puedes reintentar, volver al menú o continuar al día siguiente si conservas el puesto.
+4. Cuando se vacía la cola, José Bell escribe desde `jose.bell@nexus-asg.com`. Sin errores envía un reconocimiento. Con uno o dos pide explicaciones. Al tercer error de cualquier tipo el despido queda decidido y se comunica al cierre. La carta combina una de cuatro aperturas por resultado, unas frases sobre los eventos, reclamos, reintentos y aplazamientos que de verdad ocurrieron en el turno, y un cierre propio del día. Desde el correo puedes reintentar, volver al menú o continuar al día siguiente si conservas el puesto.
 
 | Día | Regla nueva | Solicitudes |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ Pruebas de validadores, datos y lógica del turno:
 godot --headless --path . --script res://tests/run_tests.gd
 ```
 
-Prueba de interfaz, que recorre el juego completo pulsando los botones reales (los siete días con decisiones perfectas, el uso de POSPONER y COMPARAR con el mouse, un turno con tres errores, un reintento y una advertencia al completar la cola):
+Prueba de interfaz, que recorre el juego completo pulsando los botones reales (los siete días con decisiones perfectas, el uso de POSPONER, COMPARAR y el directorio lateral con el mouse, un turno con tres errores, un reintento y una advertencia al completar la cola; también comprueba que la carta más larga posible quepa sin desplazar):
 
 ```bash
 godot --headless --path . -- --smoke-test
@@ -60,7 +60,7 @@ godot --headless --path . -- --smoke-test
 
 Ambas terminan con código 0 si todo pasa y 1 si algo falla. Sin `--headless`, la prueba de interfaz acepta `--screenshots=<carpeta>` para guardar las pantallas en una carpeta existente y `--capture-size=1280x720` o `--capture-size=1920x1080` para fijar y verificar su resolución.
 
-La revisión del Día 4 pasó 3289 comprobaciones automáticas y el recorrido completo de los cuatro días sin ventana y con renderizado a 1280×720 y 1920×1080. La revisión de los Días 5 a 7 pasa 10578 comprobaciones y el recorrido de los siete días sin ventana; los días nuevos se jugaron además con ventana a 1280×720. Las capturas en `docs/screenshots/` corresponden a la interfaz anterior.
+La revisión del Día 4 pasó 3289 comprobaciones automáticas y el recorrido completo de los cuatro días sin ventana y con renderizado a 1280×720 y 1920×1080. La revisión de los Días 5 a 7 pasó 10578 comprobaciones y el recorrido de los siete días sin ventana; los días nuevos se jugaron además con ventana a 1280×720. Tras el pulido de cartas, referencias, códigos `NX-` y directorio lateral pasan 13935 comprobaciones y el recorrido de interfaz sin ventana y con ventana a 1280×720 y 1920×1080. Las capturas en `docs/screenshots/` corresponden a la interfaz anterior.
 
 Las pruebas de datos revisan también el contenido: que cada clave de texto exista en la traducción, que cada solicitud tenga los campos de su tipo y que la decisión calculada por los validadores coincida con el campo `expected`. Conviene ejecutarlas después de añadir contenido.
 
@@ -71,12 +71,12 @@ project.godot            Configuración del proyecto (1920x1080, escalado, autol
 scenes/main.tscn         Escena principal
 art/                     Todo el arte: iconos SVG y palette.json (colores)
 data/                    Contenido del juego en JSON
-  game_config.json       Recompensas, penalizaciones, umbral de despido y variantes de cartas
+  game_config.json       Recompensas, penalizaciones, umbral de despido y aperturas de las cartas
   company.json           Nombre, dominio oficial y política de contraseñas
   employees.json         Directorio de empleados
   rules.json             Reglas: validador, tipos de solicitud, gravedad y textos
   request_types.json     Tipos de solicitud: icono y campos que se muestran
-  references.json        Listas de consulta (software aprobado, emisores de confianza)
+  references.json        Listas de consulta que piden las reglas opcionales (software aprobado, emisores)
   days.json              Orden de los días
   days/day_01.json ...   Un archivo por día: briefing, regla nueva y solicitudes
 i18n/translations.csv    Único archivo con todo el texto visible (columna "es")
@@ -144,7 +144,7 @@ El Día 4 mezcla correos legítimos e intrusivos con y sin archivos, archivos co
 
 ```json
 {
-  "id": "BL-1011", "name": "Paola Cantillo", "role": "ROLE_ANALYST", "department": "DEPT_IT",
+  "id": "NX-1012", "name": "Paola Cantillo", "role": "ROLE_ANALYST", "department": "DEPT_IT",
   "email": "paola.cantillo@nexus-asg.com", "phone": "Ext. 111", "mail_key": "NX-4821",
   "locations": ["Barranquilla"], "shift_start": "08:00", "shift_end": "17:00"
 }
@@ -160,11 +160,18 @@ El Día 4 mezcla correos legítimos e intrusivos con y sin archivos, archivos co
 {
   "id": 5,
   "title": "DAY_5_TITLE",
+  "letter_closing": {
+    "recognition": "BELL_CLOSING_D5_RECOGNITION",
+    "warning": "BELL_CLOSING_D5_WARNING",
+    "dismissal": "BELL_CLOSING_D5_DISMISSAL"
+  },
   "briefing": "DAY_5_BRIEFING",
   "new_rules": ["certificate"],
   "requests": []
 }
 ```
+
+`"letter_closing"` es el último párrafo de la carta de José Bell para cada resultado del día.
 
 2. En `"new_rules"` pon el `id` de la regla que empieza ese día (los ids están en `data/rules.json`). Las reglas de los días anteriores siguen vigentes solas.
 3. Llena `"requests"` mezclando solicitudes legítimas y amenazas, y asegúrate de que cada correo tenga los datos de todas las reglas vigentes.
@@ -188,6 +195,7 @@ Los Días 5 a 7 no añaden reglas: combinan dominio, clave, ubicación, hora y a
 ```json
 {
   "id": "d5_e1", "placement": "burst", "notice": "EVENT_BURST_NOTICE",
+  "letter": { "ok": "BELL_EVENT_BURST_OK", "missed": "BELL_EVENT_BURST_MISSED" },
   "requests": [ { "id": "d5_e1_a1", "type": "email", "expected": "allow", "fields": { } } ]
 }
 ```
@@ -195,18 +203,24 @@ Los Días 5 a 7 no añaden reglas: combinan dominio, clave, ubicación, hora y a
 - `"placement": "burst"`: todos los correos llegan juntos (avalancha).
 - `"placement": "spread"`: llegan en orden, con otros correos entre ellos (gemelos, hilos, correcciones).
 - `"notice"` es opcional: la clave del aviso que se muestra al llegar, con `{count}`. Sin ella se usa un aviso genérico.
+- `"letter"`: frases para la carta de cierre si el evento llega al turno. `"ok"` se usa si todos sus correos se resolvieron bien según el historial real y `"missed"` si alguno no. Los eventos que no salieron no se mencionan.
 
 **Correos de seguimiento.** Cualquier solicitud puede llevar `"follow_ups"`: correos que llegan después de la decisión del jugador.
 
 ```json
 "follow_ups": [
-  { "when": "blocked", "delay": 2, "request": { "id": "d7_r05_c1", "type": "email", "expected": "allow", "fields": { } } }
+  { "when": "blocked", "delay": 2,
+    "letter": { "ok": "BELL_FOLLOW_COMPLAINT_OK", "missed": "BELL_FOLLOW_COMPLAINT_MISSED" },
+    "request": { "id": "d7_r05_c1", "type": "email", "expected": "allow", "fields": { } } }
 ]
 ```
 
 - `"when"`: `"blocked"`, `"allowed"` o `"any"`. Depende de lo que hizo el jugador, no de si acertó, así que la llegada del correo no revela el resultado. Por eso hay reclamos tanto de remitentes legítimos como de atacantes.
 - `"delay"`: cuántas decisiones después llega.
 - Un seguimiento puede tener sus propios `"follow_ups"`: así se encadenan los reintentos de un atacante que corrige un fallo cada vez.
+- `"letter"` (opcional): frases para la carta. Los seguimientos con la misma frase forman un grupo junto con los correos que los originaron (varios reclamos, una cadena de reintentos) y se mencionan una sola vez, solo si llegaron.
+
+**Carta de cierre.** `game_config.json` guarda cuatro aperturas por resultado en `"bell_letters"`, las frases de aplazamiento en `"bell_postponed"` y el máximo de frases de contexto en `"bell_context_limit"` (3, para que la carta quepa sin desplazar; los eventos tienen prioridad sobre los aplazamientos). La sesión compone la carta al cerrar el turno y la guarda en el resumen, así que releerla no la cambia y reintentar empieza de cero.
 
 **Posponer.** `"postpone_limit": 3` permite enviar la solicitud en turno al final de la cola ese número de veces por día. No cuenta como decisión y ningún correo queda sin resolver. Sin la clave, o con 0, el botón no aparece.
 
@@ -221,12 +235,14 @@ Cada correo de un evento o de un seguimiento es una solicitud completa: necesita
 ### Reglas disponibles sin usar
 Los validadores `password_policy`, `file_hash`, `certificate`, `two_factor` y `callback` y sus tipos de solicitud siguen en el proyecto con pruebas, pero ningún día los usa. Para activar uno, añade su `id` a `"new_rules"` en un día y escribe solicitudes de su tipo.
 
+Las reglas que necesitan listas de `references.json` lo declaran en `rules.json` con `"references"`: `file_hash` pide `approved_software` y `certificate` pide `trusted_issuers`. La pestaña **Referencias** aparece solo si alguna regla activa acumulada pide una lista, y muestra solo esas secciones (`"source"` en `references.json`). Con los Días 1 a 7 actuales no aparece.
+
 Ejemplo de solicitud 2FA con el panel del dispositivo:
 
 ```json
 {
   "id": "d8_r01", "type": "two_factor", "expected": "block",
-  "fields": { "employee_name": "Sara Benítez", "employee_id": "BL-1005", "twofa_code": "482913" },
+  "fields": { "employee_name": "Sara Benítez", "employee_id": "NX-1005", "twofa_code": "482913" },
   "documents": [
     { "id": "device_panel", "title": "DOC_DEVICE_PANEL",
       "fields": [ { "key": "code", "label": "FIELD_DEVICE_CODE", "value": "482931" } ] }
@@ -270,7 +286,9 @@ Pon en `art/` un archivo con el mismo nombre que el que quieres reemplazar (`png
 - **Dominio oficial.** Los validadores comparan la dirección con `nexus-asg.com`. Las falsificaciones incluyen sustituciones (`nexus-a5g.com`), sufijos y dominios distintos. El cliente trata todas las direcciones como texto.
 - **Gravedad por regla.** Dejar pasar un correo con dominio, identidad, clave o sesión incorrectos es brecha grave. Se ajusta con `"severity"` en `rules.json` o en una solicitud.
 - **Economía.** +20 créditos por acierto, -15 por bloqueo erróneo, -25 por el primer incidente del día, -50 por el segundo, y así sucesivamente. Todo está en `game_config.json`.
-- **El turno termina** únicamente al vaciar la cola. Dos variantes por categoría en `game_config.json` enlazan asunto y cuerpo en el CSV. El cliente elige una al cierre y la mantiene al releer el correo.
+- **El turno termina** únicamente al vaciar la cola. La carta se arma con fragmentos en lugar de cartas completas: cuatro aperturas por resultado, frases de contexto por tipo de evento y seguimiento, y un cierre por día y resultado. Usa el historial real de la sesión, nunca el campo `expected`.
+- **Códigos de empleado `NX-`.** Todos los empleados usan `NX-` más su número (`NX-1001` a `NX-1011`). Es un campo distinto de la clave de correo (`mail_key`), aunque ambos empiecen igual. Los códigos inexistentes a propósito (`NX-1042`, `NX-1099`) siguen sin ficha.
+- **Directorio lateral.** Consultarlo no oculta el correo: ocupa el lugar de la lista de mensajes y comparte el ancho con el panel de lectura.
 - **Claves ficticias de verificación.** Se muestran en el directorio desde el Día 2 y se comparan de forma exacta. No son contraseñas de acceso. El validador de contraseñas y su medidor se conservan como recursos opcionales, fuera de los Días 1 a 4.
 - **Selección de día en el menú** para poder mostrar cualquier día en la feria. El saldo se acumula solo al avanzar de un día al siguiente.
 - **Días 5 a 7 sin reglas nuevas.** La dificultad sube por volumen, por combinar todas las reglas y por eventos elegidos al azar en cada turno. Sustituyen a los días de certificados, 2FA y llamadas previstos en el encargo inicial, cuyos validadores se conservan sin usar.
@@ -285,7 +303,8 @@ Pon en `art/` un archivo con el mismo nombre que el que quieres reemplazar (`png
 - **Sin guardado de progreso.** Al volver al menú el saldo se reinicia.
 - **Sin sonido, animaciones ni tutorial interactivo.**
 - **Los Días 5 a 7 no se han probado con jugadores.** El despido sigue a los tres errores aunque esos días tienen entre 19 y 30 correos; puede resultar demasiado exigente.
-- **Las cartas de José Bell no mencionan los eventos** ni cambian en los días nuevos.
+- **Con el directorio abierto no se ve la lista de mensajes.** Para elegir otro correo que comparar hay que cerrar el directorio; la comparación ya abierta se conserva. En la comparación con el directorio abierto, los dos paneles son más estrechos y un correo largo puede pedir desplazamiento dentro de su panel.
+- **Código de empleado y clave de correo pueden coincidir en texto.** La clave `NX-1005` de Camila Ortega se parece al código `NX-1005` de Sara Benítez. Son campos distintos y los validadores no los confunden, pero un jugador podría hacerlo. No se cambiaron claves para no alterar los datos de los correos.
 - **El recorrido de interfaz sin ventana fuerza 1920×1080.** Sin eso Godot usa una vista cuadrada de 1920×1920 y no detecta desbordamientos verticales.
 - La revisión gráfica cubrió 1280×720 y 1920×1080 en formato 16:9.
 - **El equilibrio de lectura y dificultad no se ha probado con jugadores.**

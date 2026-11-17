@@ -11,6 +11,8 @@ const COMPACT_RECORD_FIELDS := 4
 var verification_buttons: Array = []
 ## Vista reducida para comparar dos correos lado a lado.
 var compact := false
+## Tamaño del cuerpo cuando no es 0 (la carta de cierre usa uno algo menor).
+var body_font_size := 0
 
 
 func _init() -> void:
@@ -52,7 +54,8 @@ func show_request(request: Dictionary, number: int, total: int) -> void:
 	add_child(HSeparator.new())
 
 	if fields.has("body"):
-		add_child(UiKit.label(Loc.text(fields.body), 22 if compact else 28, "ink", true))
+		var body_size := body_font_size if body_font_size > 0 else (22 if compact else 28)
+		add_child(UiKit.label(Loc.text(fields.body), body_size, "ink", true))
 	if request.type != "email" or fields.has("employee_id"):
 		var shown: Array = []
 		var has_widget := false

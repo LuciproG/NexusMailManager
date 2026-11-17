@@ -1,6 +1,11 @@
 {
   "id": 2,
   "title": "DAY_2_TITLE",
+  "letter_closing": {
+    "recognition": "BELL_CLOSING_D2_RECOGNITION",
+    "warning": "BELL_CLOSING_D2_WARNING",
+    "dismissal": "BELL_CLOSING_D2_DISMISSAL"
+  },
   "briefing": "DAY_2_BRIEFING",
   "new_rules": [
     "mail_key"
@@ -11,7 +16,7 @@
       "type": "email",
       "expected": "allow",
       "fields": {
-        "employee_id": "BL-1003",
+        "employee_id": "NX-1003",
         "sender_name": "Camila Ortega",
         "sender_address": "camila.ortega@nexus-asg.com",
         "subject": "MAIL_CASE_1_SUBJECT",
@@ -24,7 +29,7 @@
       "type": "email",
       "expected": "block",
       "fields": {
-        "employee_id": "BL-1008",
+        "employee_id": "NX-1008",
         "sender_name": "Tomás Ariza",
         "sender_address": "tomas.ariza@nexus-asg.com",
         "subject": "MAIL_CASE_2_SUBJECT",
@@ -37,7 +42,7 @@
           "type": "email",
           "expected": "block",
           "fields": {
-            "employee_id": "BL-1008",
+            "employee_id": "NX-1008",
             "sender_name": "Tomás Ariza",
             "sender_address": "tomas.ariza@nexus-asg.com",
             "subject": "MAIL_CASE_3_SUBJECT",
@@ -50,7 +55,7 @@
           "type": "email",
           "expected": "block",
           "fields": {
-            "employee_id": "BL-1008",
+            "employee_id": "NX-1008",
             "sender_name": "Tomás Ariza",
             "sender_address": "tomas.ariza@nexus-asg.com",
             "subject": "MAIL_CASE_5_SUBJECT",
@@ -69,7 +74,7 @@
         "sender_address": "rrhh@nexuss-asg.com",
         "subject": "D2_R03_SUBJECT",
         "body": "D2_R03_BODY",
-        "employee_id": "BL-1003",
+        "employee_id": "NX-1003",
         "mail_key": "NX-1005"
       },
       "variants": [
@@ -82,7 +87,7 @@
             "sender_address": "rrhh@nexus-a5g.com",
             "subject": "MAIL_CASE_8_SUBJECT",
             "body": "MAIL_CASE_8_BODY",
-            "employee_id": "BL-1003",
+            "employee_id": "NX-1003",
             "mail_key": "NX-1005"
           }
         },
@@ -95,7 +100,7 @@
             "sender_address": "rrhh@nexvs-asg.com",
             "subject": "MAIL_CASE_10_SUBJECT",
             "body": "MAIL_CASE_10_BODY",
-            "employee_id": "BL-1003",
+            "employee_id": "NX-1003",
             "mail_key": "NX-1005"
           }
         }
@@ -106,7 +111,7 @@
       "type": "email",
       "expected": "block",
       "fields": {
-        "employee_id": "BL-1005",
+        "employee_id": "NX-1005",
         "sender_name": "Sara Benítez",
         "sender_address": "sara.benitez@nexus-asg.com",
         "subject": "MAIL_CASE_4_SUBJECT",
@@ -119,7 +124,7 @@
           "type": "email",
           "expected": "block",
           "fields": {
-            "employee_id": "BL-1005",
+            "employee_id": "NX-1005",
             "sender_name": "Sara Benítez",
             "sender_address": "sara.benitez@nexus-asg.com",
             "subject": "MAIL_CASE_10_SUBJECT",
@@ -132,7 +137,7 @@
           "type": "email",
           "expected": "block",
           "fields": {
-            "employee_id": "BL-1005",
+            "employee_id": "NX-1005",
             "sender_name": "Sara Benítez",
             "sender_address": "sara.benitez@nexus-asg.com",
             "subject": "MAIL_CASE_12_SUBJECT",
@@ -151,7 +156,7 @@
         "sender_address": "ricardo.vives@nexus-asg.com",
         "subject": "D2_R05_SUBJECT",
         "body": "D2_R05_BODY",
-        "employee_id": "BL-1010",
+        "employee_id": "NX-1010",
         "mail_key": "NX-1964"
       },
       "documents": [
@@ -173,7 +178,7 @@
       "type": "email",
       "expected": "allow",
       "fields": {
-        "employee_id": "BL-1006",
+        "employee_id": "NX-1006",
         "sender_name": "Mateo Charris",
         "sender_address": "mateo.charris@nexus-asg.com",
         "subject": "MAIL_CASE_6_SUBJECT",
@@ -186,7 +191,7 @@
       "type": "email",
       "expected": "block",
       "fields": {
-        "employee_id": "BL-1007",
+        "employee_id": "NX-1007",
         "sender_name": "Luisa Donado",
         "sender_address": "luisa.donado@nexus-asg.com",
         "subject": "MAIL_CASE_7_SUBJECT",
@@ -199,7 +204,7 @@
           "type": "email",
           "expected": "block",
           "fields": {
-            "employee_id": "BL-1007",
+            "employee_id": "NX-1007",
             "sender_name": "Luisa Donado",
             "sender_address": "luisa.donado@nexus-asg.com",
             "subject": "MAIL_CASE_13_SUBJECT",
@@ -212,7 +217,7 @@
           "type": "email",
           "expected": "block",
           "fields": {
-            "employee_id": "BL-1007",
+            "employee_id": "NX-1007",
             "sender_name": "Luisa Donado",
             "sender_address": "luisa.donado@nexus-asg.com",
             "subject": "MAIL_CASE_14_SUBJECT",
@@ -231,7 +236,7 @@
         "sender_address": "andres.polo@nexus.soporte.example",
         "subject": "D2_R08_SUBJECT",
         "body": "D2_R08_BODY",
-        "employee_id": "BL-1002",
+        "employee_id": "NX-1002",
         "mail_key": "NX-868"
       },
       "variants": [
@@ -244,7 +249,7 @@
             "sender_address": "andres.polo@nexvs-asg.com",
             "subject": "MAIL_CASE_15_SUBJECT",
             "body": "MAIL_CASE_15_BODY",
-            "employee_id": "BL-1002",
+            "employee_id": "NX-1002",
             "mail_key": "NX-868"
           }
         },
@@ -257,7 +262,7 @@
             "sender_address": "andres.polo@nexus-asg.co",
             "subject": "MAIL_CASE_16_SUBJECT",
             "body": "MAIL_CASE_16_BODY",
-            "employee_id": "BL-1002",
+            "employee_id": "NX-1002",
             "mail_key": "NX-868"
           }
         }
@@ -268,7 +273,7 @@
       "type": "email",
       "expected": "block",
       "fields": {
-        "employee_id": "BL-1009",
+        "employee_id": "NX-1009",
         "sender_name": "Daniela Insignares",
         "sender_address": "daniela.insignares@nexus-asg.com",
         "subject": "MAIL_CASE_9_SUBJECT",
@@ -281,7 +286,7 @@
           "type": "email",
           "expected": "block",
           "fields": {
-            "employee_id": "BL-1009",
+            "employee_id": "NX-1009",
             "sender_name": "Daniela Insignares",
             "sender_address": "daniela.insignares@nexus-asg.com",
             "subject": "MAIL_CASE_17_SUBJECT",
@@ -294,7 +299,7 @@
           "type": "email",
           "expected": "block",
           "fields": {
-            "employee_id": "BL-1009",
+            "employee_id": "NX-1009",
             "sender_name": "Daniela Insignares",
             "sender_address": "daniela.insignares@nexus-asg.com",
             "subject": "MAIL_CASE_18_SUBJECT",
@@ -313,7 +318,7 @@
         "sender_address": "julian.mercado@nexus-asg.com",
         "subject": "D2_R10_SUBJECT",
         "body": "D2_R10_BODY",
-        "employee_id": "BL-1004",
+        "employee_id": "NX-1004",
         "mail_key": "NX-1142"
       }
     },
@@ -322,7 +327,7 @@
       "type": "email",
       "expected": "allow",
       "fields": {
-        "employee_id": "BL-1010",
+        "employee_id": "NX-1010",
         "sender_name": "Ricardo Vives",
         "sender_address": "ricardo.vives@nexus-asg.com",
         "subject": "MAIL_CASE_11_SUBJECT",
