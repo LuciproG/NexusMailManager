@@ -149,7 +149,7 @@ func _ready() -> void:
 
 func _add_nav(nav: VBoxContainer, caption: String, icon_name: String) -> void:
 	var button := UiKit.button(caption, Vector2(0, 68), 23)
-	button.icon = Art.texture(icon_name)
+	button.icon = Art.icon_texture(icon_name)
 	button.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	button.add_theme_constant_override("icon_max_width", 30)
 	button.add_theme_constant_override("h_separation", 12)

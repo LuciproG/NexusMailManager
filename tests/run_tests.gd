@@ -8,6 +8,7 @@ const SUITES := [
 	"res://tests/test_data.gd",
 	"res://tests/test_session.gd",
 	"res://tests/test_letters.gd",
+	"res://tests/test_art.gd",
 ]
 
 
