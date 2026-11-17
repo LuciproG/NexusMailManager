@@ -16,10 +16,10 @@
     },
     {
       "id": "NX-1002",
-      "name": "Andrés Polo",
+      "name": "EMPLOYEE_LUIS_GUTIERREZ",
       "role": "ROLE_CTO",
       "department": "DEPT_IT",
-      "email": "andres.polo@nexus-asg.com",
+      "email": "luis.gutierrez@nexus-asg.com",
       "phone": "Ext. 102",
       "locations": [
         "Barranquilla",
@@ -45,10 +45,10 @@
     },
     {
       "id": "NX-1004",
-      "name": "Julián Mercado",
+      "name": "EMPLOYEE_SAMUEL_REDONDO",
       "role": "ROLE_SUPPORT",
       "department": "DEPT_IT",
-      "email": "julian.mercado@nexus-asg.com",
+      "email": "samuel.redondo@nexus-asg.com",
       "phone": "Ext. 104",
       "locations": [
         "Barranquilla"
@@ -74,10 +74,10 @@
     },
     {
       "id": "NX-1006",
-      "name": "Mateo Charris",
+      "name": "EMPLOYEE_FRANCISCO_ALZATE",
       "role": "ROLE_DEVELOPER",
       "department": "DEPT_IT",
-      "email": "mateo.charris@nexus-asg.com",
+      "email": "francisco.alzate@nexus-asg.com",
       "phone": "Ext. 106",
       "locations": [
         "Bogotá"
@@ -102,10 +102,10 @@
     },
     {
       "id": "NX-1008",
-      "name": "Tomás Ariza",
+      "name": "EMPLOYEE_LUCIANO_VENGOECHEA",
       "role": "ROLE_LOGISTICS",
       "department": "DEPT_OPERATIONS",
-      "email": "tomas.ariza@nexus-asg.com",
+      "email": "luciano.vengoechea@nexus-asg.com",
       "phone": "Ext. 108",
       "locations": [
         "Cartagena"
@@ -156,6 +156,76 @@
       "shift_start": "08:00",
       "shift_end": "17:00",
       "mail_key": "NX-2101"
+    },
+    {
+      "id": "NX-1012",
+      "name": "EMPLOYEE_SAMUEL_GIL",
+      "role": "ROLE_SUPPORT",
+      "department": "DEPT_IT",
+      "email": "samuel.gil@nexus-asg.com",
+      "phone": "Ext. 112",
+      "locations": [
+        "Barranquilla"
+      ],
+      "shift_start": "08:00",
+      "shift_end": "17:00",
+      "mail_key": "NX-4644"
+    },
+    {
+      "id": "NX-1013",
+      "name": "EMPLOYEE_JULIAN_DE_ARCO",
+      "role": "ROLE_LOGISTICS",
+      "department": "DEPT_OPERATIONS",
+      "email": "julian.dearco@nexus-asg.com",
+      "phone": "Ext. 113",
+      "locations": [
+        "Barranquilla"
+      ],
+      "shift_start": "08:00",
+      "shift_end": "17:00",
+      "mail_key": "NX-4781"
+    },
+    {
+      "id": "NX-1014",
+      "name": "EMPLOYEE_JORGE_JAIME",
+      "role": "ROLE_SALES",
+      "department": "DEPT_SALES",
+      "email": "jorge.jaime@nexus-asg.com",
+      "phone": "Ext. 114",
+      "locations": [
+        "Barranquilla"
+      ],
+      "shift_start": "08:00",
+      "shift_end": "17:00",
+      "mail_key": "NX-4918"
+    },
+    {
+      "id": "NX-1015",
+      "name": "EMPLOYEE_ESTEBAN_BARRAZA",
+      "role": "ROLE_DEVELOPER",
+      "department": "DEPT_IT",
+      "email": "esteban.barraza@nexus-asg.com",
+      "phone": "Ext. 115",
+      "locations": [
+        "Barranquilla"
+      ],
+      "shift_start": "08:00",
+      "shift_end": "17:00",
+      "mail_key": "NX-5055"
+    },
+    {
+      "id": "NX-1016",
+      "name": "EMPLOYEE_JUAN_MARTINEZ",
+      "role": "ROLE_AUDITOR",
+      "department": "DEPT_FINANCE",
+      "email": "juan.martinez@nexus-asg.com",
+      "phone": "Ext. 116",
+      "locations": [
+        "Barranquilla"
+      ],
+      "shift_start": "08:00",
+      "shift_end": "17:00",
+      "mail_key": "NX-5192"
     },
     {
       "id": "NX-2001",

@@ -56,7 +56,7 @@ func test_sender_domain_invalid() -> void:
 		"rrhh@nexuss-asg.com",
 		"gerencia@nexus-asg.com.co",
 		"seguridad@nexus-asg.com.cuenta-segura.example",
-		"andres.polo@nexus.soporte.example",
+		"luis.gutierrez@nexus.soporte.example",
 		"x@correo.nexus-asg.com",
 	]:
 		expect_fail("sender_domain", _email(address), "REASON_SENDER_DOMAIN", address)

@@ -1,5 +1,14 @@
 # Coordinación del proyecto
 
+## Actualización de empleados — 17 de noviembre de 2026
+
+- Responsable: Luciano con Codex. Rama: `codex/update-employee-roster`. Copia inicial limpia; GitHub devuelve 422 al consultar incidencias y solicitudes. No se enviaron mensajes a otros participantes.
+- Archivos compartidos: directorio, siete días, traducción, prueba de dominios y documentación. Se conserva el trabajo previo de cuentas empresariales e identidad desde el Día 1.
+- Encargo: cuatro reemplazos (Andrés Polo → Luis Gutiérrez; Julián Mercado → Samuel Redondo; Mateo Charris → Francisco Alzate; Tomás Ariza → Luciano Vengoechea) y cinco incorporaciones (Samuel Gil, Julián De Arco, Jorge Jaime, Esteban Barraza y Juan Martínez).
+- Los reemplazos conservan código, cargo, departamento, clave, teléfono y perfil. Se actualizan remitentes, direcciones legítimas y falsificadas, variantes, eventos, seguimientos y firmas. Los nueve nombres nuevos se centralizan en la traducción.
+- Las cinco incorporaciones tienen fichas completas con códigos NX-1012 a NX-1016; no sustituyen correos ni amplían las colas. Bell, los departamentos y las cinco cuentas empresariales permanecen intactos.
+- Verificación: 18010 comprobaciones sin fallos y recorrido de interfaz de los siete días superado sin ventana. Comparación con Git confirma perfiles, Bell, cuentas empresariales, colas, decisiones y estructura conservados; cinco altas con códigos, direcciones, teléfonos y claves únicos. Godot avisa que no puede escribir su registro de usuario, pero ambas pruebas terminan con código 0.
+
 ## Regla única y cuentas empresariales — 17 de noviembre de 2026
 
 - Responsable: Luciano con Codex, en `codex/day-one-address-variants`, continuando los cambios locales autorizados del Día 1, aún sin commit. Se preserva el trabajo previo.

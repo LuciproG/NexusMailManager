@@ -145,19 +145,25 @@ Los archivos se describen en `documents`, con un identificador único y un campo
 
 El Día 4 mezcla correos legítimos e intrusivos con y sin archivos, archivos con doble extensión y varios adjuntos. La política sustituye la comprobación de hashes prevista para este día en el encargo inicial; el validador de hashes queda disponible como recurso opcional.
 
+### Actualización del directorio
+
+Cuatro empleados cambian de identidad conservando sus perfiles: Andrés Polo pasa a Luis Gutiérrez; Julián Mercado, a Samuel Redondo; Mateo Charris, a Francisco Alzate; y Tomás Ariza, a Luciano Vengoechea. Sus correos, imitaciones y firmas se actualizan en los siete días.
+
+Se añaden al directorio Samuel Gil, Julián De Arco, Jorge Jaime, Esteban Barraza y Juan Martínez, con códigos `NX-1012` a `NX-1016`. José Bell, los departamentos y las cuentas empresariales se conservan. Los nombres nuevos están en el CSV de traducción.
+
 ### Añadir un empleado
 1. Abre `data/employees.json` y copia un empleado dentro de `"employees"`:
 
 ```json
 {
-  "id": "NX-1012", "name": "Paola Cantillo", "role": "ROLE_ANALYST", "department": "DEPT_IT",
-  "email": "paola.cantillo@nexus-asg.com", "phone": "Ext. 111", "mail_key": "NX-4821",
+  "id": "NX-1017", "name": "EMPLOYEE_PAOLA_CANTILLO", "role": "ROLE_ANALYST", "department": "DEPT_IT",
+  "email": "paola.cantillo@nexus-asg.com", "phone": "Ext. 117", "mail_key": "NX-4821",
   "locations": ["Barranquilla"], "shift_start": "08:00", "shift_end": "17:00"
 }
 ```
 
 2. El `"id"` debe ser único y el correo debe usar el dominio oficial. Las horas van en formato `HH:MM` de 24 horas; un turno nocturno se escribe tal cual (`"22:00"` a `"06:00"`).
-3. Si usas un cargo o un área nuevos, añade su fila al CSV (`ROLE_ANALYST,"Analista de seguridad"`).
+3. Añade el nombre al CSV (`EMPLOYEE_PAOLA_CANTILLO,"Paola Cantillo"`). Si usas un cargo o un área nuevos, añade también su fila al CSV (`ROLE_ANALYST,"Analista de seguridad"`).
 
 ### Cuentas empresariales
 El directorio incluye Recursos Humanos (`rrhh@nexus-asg.com`), Soporte (`soporte@nexus-asg.com`), Nómina (`nomina@nexus-asg.com`), Seguridad (`seguridad@nexus-asg.com`) y Tesorería (`tesoreria@nexus-asg.com`). Tienen códigos `NX-2001` a `NX-2005`, claves propias desde el Día 2 y perfiles de ubicación y horario desde el Día 3. Siguen las mismas políticas que las personas.
@@ -298,7 +304,7 @@ Pon en `art/` un archivo con el mismo nombre que el que quieres reemplazar (`png
 - **Gravedad por regla.** Dejar pasar un correo con dominio, identidad, clave o sesión incorrectos es brecha grave. Se ajusta con `"severity"` en `rules.json` o en una solicitud.
 - **Economía.** +20 créditos por acierto, -15 por bloqueo erróneo, -25 por el primer incidente del día, -50 por el segundo, y así sucesivamente. Todo está en `game_config.json`.
 - **El turno termina** únicamente al vaciar la cola. La carta se arma con fragmentos en lugar de cartas completas: cuatro aperturas por resultado, frases de contexto por tipo de evento y seguimiento, y un cierre por día y resultado. Usa el historial real de la sesión, nunca el campo `expected`.
-- **Códigos de empleado `NX-`.** Todos los empleados usan `NX-` más su número (`NX-1001` a `NX-1011`). Es un campo distinto de la clave de correo (`mail_key`), aunque ambos empiecen igual. Los códigos inexistentes a propósito (`NX-1042`, `NX-1099`) siguen sin ficha.
+- **Códigos de empleado `NX-`.** Todos los empleados usan `NX-` más su número (`NX-1001` a `NX-1016`). Es un campo distinto de la clave de correo (`mail_key`), aunque ambos empiecen igual. Los códigos inexistentes a propósito (`NX-1042`, `NX-1099`) siguen sin ficha.
 - **Directorio lateral.** Consultarlo no oculta el correo: ocupa el lugar de la lista de mensajes y comparte el ancho con el panel de lectura.
 - **Claves ficticias de verificación.** Se muestran en el directorio desde el Día 2 y se comparan de forma exacta. No son contraseñas de acceso. El validador de contraseñas y su medidor se conservan como recursos opcionales, fuera de los Días 1 a 4.
 - **Selección de día en el menú** para poder mostrar cualquier día en la feria. El saldo se acumula solo al avanzar de un día al siguiente.
