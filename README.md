@@ -9,14 +9,14 @@ El motor y los Días 1 a 7 son jugables en el cliente de correo de NEXUS Adminis
 El jugador es analista en la puerta de entrada digital de la empresa ficticia NEXUS Administrative Group. Inspecciona solicitudes una por una y decide PERMITIR o BLOQUEAR.
 
 1. Cada día comienza con un briefing que presenta las reglas nuevas. Las reglas se acumulan.
-2. El reglamento y el directorio de empleados se pueden consultar en cualquier momento. El directorio se abre en un panel lateral, junto al correo que estás leyendo (o los dos que comparas), y se cierra con **Cerrar**, con la bandeja o volviendo a pulsar **Directorio**. La pestaña **Referencias** solo aparece si una regla activa necesita esas listas.
+2. El reglamento y el directorio de empleados y cuentas empresariales se pueden consultar en cualquier momento. El directorio se abre en un panel lateral, junto al correo que estás leyendo (o los dos que comparas), y se cierra con **Cerrar**, con la bandeja o volviendo a pulsar **Directorio**. La pestaña **Referencias** solo aparece si una regla activa necesita esas listas.
 3. Abre los mensajes, inspecciona la dirección completa o la ficha adjunta y tramita la solicitud en turno. Puedes consultar otros mensajes y volver al pendiente. Cada decisión recibe la misma confirmación. El saldo y las incidencias se registran internamente.
 4. Cuando se vacía la cola, José Bell escribe desde `jose.bell@nexus-asg.com`. Sin errores envía un reconocimiento. Con uno o dos pide explicaciones. Al tercer error de cualquier tipo el despido queda decidido y se comunica al cierre. La carta combina una de cuatro aperturas por resultado, unas frases sobre los eventos, reclamos, reintentos y aplazamientos que de verdad ocurrieron en el turno, y un cierre propio del día. Desde el correo puedes reintentar, volver al menú o continuar al día siguiente si conservas el puesto.
 
 | Día | Regla nueva | Solicitudes |
 | --- | --- | --- |
-| 1 | El dominio del remitente debe ser exactamente el de la empresa | Correos |
-| 2 | La dirección completa y la clave deben coincidir con la misma ficha del directorio; se mantiene el dominio | Correos con clave e imitaciones de direcciones |
+| 1 | Dominio oficial y dirección completa registrada en el directorio, disponible desde hoy | Correos con imitaciones antes y después de @ |
+| 2 | Se añade la clave y la correspondencia del código con la misma ficha del directorio | Correos con clave e imitaciones de direcciones |
 | 3 | Se suman ubicación y hora de la sesión de envío al dominio y la clave | Correos con clave, ubicación y hora |
 | 4 | Cada adjunto debe tener una extensión aprobada; se conservan las reglas anteriores | Correos con y sin archivos |
 | 5 | Sin regla nueva: todas a la vez. Se puede posponer | Avalancha, ejecutivos con prisa y remitentes conocidos con datos sospechosos |
@@ -73,7 +73,7 @@ art/                     Todo el arte: iconos SVG y palette.json (colores)
 data/                    Contenido del juego en JSON
   game_config.json       Recompensas, penalizaciones, umbral de despido y aperturas de las cartas
   company.json           Nombre, dominio oficial y política de contraseñas
-  employees.json         Directorio de empleados
+  employees.json         Directorio de empleados y cuentas empresariales
   rules.json             Reglas: validador, tipos de solicitud, gravedad y textos
   request_types.json     Tipos de solicitud: icono y campos que se muestran
   references.json        Listas de consulta que piden las reglas opcionales (software aprobado, emisores)
@@ -124,9 +124,13 @@ Al armar la cola se evita repetir el mismo asunto dentro de un día. Para que to
 
 En los Días 1 a 3 hay dos alternativas por cada correo bloqueable: 36 correos falsos adicionales en los Días 1 a 3. El Día 4 incluye una variante para sus primeros 18 correos. Cada variante debe conservar una dificultad comparable y su `expected` se comprueba automáticamente. Tanto originales como variantes se validan en las pruebas.
 
-Desde el Día 2, cada correo necesita `employee_id` y `mail_key`; el código identifica una ficha y la dirección completa debe corresponder a ella. Desde el Día 3 también necesita `location` y `time`. No basta con cumplir la regla nueva: todas las vigentes deben pasar. Los campos opcionales del tipo `email` permiten que el Día 1 y las cartas de Bell no muestren datos que no necesitan; los validadores rechazan los campos ausentes cuando la regla ya está activa.
+Desde el Día 1, la dirección completa debe figurar en el directorio. Desde el Día 2, cada correo necesita `employee_id` y `mail_key`; el código identifica una ficha y la dirección completa debe corresponder a ella. Desde el Día 3 también necesita `location` y `time`. No basta con cumplir la regla nueva: todas las vigentes deben pasar. Los campos opcionales del tipo `email` permiten que el Día 1 y las cartas de Bell no muestren datos que no necesitan; los validadores rechazan los campos ausentes cuando la regla ya está activa.
 
-Los Días 2 a 7 incluyen además diez variantes de identidad por día (60 en total), repartidas entre las solicitudes bloqueables. Conservan el dominio oficial y la clave correcta: el único fallo es la dirección de la persona. Hay nombres invertidos como `BellJosé@nexus-asg.com`, puntos omitidos, guiones, letras omitidas o duplicadas y sufijos. Corregir la dirección según la ficha basta para que cumplan todas las políticas del día. Se mantiene la comparación existente sin distinguir mayúsculas y sin espacios exteriores; no se aceptan alias ni cambios de puntuación. No cambian el tamaño de la cola ni las decisiones esperadas de sus posiciones.
+Los Días 1 a 7 incluyen además diez variantes de identidad por día (70 en total), repartidas entre las solicitudes bloqueables. Conservan el dominio oficial y, desde el Día 2, la clave correcta: el único fallo es la dirección de la persona. Hay nombres invertidos como `BellJosé@nexus-asg.com`, puntos omitidos, guiones, letras omitidas o duplicadas y sufijos. Corregir la dirección según la ficha basta para que cumplan todas las políticas del día. Se mantiene la comparación existente sin distinguir mayúsculas y sin espacios exteriores; no se aceptan alias ni cambios de puntuación. No cambian el tamaño de la cola ni las decisiones esperadas de sus posiciones.
+
+Además, cada día incluye cinco alternativas legítimas de cuentas empresariales y diez falsas: cinco alteran la parte anterior a `@` y cinco el dominio. Son 70 falsificaciones adicionales en los siete días, con asuntos y cuerpos propios. Se mantienen los correos anteriores y no se sustituyen cadenas de seguimiento.
+
+La regla única del Día 1 es `sender_identity`: comprueba primero el dominio oficial y después la dirección completa en el directorio. `sender_domain` sigue disponible como comprobador independiente, pero no se presenta como otra regla de la campaña.
 
 ### Adjuntos del Día 4
 La regla `file_extension` acepta únicamente `.pdf`, `.docx`, `.xlsx`, `.pptx`, `.png`, `.jpg` y `.txt`, sin distinguir mayúsculas. Cualquier otra extensión se rechaza, incluidas `.exe`, `.cmd`, `.py`, `.bat`, `.scr`, `.js` y `.vbs`. Se comprueba la última extensión: `informe.pdf.exe` se bloquea. Un archivo sin extensión también se rechaza.
@@ -154,6 +158,11 @@ El Día 4 mezcla correos legítimos e intrusivos con y sin archivos, archivos co
 
 2. El `"id"` debe ser único y el correo debe usar el dominio oficial. Las horas van en formato `HH:MM` de 24 horas; un turno nocturno se escribe tal cual (`"22:00"` a `"06:00"`).
 3. Si usas un cargo o un área nuevos, añade su fila al CSV (`ROLE_ANALYST,"Analista de seguridad"`).
+
+### Cuentas empresariales
+El directorio incluye Recursos Humanos (`rrhh@nexus-asg.com`), Soporte (`soporte@nexus-asg.com`), Nómina (`nomina@nexus-asg.com`), Seguridad (`seguridad@nexus-asg.com`) y Tesorería (`tesoreria@nexus-asg.com`). Tienen códigos `NX-2001` a `NX-2005`, claves propias desde el Día 2 y perfiles de ubicación y horario desde el Día 3. Siguen las mismas políticas que las personas.
+
+Se añaden en la lista `employees` de `data/employees.json`, conservando el esquema y las API existentes. Usa una clave de traducción en `name` y `ROLE_BUSINESS_ACCOUNT` en `role`; define el nombre visible en el CSV. Los identificadores de personas existentes no cambian. El nombre mostrado por un correo no basta para autorizarlo: hay que comprobar su dirección y, desde el Día 2, el código y la clave de la misma ficha.
 
 ### Añadir un día
 1. Crea `data/days/day_05.json` copiando un día existente:

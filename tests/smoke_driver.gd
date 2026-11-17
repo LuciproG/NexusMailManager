@@ -138,6 +138,19 @@ func _play_shift(strategy: String, screenshot_name: String = "") -> void:
 		_fail("La clave del directorio debe aparecer a partir del día 2")
 	if not directory_text.has(GameData.data.employee_list[3].id) or not GameData.data.employee_list[3].id.begins_with("NX-"):
 		_fail("El directorio debe mostrar el código NX- del empleado")
+	for account_index in GameData.data.employee_list.size():
+		var account: Dictionary = GameData.data.employee_list[account_index]
+		if account.get("role", "") != "ROLE_BUSINESS_ACCOUNT":
+			continue
+		shift.reference_panel.employee_list.select(account_index)
+		shift.reference_panel.employee_list.item_selected.emit(account_index)
+		var account_text := _visible_text(shift.reference_panel)
+		if not account_text.has(Loc.text(account.name)) or not account_text.has(account.email):
+			_fail("El directorio debe mostrar nombre traducido y dirección de la cuenta empresarial")
+		if not shift.reference_panel.employee_list.get_item_text(account_index).contains(Loc.text(account.name)):
+			_fail("La lista del directorio debe traducir las cuentas empresariales")
+		if account_text.has(account.mail_key) != (session.day_index >= 1):
+			_fail("La clave empresarial debe aparecer desde el Día 2")
 	if session.day_index == 2:
 		await _screenshot("directory")
 	await _click(shift.reference_panel.directory_close_button)
@@ -254,7 +267,7 @@ func _check_directory_beside_mail(shift: Control, tag: String) -> void:
 			_fail(tag + ": con el directorio abierto no se ve '%s'" % key)
 	for document in session.current_request().get("documents", []):
 		for entry in document.fields:
-			if not shown.has(str(entry.value)):
+			if not shown.has(Loc.text(str(entry.value))):
 				_fail(tag + ": con el directorio abierto no se ve el adjunto '%s'" % entry.value)
 	var panel_rect: Rect2 = shift.reference_panel.get_global_rect()
 	var screen_rect: Rect2 = get_viewport().get_visible_rect()

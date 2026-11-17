@@ -156,6 +156,76 @@
       "shift_start": "08:00",
       "shift_end": "17:00",
       "mail_key": "NX-2101"
+    },
+    {
+      "id": "NX-2001",
+      "name": "ACCOUNT_HR",
+      "role": "ROLE_BUSINESS_ACCOUNT",
+      "department": "DEPT_HR",
+      "email": "rrhh@nexus-asg.com",
+      "phone": "Ext. 201",
+      "locations": [
+        "Barranquilla"
+      ],
+      "shift_start": "08:00",
+      "shift_end": "17:00",
+      "mail_key": "NX-7437"
+    },
+    {
+      "id": "NX-2002",
+      "name": "ACCOUNT_SUPPORT",
+      "role": "ROLE_BUSINESS_ACCOUNT",
+      "department": "DEPT_IT",
+      "email": "soporte@nexus-asg.com",
+      "phone": "Ext. 202",
+      "locations": [
+        "Barranquilla"
+      ],
+      "shift_start": "08:00",
+      "shift_end": "17:00",
+      "mail_key": "NX-7474"
+    },
+    {
+      "id": "NX-2003",
+      "name": "ACCOUNT_PAYROLL",
+      "role": "ROLE_BUSINESS_ACCOUNT",
+      "department": "DEPT_FINANCE",
+      "email": "nomina@nexus-asg.com",
+      "phone": "Ext. 203",
+      "locations": [
+        "Barranquilla"
+      ],
+      "shift_start": "08:00",
+      "shift_end": "17:00",
+      "mail_key": "NX-7511"
+    },
+    {
+      "id": "NX-2004",
+      "name": "ACCOUNT_SECURITY",
+      "role": "ROLE_BUSINESS_ACCOUNT",
+      "department": "DEPT_IT",
+      "email": "seguridad@nexus-asg.com",
+      "phone": "Ext. 204",
+      "locations": [
+        "Barranquilla"
+      ],
+      "shift_start": "08:00",
+      "shift_end": "17:00",
+      "mail_key": "NX-7548"
+    },
+    {
+      "id": "NX-2005",
+      "name": "ACCOUNT_TREASURY",
+      "role": "ROLE_BUSINESS_ACCOUNT",
+      "department": "DEPT_FINANCE",
+      "email": "tesoreria@nexus-asg.com",
+      "phone": "Ext. 205",
+      "locations": [
+        "Barranquilla"
+      ],
+      "shift_start": "08:00",
+      "shift_end": "17:00",
+      "mail_key": "NX-7585"
     }
   ]
 }

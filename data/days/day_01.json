@@ -8,7 +8,7 @@
   },
   "briefing": "DAY_1_BRIEFING",
   "new_rules": [
-    "sender_domain"
+    "sender_identity"
   ],
   "requests": [
     {
@@ -20,7 +20,20 @@
         "sender_address": "luisa.donado@nexus-asg.com",
         "subject": "D1_R01_SUBJECT",
         "body": "D1_R01_BODY"
-      }
+      },
+      "variants": [
+        {
+          "id": "d1_business_v1",
+          "type": "email",
+          "expected": "allow",
+          "fields": {
+            "sender_name": "ACCOUNT_HR",
+            "sender_address": "rrhh@nexus-asg.com",
+            "subject": "MAIL_BUSINESS_1_SUBJECT",
+            "body": "MAIL_BUSINESS_1_BODY"
+          }
+        }
+      ]
     },
     {
       "id": "d1_r02",
@@ -54,6 +67,50 @@
             "subject": "MAIL_CASE_8_SUBJECT",
             "body": "MAIL_CASE_8_BODY"
           }
+        },
+        {
+          "id": "d1_identity_v1",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "sender_name": "José Bell",
+            "sender_address": "BellJosé@nexus-asg.com",
+            "subject": "MAIL_IDENTITY_1_SUBJECT",
+            "body": "MAIL_IDENTITY_1_BODY"
+          }
+        },
+        {
+          "id": "d1_identity_v5",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "sender_name": "Sara Benítez",
+            "sender_address": "sara-benitez@nexus-asg.com",
+            "subject": "MAIL_IDENTITY_5_SUBJECT",
+            "body": "MAIL_IDENTITY_5_BODY"
+          }
+        },
+        {
+          "id": "d1_business_v2",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "sender_name": "ACCOUNT_HR",
+            "sender_address": "rr.hh@nexus-asg.com",
+            "subject": "MAIL_BUSINESS_2_SUBJECT",
+            "body": "MAIL_BUSINESS_2_BODY"
+          }
+        },
+        {
+          "id": "d1_business_v9",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "sender_name": "ACCOUNT_PAYROLL",
+            "sender_address": "nomina@nexus-asg.co",
+            "subject": "MAIL_BUSINESS_9_SUBJECT",
+            "body": "MAIL_BUSINESS_9_BODY"
+          }
         }
       ]
     },
@@ -66,7 +123,20 @@
         "sender_address": "andres.polo@nexus-asg.com",
         "subject": "D1_R03_SUBJECT",
         "body": "D1_R03_BODY"
-      }
+      },
+      "variants": [
+        {
+          "id": "d1_business_v4",
+          "type": "email",
+          "expected": "allow",
+          "fields": {
+            "sender_name": "ACCOUNT_SUPPORT",
+            "sender_address": "soporte@nexus-asg.com",
+            "subject": "MAIL_BUSINESS_4_SUBJECT",
+            "body": "MAIL_BUSINESS_4_BODY"
+          }
+        }
+      ]
     },
     {
       "id": "d1_r04",
@@ -99,6 +169,50 @@
             "sender_address": "valentina.rojas@nexus-asg.co",
             "subject": "MAIL_CASE_10_SUBJECT",
             "body": "MAIL_CASE_10_BODY"
+          }
+        },
+        {
+          "id": "d1_identity_v4",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "sender_name": "Julián Mercado",
+            "sender_address": "julian_mercado@nexus-asg.com",
+            "subject": "MAIL_IDENTITY_4_SUBJECT",
+            "body": "MAIL_IDENTITY_4_BODY"
+          }
+        },
+        {
+          "id": "d1_identity_v8",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "sender_name": "Tomás Ariza",
+            "sender_address": "tomas.arizaa@nexus-asg.com",
+            "subject": "MAIL_IDENTITY_8_SUBJECT",
+            "body": "MAIL_IDENTITY_8_BODY"
+          }
+        },
+        {
+          "id": "d1_business_v3",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "sender_name": "ACCOUNT_HR",
+            "sender_address": "rrhh@nexvs-asg.com",
+            "subject": "MAIL_BUSINESS_3_SUBJECT",
+            "body": "MAIL_BUSINESS_3_BODY"
+          }
+        },
+        {
+          "id": "d1_business_v11",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "sender_name": "ACCOUNT_SECURITY",
+            "sender_address": "seguridad+interno@nexus-asg.com",
+            "subject": "MAIL_BUSINESS_11_SUBJECT",
+            "body": "MAIL_BUSINESS_11_BODY"
           }
         }
       ]
@@ -174,6 +288,50 @@
               ]
             }
           ]
+        },
+        {
+          "id": "d1_identity_v7",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "sender_name": "Luisa Donado",
+            "sender_address": "luisa.donad@nexus-asg.com",
+            "subject": "MAIL_IDENTITY_7_SUBJECT",
+            "body": "MAIL_IDENTITY_7_BODY"
+          }
+        },
+        {
+          "id": "d1_identity_v6",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "sender_name": "Mateo Charris",
+            "sender_address": "mateo.charris1@nexus-asg.com",
+            "subject": "MAIL_IDENTITY_6_SUBJECT",
+            "body": "MAIL_IDENTITY_6_BODY"
+          }
+        },
+        {
+          "id": "d1_business_v5",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "sender_name": "ACCOUNT_SUPPORT",
+            "sender_address": "s0porte@nexus-asg.com",
+            "subject": "MAIL_BUSINESS_5_SUBJECT",
+            "body": "MAIL_BUSINESS_5_BODY"
+          }
+        },
+        {
+          "id": "d1_business_v12",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "sender_name": "ACCOUNT_SECURITY",
+            "sender_address": "seguridad@nexus-asg.com.seguridad.example",
+            "subject": "MAIL_BUSINESS_12_SUBJECT",
+            "body": "MAIL_BUSINESS_12_BODY"
+          }
         }
       ]
     },
@@ -186,7 +344,20 @@
         "sender_address": "camila.ortega@nexus-asg.com",
         "subject": "D1_R06_SUBJECT",
         "body": "D1_R06_BODY"
-      }
+      },
+      "variants": [
+        {
+          "id": "d1_business_v7",
+          "type": "email",
+          "expected": "allow",
+          "fields": {
+            "sender_name": "ACCOUNT_PAYROLL",
+            "sender_address": "nomina@nexus-asg.com",
+            "subject": "MAIL_BUSINESS_7_SUBJECT",
+            "body": "MAIL_BUSINESS_7_BODY"
+          }
+        }
+      ]
     },
     {
       "id": "d1_r07",
@@ -220,6 +391,50 @@
             "subject": "MAIL_CASE_2_SUBJECT",
             "body": "MAIL_CASE_2_BODY"
           }
+        },
+        {
+          "id": "d1_identity_v10",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "sender_name": "Ricardo Vives",
+            "sender_address": "ricardo.vives.equipo@nexus-asg.com",
+            "subject": "MAIL_IDENTITY_10_SUBJECT",
+            "body": "MAIL_IDENTITY_10_BODY"
+          }
+        },
+        {
+          "id": "d1_identity_v3",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "sender_name": "Camila Ortega",
+            "sender_address": "camilaortega@nexus-asg.com",
+            "subject": "MAIL_IDENTITY_3_SUBJECT",
+            "body": "MAIL_IDENTITY_3_BODY"
+          }
+        },
+        {
+          "id": "d1_business_v6",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "sender_name": "ACCOUNT_SUPPORT",
+            "sender_address": "soporte@nexus-a5g.com",
+            "subject": "MAIL_BUSINESS_6_SUBJECT",
+            "body": "MAIL_BUSINESS_6_BODY"
+          }
+        },
+        {
+          "id": "d1_business_v14",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "sender_name": "ACCOUNT_TREASURY",
+            "sender_address": "tesoreria-pagos@nexus-asg.com",
+            "subject": "MAIL_BUSINESS_14_SUBJECT",
+            "body": "MAIL_BUSINESS_14_BODY"
+          }
         }
       ]
     },
@@ -232,7 +447,20 @@
         "sender_address": "sara.benitez@nexus-asg.com",
         "subject": "D1_R08_SUBJECT",
         "body": "D1_R08_BODY"
-      }
+      },
+      "variants": [
+        {
+          "id": "d1_business_v10",
+          "type": "email",
+          "expected": "allow",
+          "fields": {
+            "sender_name": "ACCOUNT_SECURITY",
+            "sender_address": "seguridad@nexus-asg.com",
+            "subject": "MAIL_BUSINESS_10_SUBJECT",
+            "body": "MAIL_BUSINESS_10_BODY"
+          }
+        }
+      ]
     },
     {
       "id": "d1_r09",
@@ -266,6 +494,50 @@
             "subject": "MAIL_CASE_4_SUBJECT",
             "body": "MAIL_CASE_4_BODY"
           }
+        },
+        {
+          "id": "d1_identity_v2",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "sender_name": "Andrés Polo",
+            "sender_address": "polo.andres@nexus-asg.com",
+            "subject": "MAIL_IDENTITY_2_SUBJECT",
+            "body": "MAIL_IDENTITY_2_BODY"
+          }
+        },
+        {
+          "id": "d1_identity_v9",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "sender_name": "Daniela Insignares",
+            "sender_address": "daniela.insignares+interno@nexus-asg.com",
+            "subject": "MAIL_IDENTITY_9_SUBJECT",
+            "body": "MAIL_IDENTITY_9_BODY"
+          }
+        },
+        {
+          "id": "d1_business_v8",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "sender_name": "ACCOUNT_PAYROLL",
+            "sender_address": "nominaa@nexus-asg.com",
+            "subject": "MAIL_BUSINESS_8_SUBJECT",
+            "body": "MAIL_BUSINESS_8_BODY"
+          }
+        },
+        {
+          "id": "d1_business_v15",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "sender_name": "ACCOUNT_TREASURY",
+            "sender_address": "tesoreria@nexus--asg.com",
+            "subject": "MAIL_BUSINESS_15_SUBJECT",
+            "body": "MAIL_BUSINESS_15_BODY"
+          }
         }
       ]
     },
@@ -278,7 +550,20 @@
         "sender_address": "daniela.insignares@nexus-asg.com",
         "subject": "D1_R10_SUBJECT",
         "body": "D1_R10_BODY"
-      }
+      },
+      "variants": [
+        {
+          "id": "d1_business_v13",
+          "type": "email",
+          "expected": "allow",
+          "fields": {
+            "sender_name": "ACCOUNT_TREASURY",
+            "sender_address": "tesoreria@nexus-asg.com",
+            "subject": "MAIL_BUSINESS_13_SUBJECT",
+            "body": "MAIL_BUSINESS_13_BODY"
+          }
+        }
+      ]
     }
   ],
   "shuffle": true

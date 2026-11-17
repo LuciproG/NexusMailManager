@@ -1,5 +1,24 @@
 # Coordinación del proyecto
 
+## Regla única y cuentas empresariales — 17 de noviembre de 2026
+
+- Responsable: Luciano con Codex, en `codex/day-one-address-variants`, continuando los cambios locales autorizados del Día 1, aún sin commit. Se preserva el trabajo previo.
+- Encargo actual: una sola regla de dirección, más falsificaciones y cuentas empresariales en el directorio. Archivos compartidos: validador de identidad, días, empleados, traducción, directorio, pruebas y documentación.
+- Consulta remota: GitHub devuelve 422 para incidencias y solicitudes; sin mensajes a otros participantes.
+- La regla única combina dominio y directorio; se mantiene el comprobador de dominio como recurso reutilizable. Cinco cuentas empresariales comparten el esquema de fichas, con claves y perfiles propios.
+- Se añaden diez variantes falsas y cinco legítimas por día sin sustituir eventos ni seguimientos ni cambiar el tamaño de las colas.
+- Verificación: 17831 comprobaciones sin fallos; recorrido de interfaz de los siete días superado sin ventana, con una sola regla en el Día 1 y consulta de las cinco cuentas empresariales (nombres traducidos, direcciones y claves visibles desde el Día 2). Se comprobó contra Git que se conservan todos los correos originales, variantes anteriores, eventos, seguimientos y tamaños de cola. Godot avisa que no puede escribir su registro de usuario; ambas pruebas terminan con código 0.
+- Pendiente: publicación y revisión remota; GitHub no está accesible mediante el conector.
+
+## Identidad desde el Día 1 — 17 de noviembre de 2026
+
+- Responsable: Luciano con Codex. Rama: `codex/day-one-address-variants`. Encargo: adelantar las variantes y la comprobación de direcciones completas al Día 1, mantener los dominios falsos y reservar la clave para el Día 2.
+- Copia inicial limpia. GitHub devuelve 422 al consultar incidencias y solicitudes; no se pudo verificar la coordinación remota. No se enviaron mensajes.
+- Archivos: regla de identidad, registro de reglas, Día 1, traducción, pruebas y documentación. El directorio ya está disponible desde el Día 1; se comprobará mediante el recorrido de interfaz.
+- Verificación: 15614 comprobaciones sin fallos y recorrido de interfaz de los siete días superado sin ventana, incluido directorio desde el Día 1 y briefing sin desplazamiento. Los correos y variantes originales del Día 1 permanecen intactos; se añaden diez variantes de identidad. Godot no puede escribir el registro del usuario, pero termina con código 0.
+- Se corrigió la prueba de adjuntos del directorio para comparar el texto traducido, no su clave. Pendiente: publicación y revisión remota.
+
+
 ## Direcciones del directorio desde el Día 2 — 17 de noviembre de 2026
 
 - Responsable: Luciano con Codex. Rama: `codex/directory-address-variants`. Encargo actual: añadir imitaciones de la dirección personal con dominio correcto desde el Día 2 y explicarlas en sus instrucciones, sin cambiar las demás mecánicas.

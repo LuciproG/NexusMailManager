@@ -7,7 +7,7 @@ var _keys: Dictionary = {}
 var _key_pattern := RegEx.new()
 
 
-func test_directory_address_variants_start_on_day_two() -> void:
+func test_directory_address_variants_start_on_day_one() -> void:
 	for index in data.days.size():
 		var session := GameSession.new(data, index)
 		var addresses := {}
@@ -18,17 +18,17 @@ func test_directory_address_variants_start_on_day_two() -> void:
 		for request in _all_requests(data.days[index]):
 			if not String(request.id).contains("_identity_v"):
 				continue
-			check(index >= 1, "Las imitaciones de identidad no aparecen el Día 1")
 			addresses[request.fields.sender_address] = true
 			expect_pass("sender_domain", request, "La imitación conserva el dominio oficial")
-			expect_fail("mail_key", request, "REASON_MAIL_IDENTITY", "La dirección no pertenece a la ficha")
-			check(not session.evaluate(request).should_allow, "La identidad falsa se bloquea desde el Día 2")
-			check(GameSession.new(data, 0).evaluate(request).should_allow, "El Día 1 solo comprueba el dominio")
+			expect_fail("sender_identity", request, "REASON_SENDER_IDENTITY", "La dirección no figura en el directorio")
+			check(not session.evaluate(request).should_allow, "La identidad falsa se bloquea desde el Día 1")
+			check(not GameSession.new(data, 0).evaluate(request).should_allow, "El Día 1 rechaza la identidad falsa")
 			var corrected: Dictionary = request.duplicate(true)
-			corrected.fields.sender_address = data.employees[request.fields.employee_id].email
+			for employee in data.employee_list:
+				if employee.name == request.fields.sender_name:
+					corrected.fields.sender_address = employee.email
 			check(session.evaluate(corrected).should_allow, "Corregir solo la dirección permite el correo: las demás políticas se cumplen")
-		if index >= 1:
-			check_equal(addresses.size(), 10, "Diez direcciones falsas diferentes en el Día %d" % (index + 1))
+		check_equal(addresses.size(), 10, "Diez direcciones falsas diferentes en el Día %d" % (index + 1))
 
 
 func _load_keys() -> void:
@@ -85,7 +85,7 @@ func test_code_text_keys_exist() -> void:
 
 
 func test_rules_have_validators() -> void:
-	check_equal(data["rule_list"].size(), 9, "Hay nueve reglas registradas")
+	check_equal(data["rule_list"].size(), 10, "Hay diez reglas registradas")
 	for rule in data["rule_list"]:
 		var validator := GameSession.create_validator(rule)
 		check(validator != null, "La regla '%s' carga su validador" % rule["id"])
@@ -238,3 +238,35 @@ func test_events_are_well_formed() -> void:
 				check(follow_up.get("when", "any") in ["blocked", "allowed", "any"], "Seguimiento de '%s': condición conocida" % request["id"])
 				check(int(follow_up.get("delay", 2)) >= 1, "Seguimiento de '%s': retraso de al menos una decisión" % request["id"])
 				check(not follow_up.get("request", {}).is_empty(), "Seguimiento de '%s': incluye un correo" % request["id"])
+
+
+func test_business_accounts_and_variants() -> void:
+	var accounts := {}
+	for entry in data.employee_list:
+		if entry.get("role", "") == "ROLE_BUSINESS_ACCOUNT":
+			accounts[entry.name] = entry
+	check_equal(accounts.size(), 5, "Cinco cuentas empresariales con ficha propia")
+	check_equal(data.days[0].new_rules, ["sender_identity"], "El Día 1 presenta una sola regla")
+	for index in data.days.size():
+		var session := GameSession.new(data, index)
+		var counts := {"allow": 0, "local": 0, "domain": 0}
+		for template in data.days[index].requests:
+			for request in template.get("variants", []):
+				if not String(request.id).contains("_business_v"):
+					continue
+				check(template.get("follow_ups", []).is_empty(), "Las cuentas empresariales no sustituyen seguimientos")
+				check_equal(request.expected, template.expected, "La variante conserva la decisión de su posición")
+				var account: Dictionary = accounts[request.fields.sender_name]
+				var corrected: Dictionary = request.duplicate(true)
+				corrected.fields.sender_address = account.email
+				check(session.evaluate(corrected).should_allow, "Corregir solo la dirección basta para admitir la cuenta empresarial")
+				if request.expected == "allow":
+					counts.allow += 1
+					check(session.evaluate(request).should_allow, "Cuenta empresarial legítima admitida")
+				else:
+					check(not session.evaluate(request).should_allow, "Cuenta empresarial falsificada bloqueada")
+					if request.fields.sender_address.ends_with("@" + data.company.domain):
+						counts.local += 1
+					else:
+						counts.domain += 1
+		check_equal(counts, {"allow": 5, "local": 5, "domain": 5}, "Cada día añade cinco cuentas legítimas y diez imitaciones")

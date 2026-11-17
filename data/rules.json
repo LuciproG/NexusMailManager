@@ -11,6 +11,16 @@
       "text": "RULE_SENDER_DOMAIN_TEXT"
     },
     {
+      "id": "sender_identity",
+      "validator": "res://scripts/rules/sender_identity_validator.gd",
+      "applies_to": [
+        "email"
+      ],
+      "severity": "grave",
+      "title": "RULE_SENDER_IDENTITY_TITLE",
+      "text": "RULE_SENDER_IDENTITY_TEXT"
+    },
+    {
       "id": "mail_key",
       "validator": "res://scripts/rules/mail_key_validator.gd",
       "applies_to": [
