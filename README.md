@@ -16,7 +16,7 @@ El jugador es analista en la puerta de entrada digital de la empresa ficticia NE
 | Día | Regla nueva | Solicitudes |
 | --- | --- | --- |
 | 1 | El dominio del remitente debe ser exactamente el de la empresa | Correos |
-| 2 | La clave debe coincidir con la ficha del remitente en el directorio; se mantiene el dominio | Correos con clave |
+| 2 | La dirección completa y la clave deben coincidir con la misma ficha del directorio; se mantiene el dominio | Correos con clave e imitaciones de direcciones |
 | 3 | Se suman ubicación y hora de la sesión de envío al dominio y la clave | Correos con clave, ubicación y hora |
 | 4 | Cada adjunto debe tener una extensión aprobada; se conservan las reglas anteriores | Correos con y sin archivos |
 | 5 | Sin regla nueva: todas a la vez. Se puede posponer | Avalancha, ejecutivos con prisa y remitentes conocidos con datos sospechosos |
@@ -125,6 +125,8 @@ Al armar la cola se evita repetir el mismo asunto dentro de un día. Para que to
 En los Días 1 a 3 hay dos alternativas por cada correo bloqueable: 36 correos falsos adicionales en los Días 1 a 3. El Día 4 incluye una variante para sus primeros 18 correos. Cada variante debe conservar una dificultad comparable y su `expected` se comprueba automáticamente. Tanto originales como variantes se validan en las pruebas.
 
 Desde el Día 2, cada correo necesita `employee_id` y `mail_key`; el código identifica una ficha y la dirección completa debe corresponder a ella. Desde el Día 3 también necesita `location` y `time`. No basta con cumplir la regla nueva: todas las vigentes deben pasar. Los campos opcionales del tipo `email` permiten que el Día 1 y las cartas de Bell no muestren datos que no necesitan; los validadores rechazan los campos ausentes cuando la regla ya está activa.
+
+Los Días 2 a 7 incluyen además diez variantes de identidad por día (60 en total), repartidas entre las solicitudes bloqueables. Conservan el dominio oficial y la clave correcta: el único fallo es la dirección de la persona. Hay nombres invertidos como `BellJosé@nexus-asg.com`, puntos omitidos, guiones, letras omitidas o duplicadas y sufijos. Corregir la dirección según la ficha basta para que cumplan todas las políticas del día. Se mantiene la comparación existente sin distinguir mayúsculas y sin espacios exteriores; no se aceptan alias ni cambios de puntuación. No cambian el tamaño de la cola ni las decisiones esperadas de sus posiciones.
 
 ### Adjuntos del Día 4
 La regla `file_extension` acepta únicamente `.pdf`, `.docx`, `.xlsx`, `.pptx`, `.png`, `.jpg` y `.txt`, sin distinguir mayúsculas. Cualquier otra extensión se rechaza, incluidas `.exe`, `.cmd`, `.py`, `.bat`, `.scr`, `.js` y `.vbs`. Se comprueba la última extensión: `informe.pdf.exe` se bloquea. Un archivo sin extensión también se rechaza.

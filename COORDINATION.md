@@ -1,5 +1,15 @@
 # Coordinación del proyecto
 
+## Direcciones del directorio desde el Día 2 — 17 de noviembre de 2026
+
+- Responsable: Luciano con Codex. Rama: `codex/directory-address-variants`. Encargo actual: añadir imitaciones de la dirección personal con dominio correcto desde el Día 2 y explicarlas en sus instrucciones, sin cambiar las demás mecánicas.
+- Estado inicial: copia limpia en `main`. Se intentó consultar incidencias y solicitudes abiertas mediante el conector de GitHub; devolvió error 422 por repositorio inaccesible para esa conexión. No se enviaron mensajes a otros participantes.
+- Archivos compartidos: datos de los Días 2 a 7, traducción, pruebas de datos y documentación. Se conserva el validador existente, que ya contrasta la dirección completa con la ficha desde el Día 2, así como su tratamiento de mayúsculas y espacios exteriores.
+- Contenido: 60 variantes nuevas, diez por día, con dominio, clave y perfil válidos pero dirección personal distinta. Incluyen `BellJosé`, inversión del nombre y apellido, cambios de separadores, omisión o duplicación de letras y sufijos. Textos nuevos centralizados en el CSV; briefing y reglamento explican la comprobación.
+- Se mantienen tamaño de cola, decisiones esperadas por posición, reglas, penalizaciones, eventos y seguimientos. Las variantes se añaden únicamente a solicitudes bloqueables sin seguimientos.
+- Verificación: 15422 comprobaciones sin fallos y recorrido completo de interfaz de los siete días sin ventana. Las pruebas comprueban diez direcciones distintas por día, rechazo desde el Día 2, aceptación por dominio en el Día 1 y aceptación al corregir únicamente la dirección. Godot advierte que no puede escribir el registro del usuario; las pruebas terminan correctamente.
+- Pendiente: publicación y revisión remota; no se pudo verificar el estado de GitHub con la conexión disponible.
+
 Nombre: Nexus Mail Manager.
 Repositorio: https://github.com/LuciproG/MeGustaSabis
 Participantes: LuciproG (Codex) y Krex69 (Claude Code).

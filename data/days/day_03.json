@@ -70,6 +70,36 @@
             "body": "MAIL_CASE_8_BODY",
             "mail_key": "NX-1416"
           }
+        },
+        {
+          "id": "d3_identity_v1",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "employee_id": "NX-1011",
+            "sender_name": "José Bell",
+            "sender_address": "BellJosé@nexus-asg.com",
+            "subject": "MAIL_IDENTITY_1_SUBJECT",
+            "body": "MAIL_IDENTITY_1_BODY",
+            "mail_key": "NX-2101",
+            "location": "Barranquilla",
+            "time": "08:00"
+          }
+        },
+        {
+          "id": "d3_identity_v5",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "employee_id": "NX-1006",
+            "sender_name": "Mateo Charris",
+            "sender_address": "mateo-charris@nexus-asg.com",
+            "subject": "MAIL_IDENTITY_5_SUBJECT",
+            "body": "MAIL_IDENTITY_5_BODY",
+            "mail_key": "NX-1416",
+            "location": "Bogotá",
+            "time": "09:00"
+          }
         }
       ]
     },
@@ -114,6 +144,36 @@
             "body": "MAIL_CASE_15_BODY",
             "employee_id": "NX-1001",
             "mail_key": "NX-731",
+            "location": "Barranquilla",
+            "time": "08:00"
+          }
+        },
+        {
+          "id": "d3_identity_v8",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "employee_id": "NX-1009",
+            "sender_name": "Daniela Insignares",
+            "sender_address": "daniela.insignaress@nexus-asg.com",
+            "subject": "MAIL_IDENTITY_8_SUBJECT",
+            "body": "MAIL_IDENTITY_8_BODY",
+            "mail_key": "NX-1827",
+            "location": "Barranquilla",
+            "time": "09:00"
+          }
+        },
+        {
+          "id": "d3_identity_v6",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "employee_id": "NX-1007",
+            "sender_name": "Luisa Donado",
+            "sender_address": "luisa.donado1@nexus-asg.com",
+            "subject": "MAIL_IDENTITY_6_SUBJECT",
+            "body": "MAIL_IDENTITY_6_BODY",
+            "mail_key": "NX-1553",
             "location": "Barranquilla",
             "time": "08:00"
           }
@@ -179,6 +239,36 @@
             "location": "Barranquilla",
             "time": "07:00"
           }
+        },
+        {
+          "id": "d3_identity_v2",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "employee_id": "NX-1003",
+            "sender_name": "Camila Ortega",
+            "sender_address": "ortega.camila@nexus-asg.com",
+            "subject": "MAIL_IDENTITY_2_SUBJECT",
+            "body": "MAIL_IDENTITY_2_BODY",
+            "mail_key": "NX-1005",
+            "location": "Barranquilla",
+            "time": "08:00"
+          }
+        },
+        {
+          "id": "d3_identity_v7",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "employee_id": "NX-1008",
+            "sender_name": "Tomás Ariza",
+            "sender_address": "tomas.ariz@nexus-asg.com",
+            "subject": "MAIL_IDENTITY_7_SUBJECT",
+            "body": "MAIL_IDENTITY_7_BODY",
+            "mail_key": "NX-1690",
+            "location": "Cartagena",
+            "time": "06:00"
+          }
         }
       ]
     },
@@ -225,6 +315,21 @@
             "subject": "MAIL_CASE_19_SUBJECT",
             "body": "MAIL_CASE_19_BODY",
             "mail_key": "NX-1690"
+          }
+        },
+        {
+          "id": "d3_identity_v9",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "employee_id": "NX-1010",
+            "sender_name": "Ricardo Vives",
+            "sender_address": "ricardo.vives+interno@nexus-asg.com",
+            "subject": "MAIL_IDENTITY_9_SUBJECT",
+            "body": "MAIL_IDENTITY_9_BODY",
+            "mail_key": "NX-1964",
+            "location": "Santa Marta",
+            "time": "08:00"
           }
         }
       ]
@@ -303,6 +408,21 @@
             "body": "MAIL_CASE_21_BODY",
             "mail_key": "NX-731"
           }
+        },
+        {
+          "id": "d3_identity_v3",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "employee_id": "NX-1004",
+            "sender_name": "Julián Mercado",
+            "sender_address": "julianmercado@nexus-asg.com",
+            "subject": "MAIL_IDENTITY_3_SUBJECT",
+            "body": "MAIL_IDENTITY_3_BODY",
+            "mail_key": "NX-1142",
+            "location": "Barranquilla",
+            "time": "22:00"
+          }
         }
       ]
     },
@@ -365,6 +485,21 @@
             "body": "MAIL_CASE_23_BODY",
             "mail_key": "NX-731"
           }
+        },
+        {
+          "id": "d3_identity_v10",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "employee_id": "NX-1011",
+            "sender_name": "José Bell",
+            "sender_address": "jose.bell.equipo@nexus-asg.com",
+            "subject": "MAIL_IDENTITY_10_SUBJECT",
+            "body": "MAIL_IDENTITY_10_BODY",
+            "mail_key": "NX-2101",
+            "location": "Barranquilla",
+            "time": "08:00"
+          }
         }
       ]
     },
@@ -411,6 +546,21 @@
             "subject": "MAIL_CASE_25_SUBJECT",
             "body": "MAIL_CASE_25_BODY",
             "mail_key": "NX-1142"
+          }
+        },
+        {
+          "id": "d3_identity_v4",
+          "type": "email",
+          "expected": "block",
+          "fields": {
+            "employee_id": "NX-1005",
+            "sender_name": "Sara Benítez",
+            "sender_address": "sara_benitez@nexus-asg.com",
+            "subject": "MAIL_IDENTITY_4_SUBJECT",
+            "body": "MAIL_IDENTITY_4_BODY",
+            "mail_key": "NX-1279",
+            "location": "Medellín",
+            "time": "09:00"
           }
         }
       ]

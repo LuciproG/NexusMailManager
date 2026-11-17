@@ -7,6 +7,30 @@ var _keys: Dictionary = {}
 var _key_pattern := RegEx.new()
 
 
+func test_directory_address_variants_start_on_day_two() -> void:
+	for index in data.days.size():
+		var session := GameSession.new(data, index)
+		var addresses := {}
+		for template in data.days[index].requests:
+			for variant in template.get("variants", []):
+				if String(variant.id).contains("_identity_v"):
+					check(template.get("follow_ups", []).is_empty(), "Las variantes no sustituyen cadenas de seguimiento")
+		for request in _all_requests(data.days[index]):
+			if not String(request.id).contains("_identity_v"):
+				continue
+			check(index >= 1, "Las imitaciones de identidad no aparecen el Día 1")
+			addresses[request.fields.sender_address] = true
+			expect_pass("sender_domain", request, "La imitación conserva el dominio oficial")
+			expect_fail("mail_key", request, "REASON_MAIL_IDENTITY", "La dirección no pertenece a la ficha")
+			check(not session.evaluate(request).should_allow, "La identidad falsa se bloquea desde el Día 2")
+			check(GameSession.new(data, 0).evaluate(request).should_allow, "El Día 1 solo comprueba el dominio")
+			var corrected: Dictionary = request.duplicate(true)
+			corrected.fields.sender_address = data.employees[request.fields.employee_id].email
+			check(session.evaluate(corrected).should_allow, "Corregir solo la dirección permite el correo: las demás políticas se cumplen")
+		if index >= 1:
+			check_equal(addresses.size(), 10, "Diez direcciones falsas diferentes en el Día %d" % (index + 1))
+
+
 func _load_keys() -> void:
 	if not _keys.is_empty():
 		return
