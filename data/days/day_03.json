@@ -1,6 +1,11 @@
 {
   "id": 3,
   "title": "DAY_3_TITLE",
+  "letter_closing": {
+    "recognition": "BELL_CLOSING_D3_RECOGNITION",
+    "warning": "BELL_CLOSING_D3_WARNING",
+    "dismissal": "BELL_CLOSING_D3_DISMISSAL"
+  },
   "briefing": "DAY_3_BRIEFING",
   "new_rules": [
     "login_profile"
@@ -11,7 +16,7 @@
       "type": "email",
       "expected": "allow",
       "fields": {
-        "employee_id": "BL-1003",
+        "employee_id": "NX-1003",
         "location": "Barranquilla",
         "time": "10:15",
         "sender_name": "Camila Ortega",
@@ -26,7 +31,7 @@
       "type": "email",
       "expected": "block",
       "fields": {
-        "employee_id": "BL-1006",
+        "employee_id": "NX-1006",
         "location": "Barranquilla",
         "time": "11:00",
         "sender_name": "Mateo Charris",
@@ -41,7 +46,7 @@
           "type": "email",
           "expected": "block",
           "fields": {
-            "employee_id": "BL-1006",
+            "employee_id": "NX-1006",
             "location": "Puerto Niebla",
             "time": "11:00",
             "sender_name": "Mateo Charris",
@@ -56,7 +61,7 @@
           "type": "email",
           "expected": "block",
           "fields": {
-            "employee_id": "BL-1006",
+            "employee_id": "NX-1006",
             "location": "Valle Claro",
             "time": "11:00",
             "sender_name": "Mateo Charris",
@@ -77,7 +82,7 @@
         "sender_address": "valentina.rojas@nexus-gerencia.example",
         "subject": "D3_R03_SUBJECT",
         "body": "D3_R03_BODY",
-        "employee_id": "BL-1001",
+        "employee_id": "NX-1001",
         "mail_key": "NX-731",
         "location": "Barranquilla",
         "time": "08:00"
@@ -92,7 +97,7 @@
             "sender_address": "valentina.rojas@nexus-a5g.com",
             "subject": "MAIL_CASE_14_SUBJECT",
             "body": "MAIL_CASE_14_BODY",
-            "employee_id": "BL-1001",
+            "employee_id": "NX-1001",
             "mail_key": "NX-731",
             "location": "Barranquilla",
             "time": "08:00"
@@ -107,7 +112,7 @@
             "sender_address": "valentina.rojas@nexvs-asg.com",
             "subject": "MAIL_CASE_15_SUBJECT",
             "body": "MAIL_CASE_15_BODY",
-            "employee_id": "BL-1001",
+            "employee_id": "NX-1001",
             "mail_key": "NX-731",
             "location": "Barranquilla",
             "time": "08:00"
@@ -120,7 +125,7 @@
       "type": "email",
       "expected": "allow",
       "fields": {
-        "employee_id": "BL-1004",
+        "employee_id": "NX-1004",
         "location": "Barranquilla",
         "time": "23:40",
         "sender_name": "Julián Mercado",
@@ -135,7 +140,7 @@
       "type": "email",
       "expected": "block",
       "fields": {
-        "employee_id": "BL-1002",
+        "employee_id": "NX-1002",
         "sender_name": "Andrés Polo",
         "sender_address": "andres.polo@nexus-asg.com",
         "subject": "MAIL_CASE_5_SUBJECT",
@@ -150,7 +155,7 @@
           "type": "email",
           "expected": "block",
           "fields": {
-            "employee_id": "BL-1002",
+            "employee_id": "NX-1002",
             "sender_name": "Andrés Polo",
             "sender_address": "andres.polo@nexus-asg.com",
             "subject": "MAIL_CASE_16_SUBJECT",
@@ -165,7 +170,7 @@
           "type": "email",
           "expected": "block",
           "fields": {
-            "employee_id": "BL-1002",
+            "employee_id": "NX-1002",
             "sender_name": "Andrés Polo",
             "sender_address": "andres.polo@nexus-asg.com",
             "subject": "MAIL_CASE_17_SUBJECT",
@@ -182,7 +187,7 @@
       "type": "email",
       "expected": "block",
       "fields": {
-        "employee_id": "BL-1008",
+        "employee_id": "NX-1008",
         "location": "Cartagena",
         "time": "21:30",
         "sender_name": "Tomás Ariza",
@@ -197,7 +202,7 @@
           "type": "email",
           "expected": "block",
           "fields": {
-            "employee_id": "BL-1008",
+            "employee_id": "NX-1008",
             "location": "Cartagena",
             "time": "02:15",
             "sender_name": "Tomás Ariza",
@@ -212,7 +217,7 @@
           "type": "email",
           "expected": "block",
           "fields": {
-            "employee_id": "BL-1008",
+            "employee_id": "NX-1008",
             "location": "Cartagena",
             "time": "23:50",
             "sender_name": "Tomás Ariza",
@@ -229,7 +234,7 @@
       "type": "email",
       "expected": "allow",
       "fields": {
-        "employee_id": "BL-1005",
+        "employee_id": "NX-1005",
         "location": "Medellín",
         "time": "09:05",
         "sender_name": "Sara Benítez",
@@ -248,7 +253,7 @@
         "sender_address": "luisa.donado@nexus-asg.com",
         "subject": "D3_R08_SUBJECT",
         "body": "D3_R08_BODY",
-        "employee_id": "BL-1007",
+        "employee_id": "NX-1007",
         "mail_key": "NX-1553",
         "location": "Barranquilla",
         "time": "08:00"
@@ -259,7 +264,7 @@
       "type": "email",
       "expected": "block",
       "fields": {
-        "employee_id": "BL-1001",
+        "employee_id": "NX-1001",
         "location": "Puerto Niebla",
         "time": "03:12",
         "sender_name": "Valentina Rojas",
@@ -274,7 +279,7 @@
           "type": "email",
           "expected": "block",
           "fields": {
-            "employee_id": "BL-1001",
+            "employee_id": "NX-1001",
             "location": "Puerto Niebla",
             "time": "03:12",
             "sender_name": "Valentina Rojas",
@@ -289,7 +294,7 @@
           "type": "email",
           "expected": "block",
           "fields": {
-            "employee_id": "BL-1001",
+            "employee_id": "NX-1001",
             "location": "Valle Claro",
             "time": "03:12",
             "sender_name": "Valentina Rojas",
@@ -306,7 +311,7 @@
       "type": "email",
       "expected": "allow",
       "fields": {
-        "employee_id": "BL-1001",
+        "employee_id": "NX-1001",
         "sender_name": "Valentina Rojas",
         "sender_address": "valentina.rojas@nexus-asg.com",
         "subject": "MAIL_CASE_10_SUBJECT",
@@ -321,7 +326,7 @@
       "type": "email",
       "expected": "block",
       "fields": {
-        "employee_id": "BL-1042",
+        "employee_id": "NX-1042",
         "location": "Barranquilla",
         "time": "10:30",
         "sender_name": "Valentina Rojas",
@@ -336,7 +341,7 @@
           "type": "email",
           "expected": "block",
           "fields": {
-            "employee_id": "BL-1042",
+            "employee_id": "NX-1042",
             "location": "Barranquilla",
             "time": "02:15",
             "sender_name": "Valentina Rojas",
@@ -351,7 +356,7 @@
           "type": "email",
           "expected": "block",
           "fields": {
-            "employee_id": "BL-1042",
+            "employee_id": "NX-1042",
             "location": "Barranquilla",
             "time": "23:50",
             "sender_name": "Valentina Rojas",
@@ -368,7 +373,7 @@
       "type": "email",
       "expected": "block",
       "fields": {
-        "employee_id": "BL-1004",
+        "employee_id": "NX-1004",
         "location": "Barranquilla",
         "time": "14:00",
         "sender_name": "Julián Mercado",
@@ -383,7 +388,7 @@
           "type": "email",
           "expected": "block",
           "fields": {
-            "employee_id": "BL-1004",
+            "employee_id": "NX-1004",
             "location": "Barranquilla",
             "time": "15:30",
             "sender_name": "Julián Mercado",
@@ -398,7 +403,7 @@
           "type": "email",
           "expected": "block",
           "fields": {
-            "employee_id": "BL-1004",
+            "employee_id": "NX-1004",
             "location": "Barranquilla",
             "time": "16:45",
             "sender_name": "Julián Mercado",
@@ -415,7 +420,7 @@
       "type": "email",
       "expected": "allow",
       "fields": {
-        "employee_id": "BL-1002",
+        "employee_id": "NX-1002",
         "location": "Bogotá",
         "time": "07:45",
         "sender_name": "Andrés Polo",

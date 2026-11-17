@@ -8,13 +8,11 @@
   "sections": [
     {
       "title": "REF_SOFTWARE_TITLE",
-      "min_day": 4,
       "source": "approved_software",
       "columns": ["name", "version", "sha256"]
     },
     {
       "title": "REF_ISSUERS_TITLE",
-      "min_day": 5,
       "source": "trusted_issuers"
     }
   ]

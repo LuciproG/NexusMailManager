@@ -70,7 +70,7 @@ func _screenshot(file_name: String) -> void:
 func _click(button: Button) -> void:
 	var point := button.get_global_rect().get_center()
 	if not button.is_visible_in_tree() or not get_viewport().get_visible_rect().has_point(point):
-		_fail("Botón fuera de alcance: " + button.text)
+		_fail("Botón fuera de alcance: '%s' en %s (visible: %s)" % [button.text, button.get_global_rect(), button.is_visible_in_tree()])
 		return
 	for down in [true, false]:
 		var event := InputEventMouseButton.new()
@@ -125,16 +125,31 @@ func _play_shift(strategy: String, screenshot_name: String = "") -> void:
 		_fail("El reglamento no se abrió con el mouse")
 	if session.day_index == 2:
 		await _screenshot("rules")
+	# Con las reglas actuales ningún día necesita la pestaña de referencias.
+	if shift.reference_panel.get_tab_count() != 2 or shift.nav_buttons.size() != 3:
+		_fail("Referencias aparece sin una regla activa que la necesite (día %d)" % (session.day_index + 1))
 	await _click(shift.nav_buttons[2])
+	await _check_directory_beside_mail(shift, "día %d" % (session.day_index + 1))
 	shift.reference_panel.employee_list.select(3)
 	shift.reference_panel.employee_list.item_selected.emit(3)
 	var directory_text := _visible_text(shift.reference_panel)
 	var key: String = GameData.data.employee_list[3].mail_key
 	if directory_text.has(key) != (session.day_index >= 1):
 		_fail("La clave del directorio debe aparecer a partir del día 2")
+	if not directory_text.has(GameData.data.employee_list[3].id) or not GameData.data.employee_list[3].id.begins_with("NX-"):
+		_fail("El directorio debe mostrar el código NX- del empleado")
 	if session.day_index == 2:
 		await _screenshot("directory")
+	await _click(shift.reference_panel.directory_close_button)
+	if shift.directory_open or shift.reference_panel.is_visible_in_tree() or not shift._list_frame.is_visible_in_tree():
+		_fail("Cerrar el directorio debe devolver la lista de mensajes")
+	if shift._selected != session.position or session.history.size() != 0:
+		_fail("Abrir y cerrar el directorio no debe cambiar el correo ni decidir")
+	# La bandeja también cierra el directorio.
+	await _click(shift.nav_buttons[2])
 	await _click(shift.nav_buttons[0])
+	if shift.directory_open:
+		_fail("La bandeja debe cerrar el directorio")
 	await _click(shift.message_buttons[1])
 	if shift.allow_button.is_visible_in_tree():
 		_fail("La vista previa no debe permitir tramitar otra solicitud")
@@ -159,6 +174,16 @@ func _play_shift(strategy: String, screenshot_name: String = "") -> void:
 		if not shift.allow_button.is_visible_in_tree() or not shift.block_button.is_visible_in_tree():
 			_fail("Durante la comparación se debe poder decidir")
 		await _screenshot("compare_%d" % (session.day_index + 1))
+		# El directorio convive con la comparación sin perder los dos correos.
+		var compared := _visible_text(shift.compare_view)
+		await _click(shift.nav_buttons[2])
+		await _check_directory_beside_mail(shift, "comparación día %d" % (session.day_index + 1))
+		if not shift._compare_scroll.is_visible_in_tree() or _visible_text(shift.compare_view) != compared:
+			_fail("Con el directorio abierto debe seguir visible el correo comparado")
+		await _screenshot("compare_directory_%d" % (session.day_index + 1))
+		await _click(shift.reference_panel.directory_close_button)
+		if not shift._comparing or _visible_text(shift.compare_view) != compared or shift._selected != session.position:
+			_fail("Cerrar el directorio debe conservar la comparación")
 		# Ningún correo del día debe cortar datos en la vista de comparación.
 		for request in _day_requests(session.day):
 			shift.compare_view.show_request(request, 1, 1)
@@ -212,15 +237,113 @@ func _play_shift(strategy: String, screenshot_name: String = "") -> void:
 			_fail("El tercer error interrumpió el turno")
 
 
+## Con el directorio abierto el correo en turno sigue legible y decidible:
+## remitente, clave, ubicación, hora, adjuntos y botones dentro de la pantalla
+## y sin quedar debajo del panel lateral.
+func _check_directory_beside_mail(shift: Control, tag: String) -> void:
+	var session: RefCounted = shift.session
+	if not shift.directory_open or not shift.reference_panel.is_visible_in_tree() or not shift.request_view.is_visible_in_tree():
+		_fail(tag + ": el directorio debe abrirse junto al correo")
+		return
+	if shift._selected != session.position:
+		_fail(tag + ": abrir el directorio cambió el correo seleccionado")
+	var shown := _visible_text(shift.request_view)
+	var fields: Dictionary = session.current_request().fields
+	for key in ["sender_address", "mail_key", "location", "time"]:
+		if fields.has(key) and not shown.has(str(fields[key])):
+			_fail(tag + ": con el directorio abierto no se ve '%s'" % key)
+	for document in session.current_request().get("documents", []):
+		for entry in document.fields:
+			if not shown.has(str(entry.value)):
+				_fail(tag + ": con el directorio abierto no se ve el adjunto '%s'" % entry.value)
+	var panel_rect: Rect2 = shift.reference_panel.get_global_rect()
+	var screen_rect: Rect2 = get_viewport().get_visible_rect()
+	if not screen_rect.encloses(panel_rect.grow(-1)):
+		_fail(tag + ": el directorio se sale de la pantalla")
+	for control in [shift._reader_scroll, shift.allow_button, shift.block_button, shift.compare_button, shift.postpone_button]:
+		if control.is_visible_in_tree():
+			var rect: Rect2 = control.get_global_rect()
+			if rect.grow(-1).intersects(panel_rect) or not screen_rect.encloses(rect):
+				_fail(tag + ": el directorio tapa o empuja fuera de pantalla un control del correo")
+	var reader_bar: VScrollBar = shift._reader_scroll.get_v_scroll_bar()
+	if session.day_index >= 3 and not shift._comparing and reader_bar.max_value - reader_bar.page > 1.0:
+		_fail(tag + ": con el directorio abierto el correo obliga a desplazar (%d px)" % int(reader_bar.max_value - reader_bar.page))
+
+
+## La carta más larga posible para un resultado (apertura, frases de contexto
+## y cierre más largos) debe leerse sin desplazar el panel. Al terminar se
+## vuelve a mostrar la carta real.
+func _check_longest_letter(screen: Control, assessment: String) -> void:
+	var config: Dictionary = GameData.data.config
+	var longest := func(keys: Array) -> String:
+		var best := ""
+		for key in keys:
+			var text := Loc.text(key, {"count": 2})
+			if text.length() > best.length():
+				best = text
+		return best
+	var openings: Array = []
+	for pair in config.bell_letters[assessment]:
+		openings.append(pair[1])
+	var context_keys: Array = [config.bell_postponed.many]
+	var closings: Array = []
+	for day in GameData.data.days:
+		closings.append(day.letter_closing[assessment])
+		for event in day.get("events", []):
+			context_keys.append_array([event.letter.ok, event.letter.missed])
+		for request in _day_requests(day):
+			for follow_up in request.get("follow_ups", []):
+				if follow_up.has("letter"):
+					context_keys.append_array([follow_up.letter.ok, follow_up.letter.missed])
+	context_keys.sort_custom(func(a: String, b: String) -> bool: return Loc.text(a).length() > Loc.text(b).length())
+	var context := PackedStringArray()
+	for i in mini(int(config.bell_context_limit), context_keys.size()):
+		context.append(Loc.text(context_keys[i], {"count": 2}))
+	var letter := {"type": "email", "fields": {"subject": "BELL_DISMISSAL_C_SUBJECT", "sender_name": "José Bell", "sender_address": "jose.bell@nexus-asg.com",
+		"body": "\n\n".join([longest.call(openings), " ".join(context), longest.call(closings)])}}
+	screen.request_view.body_font_size = screen.LETTER_BODY_SIZE
+	screen.request_view.show_request(letter, 0, 1)
+	screen.request_view.add_child(UiKit_label(Loc.text("MAIL_SIGNATURE", {"name": "José Bell"})))
+	await _frames(3)
+	var bar: VScrollBar = screen._reader_scroll.get_v_scroll_bar()
+	if bar.max_value - bar.page > 1.0:
+		_fail("La carta más larga de '%s' obliga a desplazar (%d px ocultos)" % [assessment, int(bar.max_value - bar.page)])
+	screen._show_message(-1)
+	await _frames(2)
+
+
+func UiKit_label(text: String) -> Label:
+	return preload("res://scripts/ui/ui_kit.gd").label(text, 25, "ink", true)
+
+
+## La carta se compone de una apertura base, el contexto del turno y el
+## cierre del día; aquí se comprueba que lo mostrado sea lo guardado al cierre.
 func _check_letter(expected: String) -> void:
 	var screen: Control = _main.current_screen
 	var visible_text := _visible_text(screen)
-	var matches_letter := false
-	for pair in GameData.data.config.bell_letters[expected]:
-		if visible_text.has(Loc.text(pair[0])) and visible_text.has(Loc.text(pair[1])):
-			matches_letter = true
-	if not matches_letter or not visible_text.has("jose.bell@nexus-asg.com"):
+	var letter: Dictionary = screen.summary.letter
+	var matches_letter: bool = letter.assessment == expected and GameData.data.config.bell_letters[expected].any(
+		func(pair: Array) -> bool: return pair[0] == letter.subject and pair[1] == letter.opening)
+	var body := ""
+	for text in visible_text:
+		if text.begins_with(Loc.text(letter.opening)):
+			body = text
+	if not matches_letter or not visible_text.has(Loc.text(letter.subject)) or body.is_empty() or not body.ends_with(Loc.text(letter.closing)) or not visible_text.has("jose.bell@nexus-asg.com"):
 		_fail("No se leyó la carta correspondiente al desempeño: " + expected)
+		return
+	for line in letter.context:
+		if not body.contains(Loc.text(line.key, line.args)):
+			_fail("La carta no incluye el contexto guardado: " + line.key)
+	await _check_longest_letter(screen, expected)
+	# Releer la carta desde la lista no cambia su contenido. Como haría un
+	# jugador, se desplaza la lista hasta la fila antes de pulsarla.
+	for row in [screen.message_buttons[min(1, screen.message_buttons.size() - 1)], screen.message_buttons[0]]:
+		await _frames(3)
+		screen._list_scroll.ensure_control_visible(row)
+		await _frames(2)
+		await _click(row)
+	if not _visible_text(screen).has(body):
+		_fail("Releer la carta cambió su contenido")
 
 
 func _run() -> void:
@@ -251,7 +374,7 @@ func _run() -> void:
 		await _frames()
 		if not _expect_screen("summary"):
 			break
-		_check_letter("recognition")
+		await _check_letter("recognition")
 		await _screenshot("summary_%d" % (day_index + 1))
 		var summary: Dictionary = _main.current_screen.summary
 		if summary["correct"] != summary["total"] or summary["reason"] != "completed":
@@ -275,7 +398,7 @@ func _run() -> void:
 		await _play_shift("mixed")
 		await _frames()
 		if _expect_screen("summary"):
-			_check_letter("dismissal")
+			await _check_letter("dismissal")
 			if _main.current_screen.next_button != null or not _main.current_screen.summary["game_over"]:
 				_fail("El despido debe impedir el avance")
 			else:
@@ -305,7 +428,7 @@ func _run() -> void:
 				correct = shift.session.evaluate(shift.session.current_request()).should_allow
 				await _click(shift.allow_button if correct else shift.block_button)
 			if _expect_screen("summary"):
-				_check_letter("warning")
+				await _check_letter("warning")
 				await _screenshot("warning")
 				await _click(_main.current_screen.menu_button)
 				await _frames()

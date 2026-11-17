@@ -1,7 +1,7 @@
 {
   "employees": [
     {
-      "id": "BL-1001",
+      "id": "NX-1001",
       "name": "Valentina Rojas",
       "role": "ROLE_GENERAL_MANAGER",
       "department": "DEPT_MANAGEMENT",
@@ -15,7 +15,7 @@
       "mail_key": "NX-731"
     },
     {
-      "id": "BL-1002",
+      "id": "NX-1002",
       "name": "Andrés Polo",
       "role": "ROLE_CTO",
       "department": "DEPT_IT",
@@ -30,7 +30,7 @@
       "mail_key": "NX-868"
     },
     {
-      "id": "BL-1003",
+      "id": "NX-1003",
       "name": "Camila Ortega",
       "role": "ROLE_ACCOUNTANT",
       "department": "DEPT_FINANCE",
@@ -44,7 +44,7 @@
       "mail_key": "NX-1005"
     },
     {
-      "id": "BL-1004",
+      "id": "NX-1004",
       "name": "Julián Mercado",
       "role": "ROLE_SUPPORT",
       "department": "DEPT_IT",
@@ -58,7 +58,7 @@
       "mail_key": "NX-1142"
     },
     {
-      "id": "BL-1005",
+      "id": "NX-1005",
       "name": "Sara Benítez",
       "role": "ROLE_SALES",
       "department": "DEPT_SALES",
@@ -73,7 +73,7 @@
       "mail_key": "NX-1279"
     },
     {
-      "id": "BL-1006",
+      "id": "NX-1006",
       "name": "Mateo Charris",
       "role": "ROLE_DEVELOPER",
       "department": "DEPT_IT",
@@ -87,7 +87,7 @@
       "mail_key": "NX-1416"
     },
     {
-      "id": "BL-1007",
+      "id": "NX-1007",
       "name": "Luisa Donado",
       "role": "ROLE_HR",
       "department": "DEPT_HR",
@@ -101,7 +101,7 @@
       "mail_key": "NX-1553"
     },
     {
-      "id": "BL-1008",
+      "id": "NX-1008",
       "name": "Tomás Ariza",
       "role": "ROLE_LOGISTICS",
       "department": "DEPT_OPERATIONS",
@@ -115,7 +115,7 @@
       "mail_key": "NX-1690"
     },
     {
-      "id": "BL-1009",
+      "id": "NX-1009",
       "name": "Daniela Insignares",
       "role": "ROLE_DESIGNER",
       "department": "DEPT_MARKETING",
@@ -129,7 +129,7 @@
       "mail_key": "NX-1827"
     },
     {
-      "id": "BL-1010",
+      "id": "NX-1010",
       "name": "Ricardo Vives",
       "role": "ROLE_AUDITOR",
       "department": "DEPT_FINANCE",

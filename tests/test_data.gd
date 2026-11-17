@@ -149,6 +149,53 @@ func _collect(request: Dictionary, requests: Array) -> void:
 		_collect(follow_up.get("request", {}), requests)
 
 
+## Referencias: cada regla declara qué listas necesita y la pestaña solo
+## aparece si alguna regla activa las pide.
+func test_references_follow_active_rules() -> void:
+	var sources := {}
+	for section in data["references"].get("sections", []):
+		check(not section.has("min_day"), "La sección '%s' no depende del número de día" % section.get("title", ""))
+		sources[section.get("source", "")] = true
+	for rule in data["rule_list"]:
+		for source in rule.get("references", []):
+			check(sources.has(source) and data["references"].has(source), "La lista '%s' de la regla '%s' existe" % [source, rule["id"]])
+	for index in data["days"].size():
+		var needed: Array = GameSession.needed_reference_sources(GameSession.collect_active_rules(data, index))
+		check(needed.is_empty(), "Día %d: las reglas actuales no necesitan referencias" % (index + 1))
+	check(GameSession.needed_reference_sources([data["rules"]["file_extension"]]).is_empty(), "Las extensiones de adjuntos no activan hashes ni certificados")
+	var with_hash: Array = GameSession.needed_reference_sources([data["rules"]["file_extension"], data["rules"]["file_hash"]])
+	check_equal(with_hash, ["approved_software"], "La regla opcional de hashes pide solo el software aprobado")
+	var with_both: Array = GameSession.needed_reference_sources([data["rules"]["certificate"], data["rules"]["file_hash"], data["rules"]["certificate"]])
+	check_equal(with_both.size(), 2, "Hashes y certificados piden sus dos listas sin repetir")
+
+
+## Códigos de empleado NX-: el directorio y todas las solicitudes usan el
+## nuevo prefijo; los códigos inexistentes a propósito siguen sin existir.
+func test_employee_codes_use_nx_prefix() -> void:
+	var intentional_unknown := ["NX-1042", "NX-1099"]
+	var numbers := {}
+	for employee in data["employee_list"]:
+		var code: String = employee["id"]
+		check(code.begins_with("NX-") and code.trim_prefix("NX-").is_valid_int(), "Código de empleado con prefijo NX-: '%s'" % code)
+		check(code != employee.get("mail_key", ""), "El código de '%s' no coincide con su clave de correo" % code)
+		numbers[code.trim_prefix("NX-")] = true
+	check_equal(numbers.size(), data["employee_list"].size(), "Los números de empleado no se repiten")
+	check(data["employees"].has(data["company"]["supervisor_id"]), "El supervisor existe en el directorio")
+	var all_text := ""
+	for index in data["days"].size():
+		all_text += JSON.stringify(data["days"][index])
+		for request in _all_requests(data["days"][index]):
+			var code := str(request.get("fields", {}).get("employee_id", ""))
+			if code.is_empty():
+				continue
+			check(code.begins_with("NX-"), "La solicitud '%s' usa un código NX-" % request["id"])
+			check(data["employees"].has(code) or intentional_unknown.has(code), "La solicitud '%s' apunta a un empleado conocido o a un código falso intencional" % request["id"])
+	all_text += JSON.stringify(data["employee_list"]) + JSON.stringify(data["company"])
+	check(not all_text.contains("\"BL-"), "No quedan códigos BL- en los datos activos")
+	for code in intentional_unknown:
+		check(not data["employees"].has(code), "'%s' sigue siendo un empleado inexistente" % code)
+
+
 func test_events_are_well_formed() -> void:
 	for index in data["days"].size():
 		var day: Dictionary = data["days"][index]

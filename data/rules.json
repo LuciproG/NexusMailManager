@@ -70,7 +70,10 @@
       ],
       "severity": "grave",
       "title": "RULE_FILE_HASH_TITLE",
-      "text": "RULE_FILE_HASH_TEXT"
+      "text": "RULE_FILE_HASH_TEXT",
+      "references": [
+        "approved_software"
+      ]
     },
     {
       "id": "certificate",
@@ -80,7 +83,10 @@
       ],
       "severity": "minor",
       "title": "RULE_CERTIFICATE_TITLE",
-      "text": "RULE_CERTIFICATE_TEXT"
+      "text": "RULE_CERTIFICATE_TEXT",
+      "references": [
+        "trusted_issuers"
+      ]
     },
     {
       "id": "two_factor",

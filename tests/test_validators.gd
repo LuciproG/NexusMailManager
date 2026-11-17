@@ -10,7 +10,7 @@ func _email(address: String) -> Dictionary:
 
 
 func _password(password: String) -> Dictionary:
-	return {"type": "password_change", "fields": {"employee_id": "BL-1003", "new_password": password}}
+	return {"type": "password_change", "fields": {"employee_id": "NX-1003", "new_password": password}}
 
 
 func _login(employee_id: String, location: String, time: String) -> Dictionary:
@@ -70,7 +70,7 @@ func test_sender_domain_malformed() -> void:
 func test_sender_domain_applies_only_to_email() -> void:
 	var validator := validator_for("sender_domain")
 	check(validator.applies_to(_email("a@b")), "Se aplica a correos")
-	check(not validator.applies_to(_login("BL-1003", "Barranquilla", "10:00")), "No se aplica a inicios de sesión")
+	check(not validator.applies_to(_login("NX-1003", "Barranquilla", "10:00")), "No se aplica a inicios de sesión")
 
 
 # --- Regla 2: política de contraseñas ---
@@ -106,22 +106,22 @@ func test_password_analysis() -> void:
 # --- Regla 3: perfil de inicio de sesión ---
 
 func test_login_profile_valid() -> void:
-	expect_pass("login_profile", _login("BL-1003", "Barranquilla", "10:15"), "Ubicación y hora correctas")
-	expect_pass("login_profile", _login("BL-1003", "Barranquilla", "08:00"), "Inicio exacto del horario")
-	expect_pass("login_profile", _login("BL-1003", "Barranquilla", "17:00"), "Fin exacto del horario")
-	expect_pass("login_profile", _login("BL-1002", "Bogotá", "07:45"), "Segunda ubicación autorizada")
-	expect_pass("login_profile", _login("BL-1004", "Barranquilla", "23:40"), "Turno nocturno antes de medianoche")
-	expect_pass("login_profile", _login("BL-1004", "Barranquilla", "02:30"), "Turno nocturno después de medianoche")
+	expect_pass("login_profile", _login("NX-1003", "Barranquilla", "10:15"), "Ubicación y hora correctas")
+	expect_pass("login_profile", _login("NX-1003", "Barranquilla", "08:00"), "Inicio exacto del horario")
+	expect_pass("login_profile", _login("NX-1003", "Barranquilla", "17:00"), "Fin exacto del horario")
+	expect_pass("login_profile", _login("NX-1002", "Bogotá", "07:45"), "Segunda ubicación autorizada")
+	expect_pass("login_profile", _login("NX-1004", "Barranquilla", "23:40"), "Turno nocturno antes de medianoche")
+	expect_pass("login_profile", _login("NX-1004", "Barranquilla", "02:30"), "Turno nocturno después de medianoche")
 
 
 func test_login_profile_invalid() -> void:
-	expect_fail("login_profile", _login("BL-1006", "Barranquilla", "11:00"), "REASON_LOGIN_LOCATION", "Ciudad no autorizada")
-	expect_fail("login_profile", _login("BL-1001", "Puerto Niebla", "03:12"), "REASON_LOGIN_LOCATION", "Ciudad desconocida")
-	expect_fail("login_profile", _login("BL-1008", "Cartagena", "21:30"), "REASON_LOGIN_TIME", "Fuera de horario")
-	expect_fail("login_profile", _login("BL-1003", "Barranquilla", "17:01"), "REASON_LOGIN_TIME", "Un minuto tarde")
-	expect_fail("login_profile", _login("BL-1004", "Barranquilla", "14:00"), "REASON_LOGIN_TIME", "Turno nocturno a media tarde")
-	expect_fail("login_profile", _login("BL-1042", "Barranquilla", "10:30"), "REASON_UNKNOWN_EMPLOYEE", "Empleado inexistente")
-	expect_fail("login_profile", _login("BL-1003", "Barranquilla", "25:99"), "REASON_LOGIN_TIME_INVALID", "Hora imposible")
+	expect_fail("login_profile", _login("NX-1006", "Barranquilla", "11:00"), "REASON_LOGIN_LOCATION", "Ciudad no autorizada")
+	expect_fail("login_profile", _login("NX-1001", "Puerto Niebla", "03:12"), "REASON_LOGIN_LOCATION", "Ciudad desconocida")
+	expect_fail("login_profile", _login("NX-1008", "Cartagena", "21:30"), "REASON_LOGIN_TIME", "Fuera de horario")
+	expect_fail("login_profile", _login("NX-1003", "Barranquilla", "17:01"), "REASON_LOGIN_TIME", "Un minuto tarde")
+	expect_fail("login_profile", _login("NX-1004", "Barranquilla", "14:00"), "REASON_LOGIN_TIME", "Turno nocturno a media tarde")
+	expect_fail("login_profile", _login("NX-1042", "Barranquilla", "10:30"), "REASON_UNKNOWN_EMPLOYEE", "Empleado inexistente")
+	expect_fail("login_profile", _login("NX-1003", "Barranquilla", "25:99"), "REASON_LOGIN_TIME_INVALID", "Hora imposible")
 
 
 func test_time_tools() -> void:
@@ -192,7 +192,7 @@ func test_callback_invalid() -> void:
 
 
 func test_mail_key_matches_sender_directory() -> void:
-	var employee: Dictionary = data.employees["BL-1003"]
+	var employee: Dictionary = data.employees["NX-1003"]
 	var mail := {"type": "email", "fields": {"employee_id": employee.id,
 		"sender_address": employee.email, "mail_key": employee.mail_key}}
 	expect_pass("mail_key", mail, "Clave de la ficha del remitente")
@@ -200,10 +200,10 @@ func test_mail_key_matches_sender_directory() -> void:
 	expect_fail("mail_key", mail, "REASON_MAIL_KEY", "No acepta clave vacía")
 	mail.fields.mail_key = employee.mail_key.to_lower()
 	expect_fail("mail_key", mail, "REASON_MAIL_KEY", "Distingue mayúsculas")
-	mail.fields.mail_key = data.employees["BL-1002"].mail_key
+	mail.fields.mail_key = data.employees["NX-1002"].mail_key
 	expect_fail("mail_key", mail, "REASON_MAIL_KEY", "No acepta la clave de otro empleado")
 	mail.fields.mail_key = employee.mail_key
-	mail.fields.sender_address = data.employees["BL-1002"].email
+	mail.fields.sender_address = data.employees["NX-1002"].email
 	expect_fail("mail_key", mail, "REASON_MAIL_IDENTITY", "El código no puede pertenecer a otro remitente")
 	mail.fields.employee_id = "desconocido"
 	expect_fail("mail_key", mail, "REASON_UNKNOWN_EMPLOYEE", "Empleado inexistente")

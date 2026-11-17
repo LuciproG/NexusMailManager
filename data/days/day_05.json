@@ -1,6 +1,11 @@
 {
   "id": 5,
   "title": "DAY_5_TITLE",
+  "letter_closing": {
+    "recognition": "BELL_CLOSING_D5_RECOGNITION",
+    "warning": "BELL_CLOSING_D5_WARNING",
+    "dismissal": "BELL_CLOSING_D5_DISMISSAL"
+  },
   "briefing": "DAY_5_BRIEFING",
   "new_rules": [],
   "shuffle": true,
@@ -24,7 +29,7 @@
       "fields": {
         "sender_name": "Camila Ortega",
         "sender_address": "camila.ortega@nexus-asg.com",
-        "employee_id": "BL-1003",
+        "employee_id": "NX-1003",
         "mail_key": "NX-1005",
         "location": "Barranquilla",
         "time": "09:30",
@@ -52,7 +57,7 @@
       "fields": {
         "sender_name": "Sara Benítez",
         "sender_address": "sara.benitez@nexus-asg.com",
-        "employee_id": "BL-1005",
+        "employee_id": "NX-1005",
         "mail_key": "NX-1279",
         "location": "Medellín",
         "time": "20:15",
@@ -80,7 +85,7 @@
       "fields": {
         "sender_name": "Julián Mercado",
         "sender_address": "julian.mercado@nexus-asg.com",
-        "employee_id": "BL-1004",
+        "employee_id": "NX-1004",
         "mail_key": "NX-1142",
         "location": "Barranquilla",
         "time": "05:40",
@@ -95,7 +100,7 @@
       "fields": {
         "sender_name": "Tomás Ariza",
         "sender_address": "tomas.ariza@nexus-asg.com",
-        "employee_id": "BL-1008",
+        "employee_id": "NX-1008",
         "mail_key": "NX-1609",
         "location": "Cartagena",
         "time": "08:00",
@@ -123,7 +128,7 @@
       "fields": {
         "sender_name": "Andrés Polo",
         "sender_address": "andres.polo@nexus-asg.com",
-        "employee_id": "BL-1002",
+        "employee_id": "NX-1002",
         "mail_key": "NX-868",
         "location": "Bogotá",
         "time": "16:45",
@@ -151,7 +156,7 @@
       "fields": {
         "sender_name": "Mateo Charris",
         "sender_address": "mateo.charris@nexus-asg.com",
-        "employee_id": "BL-1006",
+        "employee_id": "NX-1006",
         "mail_key": "NX-1416",
         "location": "Barranquilla",
         "time": "11:00",
@@ -179,7 +184,7 @@
       "fields": {
         "sender_name": "Luisa Donado",
         "sender_address": "luisa.donado@nexus-asg.com",
-        "employee_id": "BL-1007",
+        "employee_id": "NX-1007",
         "mail_key": "NX-1553",
         "location": "Barranquilla",
         "time": "09:00",
@@ -207,7 +212,7 @@
       "fields": {
         "sender_name": "Ricardo Vives",
         "sender_address": "ricardo.vives@nexus-asg.com",
-        "employee_id": "BL-1010",
+        "employee_id": "NX-1010",
         "mail_key": "NX-1964",
         "location": "Santa Marta",
         "time": "08:00",
@@ -235,7 +240,7 @@
       "fields": {
         "sender_name": "Daniela Insignares",
         "sender_address": "daniela.insignares@nexus-asq.com",
-        "employee_id": "BL-1009",
+        "employee_id": "NX-1009",
         "mail_key": "NX-1827",
         "location": "Barranquilla",
         "time": "11:30",
@@ -263,7 +268,7 @@
       "fields": {
         "sender_name": "Daniela Insignares",
         "sender_address": "daniela.insignares@nexus-asg.com",
-        "employee_id": "BL-1009",
+        "employee_id": "NX-1009",
         "mail_key": "NX-1827",
         "location": "Barranquilla",
         "time": "17:59",
@@ -302,7 +307,7 @@
       "fields": {
         "sender_name": "Valentina Rojas",
         "sender_address": "valentina.rojas@nexus-asg.com",
-        "employee_id": "BL-1010",
+        "employee_id": "NX-1010",
         "mail_key": "NX-1964",
         "location": "Barranquilla",
         "time": "10:00",
@@ -330,7 +335,7 @@
       "fields": {
         "sender_name": "Luisa Donado",
         "sender_address": "luisa.donado@nexus-asg.com",
-        "employee_id": "BL-1007",
+        "employee_id": "NX-1007",
         "mail_key": "NX-1553",
         "location": "Barranquilla",
         "time": "08:00",
@@ -345,7 +350,7 @@
       "fields": {
         "sender_name": "Camila Ortega",
         "sender_address": "camila.ortega@nexus-asg.com",
-        "employee_id": "BL-1003",
+        "employee_id": "NX-1003",
         "mail_key": "NX-1005",
         "location": "Barranquilla",
         "time": "07:59",
@@ -373,7 +378,7 @@
       "fields": {
         "sender_name": "Tomás Ariza",
         "sender_address": "tomas.ariza@nexus-asg.com",
-        "employee_id": "BL-1008",
+        "employee_id": "NX-1008",
         "mail_key": "NX-1690",
         "location": "Cartagena",
         "time": "13:55",
@@ -398,6 +403,10 @@
   "events": [
     {
       "id": "d5_e1",
+      "letter": {
+        "ok": "BELL_EVENT_BURST_OK",
+        "missed": "BELL_EVENT_BURST_MISSED"
+      },
       "placement": "burst",
       "notice": "EVENT_BURST_NOTICE",
       "requests": [
@@ -408,7 +417,7 @@
           "fields": {
             "sender_name": "Camila Ortega",
             "sender_address": "camila.ortega@nexus-asg.com",
-            "employee_id": "BL-1003",
+            "employee_id": "NX-1003",
             "mail_key": "NX-1005",
             "location": "Barranquilla",
             "time": "09:30",
@@ -423,7 +432,7 @@
           "fields": {
             "sender_name": "Luisa Donado",
             "sender_address": "luisa.donado@nexus-asg.com",
-            "employee_id": "BL-1007",
+            "employee_id": "NX-1007",
             "mail_key": "NX-1553",
             "location": "Barranquilla",
             "time": "10:10",
@@ -438,7 +447,7 @@
           "fields": {
             "sender_name": "Daniela Insignares",
             "sender_address": "daniela.insignares@nexus-asg.com",
-            "employee_id": "BL-1009",
+            "employee_id": "NX-1009",
             "mail_key": "NX-1872",
             "location": "Barranquilla",
             "time": "11:30",
@@ -453,7 +462,7 @@
           "fields": {
             "sender_name": "Ricardo Vives",
             "sender_address": "ricardo.vives@nexus-asg.com",
-            "employee_id": "BL-1010",
+            "employee_id": "NX-1010",
             "mail_key": "NX-1964",
             "location": "Barranquilla",
             "time": "10:00",
@@ -468,7 +477,7 @@
           "fields": {
             "sender_name": "Sara Benítez",
             "sender_address": "sara.benitez@nexus-asg.corn",
-            "employee_id": "BL-1005",
+            "employee_id": "NX-1005",
             "mail_key": "NX-1279",
             "location": "Medellín",
             "time": "10:30",
@@ -480,6 +489,10 @@
     },
     {
       "id": "d5_e2",
+      "letter": {
+        "ok": "BELL_EVENT_PRESSURE_OK",
+        "missed": "BELL_EVENT_PRESSURE_MISSED"
+      },
       "placement": "spread",
       "requests": [
         {
@@ -504,7 +517,7 @@
           "fields": {
             "sender_name": "Valentina Rojas",
             "sender_address": "valentina.rojas@nexus-asg.com",
-            "employee_id": "BL-1001",
+            "employee_id": "NX-1001",
             "mail_key": "NX-731",
             "location": "Barranquilla",
             "time": "10:00",
@@ -557,6 +570,10 @@
     },
     {
       "id": "d5_e3",
+      "letter": {
+        "ok": "BELL_EVENT_KNOWN_SENDER_OK",
+        "missed": "BELL_EVENT_KNOWN_SENDER_MISSED"
+      },
       "placement": "spread",
       "requests": [
         {
@@ -566,7 +583,7 @@
           "fields": {
             "sender_name": "Camila Ortega",
             "sender_address": "camila.ortega@nexus-asg.com",
-            "employee_id": "BL-1003",
+            "employee_id": "NX-1003",
             "mail_key": "NX-1050",
             "location": "Barranquilla",
             "time": "14:20",
@@ -594,7 +611,7 @@
           "fields": {
             "sender_name": "Julián Mercado",
             "sender_address": "julian.mercado@nexus-asg.com",
-            "employee_id": "BL-1004",
+            "employee_id": "NX-1004",
             "mail_key": "NX-1142",
             "location": "Barranquilla",
             "time": "06:10",
@@ -609,7 +626,7 @@
           "fields": {
             "sender_name": "Andrés Polo",
             "sender_address": "andres.polo@nexus-asg.com",
-            "employee_id": "BL-1002",
+            "employee_id": "NX-1002",
             "mail_key": "NX-868",
             "location": "Barranquilla",
             "time": "07:00",

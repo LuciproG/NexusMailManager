@@ -8,6 +8,10 @@ signal menu_requested
 const UiKit := preload("res://scripts/ui/ui_kit.gd")
 const RequestView := preload("res://scripts/ui/request_view.gd")
 const ReferencePanel := preload("res://scripts/ui/reference_panel.gd")
+## Proporción del ancho que ocupa el directorio junto al panel de lectura.
+const DIRECTORY_RATIO := 0.55
+## Tamaño del cuerpo de la carta de José Bell, para que quepa sin desplazar.
+const LETTER_BODY_SIZE := 25
 
 var screen_id := "shift"
 var session: RefCounted
@@ -26,7 +30,10 @@ var reference_panel: TabContainer
 var nav_buttons: Array[Button] = []
 var message_buttons: Array[Button] = []
 
+var directory_open := false
+
 var _mail_columns: HBoxContainer
+var _list_frame: PanelContainer
 var _list: VBoxContainer
 var _list_scroll: ScrollContainer
 var _reader_scroll: ScrollContainer
@@ -84,11 +91,11 @@ func _ready() -> void:
 	_mail_columns = UiKit.hbox(0)
 	_mail_columns.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	workspace.add_child(_mail_columns)
-	var list_frame := UiKit.panel("panel", "border", 16)
-	list_frame.custom_minimum_size.x = 440
-	_mail_columns.add_child(list_frame)
+	_list_frame = UiKit.panel("panel", "border", 16)
+	_list_frame.custom_minimum_size.x = 440
+	_mail_columns.add_child(_list_frame)
 	var list_box := UiKit.vbox(14)
-	list_frame.add_child(list_box)
+	_list_frame.add_child(list_box)
 	list_box.add_child(UiKit.label(Loc.text("MAIL_DAY_FOLDER", {"day": int(session.day.id)}), 26, "accent"))
 	_list = UiKit.vbox(6)
 	_list_scroll = UiKit.scroll(_list)
@@ -132,6 +139,7 @@ func _ready() -> void:
 	resume_button.pressed.connect(_open_current)
 	_actions.add_child(resume_button)
 	reference_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	reference_panel.directory_close_button.pressed.connect(close_directory)
 	workspace.add_child(reference_panel)
 	_open_folder(0)
 	session.request_changed.connect(_on_request_changed)
@@ -151,13 +159,37 @@ func _add_nav(nav: VBoxContainer, caption: String, icon_name: String) -> void:
 	nav.add_child(button)
 
 
+## 0 es la bandeja; los demás índices son pestañas del material de consulta.
+## El directorio no reemplaza la bandeja: se abre como panel lateral en el
+## lugar de la lista de mensajes, con el correo (o los dos comparados) a la
+## vista. Pulsar de nuevo el directorio, la bandeja o "Cerrar" lo cierra sin
+## tocar el correo seleccionado ni la cola.
 func _open_folder(index: int) -> void:
-	_mail_columns.visible = index == 0
-	reference_panel.visible = index > 0
-	if index > 0:
+	var directory_nav := ReferencePanel.TAB_DIRECTORY_INDEX + 1
+	if index == directory_nav:
+		directory_open = not (directory_open and _mail_columns.visible)
+	else:
+		directory_open = false
+	var full_reference := index > 0 and index != directory_nav
+	_mail_columns.visible = not full_reference
+	_list_frame.visible = not directory_open
+	reference_panel.visible = full_reference or directory_open
+	reference_panel.directory_close_button.visible = directory_open
+	# Junto al correo, el directorio comparte el ancho con el panel de lectura
+	# (proporción DIRECTORY_RATIO) sin quitarle el mínimo que necesitan sus botones.
+	reference_panel.size_flags_stretch_ratio = DIRECTORY_RATIO if directory_open else 1.0
+	if directory_open:
+		reference_panel.current_tab = ReferencePanel.TAB_DIRECTORY_INDEX
+	elif full_reference:
 		reference_panel.current_tab = index - 1
 	for i in nav_buttons.size():
-		nav_buttons[i].add_theme_stylebox_override("normal", Art.box("panel_alt" if i == index else "document", "accent" if i == index else "border", 2, 12))
+		var active := i == index if not directory_open else (i == 0 or i == directory_nav)
+		nav_buttons[i].add_theme_stylebox_override("normal", Art.box("panel_alt" if active else "document", "accent" if active else "border", 2, 12))
+
+
+func close_directory() -> void:
+	if directory_open:
+		_open_folder(ReferencePanel.TAB_DIRECTORY_INDEX + 1)
 
 
 func _refresh_shift_state() -> void:
@@ -211,7 +243,9 @@ func _open_current() -> void:
 	_set_comparing(false)
 	_refresh_list()
 	_show_message(-1 if session.ended else session.position)
-	_open_folder(0)
+	# Si el directorio estaba abierto junto al correo, sigue abierto.
+	if not directory_open:
+		_open_folder(0)
 	_reveal_current()
 
 
@@ -231,9 +265,18 @@ func _reveal_current() -> void:
 func _on_finished(result: Dictionary) -> void:
 	summary = result
 	screen_id = "summary"
-	var keys: Array = session.config.bell_letters[result.assessment].pick_random()
+	# La carta ya viene elegida en el resumen: releerla siempre muestra lo mismo.
+	var letter: Dictionary = result.letter
+	var paragraphs := PackedStringArray([Loc.text(letter.opening)])
+	var context_lines := PackedStringArray()
+	for line in letter.context:
+		context_lines.append(Loc.text(line.key, line.args))
+	if not context_lines.is_empty():
+		paragraphs.append(" ".join(context_lines))
+	if not str(letter.closing).is_empty():
+		paragraphs.append(Loc.text(letter.closing))
 	var boss: Dictionary = GameData.data.employees[GameData.data.company.supervisor_id]
-	_bell = {"type": "email", "fields": {"subject": keys[0], "body": keys[1],
+	_bell = {"type": "email", "fields": {"subject": letter.subject, "body": "\n\n".join(paragraphs),
 		"sender_name": boss.name, "sender_address": boss.email}}
 	_refresh_shift_state()
 	_open_current()
@@ -248,6 +291,7 @@ func _show_message(index: int) -> void:
 	_selected = index
 	_reader_scroll.scroll_vertical = 0
 	var request: Dictionary = _bell if index == -1 else session.queue[index]
+	request_view.body_font_size = LETTER_BODY_SIZE if index == -1 else 0
 	request_view.show_request(request, index + 1, session.queue.size())
 	if index == -1:
 		request_view.add_child(UiKit.label(Loc.text("MAIL_SIGNATURE", {"name": request.fields.sender_name}), 25, "ink", true))

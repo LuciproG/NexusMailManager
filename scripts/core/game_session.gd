@@ -33,6 +33,10 @@ var dismissed := false
 var decided := 0
 var postpones_used := 0
 var active_events: Array = []
+## Eventos y seguimientos que de verdad llegaron a la bandeja, en orden de
+## llegada: {"id", "letter": {"ok", "missed"}, "requests": [ids]}. La carta de
+## cierre solo menciona lo que figura aquí.
+var letter_context: Array = []
 var history: Array = []
 var summary: Dictionary = {}
 
@@ -70,20 +74,43 @@ func _schedule_events() -> void:
 		var event: Dictionary = events[index]
 		var requests: Array = event.get("requests", [])
 		var notice := str(event.get("notice", ""))
+		var tag := {"group": str(event.get("id", "")), "letter": event.get("letter", {})}
 		if event.get("placement", "burst") == "burst":
 			var moment := randi_range(mini(2, horizon), maxi(horizon - 2, mini(2, horizon)))
 			for request in requests:
-				_add_arrival(moment, request, notice)
+				_add_arrival(moment, request, notice, tag)
 		else:
 			var moment := randi_range(1, maxi(1, horizon - 3 * requests.size()))
 			for request in requests:
-				_add_arrival(moment, request, notice)
+				_add_arrival(moment, request, notice, tag)
 				moment += randi_range(2, 3)
 		active_events.append(str(event.get("id", "")))
 
 
-func _add_arrival(moment: int, request: Dictionary, notice: String) -> void:
-	_arrivals.append({"at": moment, "request": request.duplicate(true), "notice": notice})
+## "tag" agrupa el correo para la carta de cierre: {"group", "letter", "origin"}.
+func _add_arrival(moment: int, request: Dictionary, notice: String, tag: Dictionary = {}) -> void:
+	_arrivals.append({"at": moment, "request": request.duplicate(true), "notice": notice, "tag": tag})
+
+
+## Anota un correo recién entregado en el contexto de la carta. Los
+## seguimientos con la misma carta (varios reclamos, una cadena de reintentos)
+## comparten grupo e incluyen el correo que los originó.
+func _note_arrival(arrival: Dictionary) -> void:
+	var tag: Dictionary = arrival.get("tag", {})
+	var letter: Dictionary = tag.get("letter", {})
+	if letter.is_empty():
+		return
+	var group_id := str(tag.get("group", ""))
+	var group: Dictionary = {}
+	for entry in letter_context:
+		if entry["id"] == group_id:
+			group = entry
+	if group.is_empty():
+		group = {"id": group_id, "letter": letter, "requests": []}
+		letter_context.append(group)
+	for request_id in [str(tag.get("origin", "")), str(arrival["request"].get("id", ""))]:
+		if not request_id.is_empty() and not group["requests"].has(request_id):
+			group["requests"].append(request_id)
 
 
 ## Entrega a la bandeja los correos cuya hora de llegada ya pasó. Los recién
@@ -106,6 +133,7 @@ func _deliver_arrivals() -> void:
 	for arrival in _arrivals:
 		if int(arrival["at"]) <= threshold:
 			queue.insert(insert_at + delivered, arrival["request"])
+			_note_arrival(arrival)
 			delivered += 1
 			if notice.is_empty():
 				notice = str(arrival["notice"])
@@ -118,13 +146,15 @@ func _deliver_arrivals() -> void:
 
 
 ## Correos de seguimiento: {"when": "blocked"|"allowed"|"any", "delay": n,
-## "request": {...}}. Llegan n decisiones después, según lo que hizo el
-## jugador, sin importar si acertó (reclamos, reintentos, respuestas).
+## "request": {...}, "letter": {"ok", "missed"}}. Llegan n decisiones después,
+## según lo que hizo el jugador, sin importar si acertó (reclamos, reintentos).
 func _schedule_follow_ups(request: Dictionary, allowed: bool) -> void:
 	for follow_up in request.get("follow_ups", []):
 		var when := str(follow_up.get("when", "any"))
 		if when == "any" or (when == "allowed") == allowed:
-			_add_arrival(decided + maxi(int(follow_up.get("delay", 2)), 1), follow_up.get("request", {}), str(follow_up.get("notice", "")))
+			var letter: Dictionary = follow_up.get("letter", {})
+			var tag := {"group": str(letter.get("ok", "")), "letter": letter, "origin": str(request.get("id", ""))}
+			_add_arrival(decided + maxi(int(follow_up.get("delay", 2)), 1), follow_up.get("request", {}), str(follow_up.get("notice", "")), tag)
 
 
 func postpone_limit() -> int:
@@ -209,6 +239,18 @@ static func collect_active_rules(game_data: Dictionary, index: int) -> Array:
 			if known.has(rule_id) and not rules.has(known[rule_id]):
 				rules.append(known[rule_id])
 	return rules
+
+
+## Listas de references.json que necesitan las reglas activas acumuladas.
+## Cada regla declara las suyas en "references" (rules.json); una regla sin
+## ese campo, como la de extensiones de adjuntos, no activa ninguna.
+static func needed_reference_sources(rules: Array) -> Array:
+	var sources: Array = []
+	for rule in rules:
+		for source in rule.get("references", []):
+			if not sources.has(str(source)):
+				sources.append(str(source))
+	return sources
 
 
 ## Crea el validador indicado en la definición de la regla.
@@ -343,6 +385,7 @@ func _build_summary(reason: String) -> Dictionary:
 		if result["kind"] != KIND_CORRECT:
 			mistakes.append(result)
 	return {
+		"letter": build_letter(assessment),
 		"day_index": day_index,
 		"day_id": int(day.get("id", day_index + 1)),
 		"reason": reason,
@@ -358,4 +401,46 @@ func _build_summary(reason: String) -> Dictionary:
 		"assessment": assessment,
 		"mistakes": mistakes,
 		"has_next_day": not dismissed and day_index + 1 < data["days"].size(),
+	}
+
+
+## Compone la carta de José Bell con claves de traducción. Se elige una sola
+## vez, al cerrar el turno, y se guarda en el resumen para que releerla no la
+## cambie. Contenido:
+## - "subject" y "opening": una variante base de config.bell_letters.
+## - "context": eventos y seguimientos que llegaron de verdad, con la frase
+##   "ok" si todos sus correos se resolvieron bien o "missed" si no; y los
+##   aplazamientos, solo si el jugador pospuso algo. Como máximo
+##   "bell_context_limit" frases, para que la carta quepa en pantalla; los
+##   eventos tienen prioridad sobre los aplazamientos.
+## - "closing": el cierre propio del día ("letter_closing" en su JSON).
+## Cada fragmento es {"key", "args"}.
+func build_letter(assessment: String) -> Dictionary:
+	var variants: Array = config.get("bell_letters", {}).get(assessment, [])
+	var base: Array = variants.pick_random() if not variants.is_empty() else ["", ""]
+	var outcomes := {}
+	for result in history:
+		outcomes[str(result["request"].get("id", ""))] = result["kind"] == KIND_CORRECT
+	var context_lines: Array = []
+	var limit := int(config.get("bell_context_limit", 3))
+	for group in letter_context:
+		if context_lines.size() >= limit:
+			break
+		var clean := true
+		for request_id in group["requests"]:
+			if outcomes.has(request_id) and not outcomes[request_id]:
+				clean = false
+		var key := str(group["letter"].get("ok" if clean else "missed", ""))
+		if not key.is_empty():
+			context_lines.append({"key": key, "args": {}})
+	var postponed: Dictionary = config.get("bell_postponed", {})
+	if postpones_used > 0 and not postponed.is_empty() and context_lines.size() < limit:
+		var postponed_key := str(postponed.get("one" if postpones_used == 1 else "many", ""))
+		context_lines.append({"key": postponed_key, "args": {"count": postpones_used}})
+	return {
+		"assessment": assessment,
+		"subject": str(base[0]),
+		"opening": str(base[1]),
+		"context": context_lines,
+		"closing": str(day.get("letter_closing", {}).get(assessment, "")),
 	}

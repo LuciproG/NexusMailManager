@@ -118,7 +118,7 @@ func test_false_blocks_cost_productivity() -> void:
 
 
 func test_mail_rules_apply_together() -> void:
-	var employee: Dictionary = data.employees["BL-1003"]
+	var employee: Dictionary = data.employees["NX-1003"]
 	var mail := {"type": "email", "fields": {
 		"sender_address": employee.email, "employee_id": employee.id,
 		"mail_key": employee.mail_key, "location": "Barranquilla", "time": "10:00"}}
