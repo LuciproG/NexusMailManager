@@ -37,10 +37,10 @@ func test_every_day_completes_with_perfect_play() -> void:
 
 
 func test_rules_accumulate() -> void:
-	check_equal(GameSession.new(data, 0).active_rules.size(), 1, "Día 1: una regla")
-	check_equal(GameSession.new(data, 1).active_rules.size(), 2, "Día 2: dos reglas")
-	check_equal(GameSession.new(data, 2).active_rules.size(), 3, "Día 3: tres reglas")
-	check_equal(GameSession.new(data, 3).active_rules.size(), 4, "Día 4: cuatro reglas")
+	check_equal(GameSession.new(data, 0).active_rules.size(), 1, "Día 1: 1 regla")
+	check_equal(GameSession.new(data, 1).active_rules.size(), 2, "Día 2: 2 reglas")
+	check_equal(GameSession.new(data, 2).active_rules.size(), 3, "Día 3: 3 reglas")
+	check_equal(GameSession.new(data, 3).active_rules.size(), 4, "Día 4: 4 reglas")
 
 
 func test_day_four_attachments_and_previous_rules() -> void:
@@ -131,7 +131,7 @@ func test_mail_rules_apply_together() -> void:
 		changed.fields.erase(key)
 		check(not session.evaluate(changed).should_allow, "Se bloquea si falta " + key)
 	mail.fields.mail_key = "incorrecta"
-	check(GameSession.new(data, 0).evaluate(mail).should_allow, "El día 1 solo exige dominio")
+	check(GameSession.new(data, 0).evaluate(mail).should_allow, "El día 1 exige dirección completa, pero todavía no clave")
 	check(not GameSession.new(data, 1).evaluate(mail).should_allow, "El día 2 ya exige clave")
 	mail.fields.mail_key = employee.mail_key
 	mail.fields.location = "Puerto Niebla"

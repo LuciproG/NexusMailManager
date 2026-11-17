@@ -56,7 +56,7 @@ func test_sender_domain_invalid() -> void:
 		"rrhh@nexuss-asg.com",
 		"gerencia@nexus-asg.com.co",
 		"seguridad@nexus-asg.com.cuenta-segura.example",
-		"andres.polo@nexus.soporte.example",
+		"luis.gutierrez@nexus.soporte.example",
 		"x@correo.nexus-asg.com",
 	]:
 		expect_fail("sender_domain", _email(address), "REASON_SENDER_DOMAIN", address)
@@ -227,3 +227,17 @@ func test_file_extensions() -> void:
 	expect_pass("file_extension", _attachments(["informe.pdf", "datos.xlsx"]), "Varios archivos aprobados")
 	expect_fail("file_extension", _attachments(["informe.pdf", "datos.exe"]), "REASON_FILE_EXTENSION", "Un adjunto malicioso entre archivos aprobados")
 	expect_fail("file_extension", {"type": "email", "documents": [{"fields": []}]}, "REASON_FILE_EXTENSION", "Documento sin nombre")
+
+
+func test_sender_identity_from_day_one() -> void:
+	for employee in data.employee_list:
+		expect_pass("sender_identity", _email(employee.email), "Dirección registrada")
+		expect_pass("sender_identity", _email("  " + employee.email.to_upper() + "  "), "Mayúsculas y espacios exteriores")
+	for address in ["BellJosé@nexus-asg.com", "luisa_donado@nexus-asg.com", "luisa.donado+interno@nexus-asg.com"]:
+		expect_fail("sender_identity", _email(address), "REASON_SENDER_IDENTITY", "Dirección ausente o alterada")
+
+	expect_fail("sender_identity", _email(""), "REASON_SENDER_INVALID", "Dirección vacía")
+	expect_fail("sender_identity", _email("rrhh@nexus-a5g.com"), "REASON_SENDER_DOMAIN", "La regla única rechaza el dominio falso")
+	var custom_context := context()
+	custom_context.employees = {"NX-2001": {"email": "rrhh@otro.example"}}
+	check(not validator_for("sender_identity").validate(_email("rrhh@otro.example"), custom_context).ok, "Estar registrado no permite usar un dominio ajeno")

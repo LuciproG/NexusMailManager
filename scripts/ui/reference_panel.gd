@@ -1,5 +1,5 @@
 extends TabContainer
-## Material de consulta del turno: reglamento vigente, directorio de empleados
+## Material de consulta del turno: reglamento vigente, directorio de empleados y cuentas empresariales
 ## y las listas de referencia (references.json) que piden las reglas activas.
 
 const UiKit := preload("res://scripts/ui/ui_kit.gd")
@@ -61,7 +61,7 @@ func _build_directory() -> Control:
 	employee_list.custom_minimum_size = Vector2(0, 260)
 	employee_list.focus_mode = Control.FOCUS_NONE
 	for employee in _employees:
-		employee_list.add_item("%s  ·  %s" % [employee.get("name", ""), employee.get("id", "")])
+		employee_list.add_item("%s  ·  %s" % [Loc.text(String(employee.get("name", ""))), employee.get("id", "")])
 	employee_list.item_selected.connect(_show_employee)
 	box.add_child(employee_list)
 
@@ -80,7 +80,7 @@ func _show_employee(index: int) -> void:
 	if index < 0 or index >= _employees.size():
 		return
 	var employee: Dictionary = _employees[index]
-	employee_details.add_child(UiKit.label(String(employee.get("name", "")), 32, "accent", true))
+	employee_details.add_child(UiKit.label(Loc.text(String(employee.get("name", ""))), 32, "accent", true))
 	var rows := [
 		["DIR_ID", String(employee.get("id", ""))],
 		["DIR_ROLE", Loc.text(String(employee.get("role", "")))],

@@ -1,5 +1,40 @@
 # Coordinación del proyecto
 
+## Sincronización de la solicitud #11 — 17 de noviembre de 2026
+
+- Responsable: Luciano con Codex, en `codex/update-employee-roster`. El usuario autoriza integrar `main`, conservar ambos trabajos y actualizar la solicitud #11.
+- Se incorpora `main` en `9eba01b` mediante fusión, sin reescribir el historial. Git combina automáticamente la documentación; no hay conflictos de contenido. Se conserva íntegramente el soporte de Krita de la #10 y se mantienen los empleados, cuentas y correos de esta rama.
+- Verificación: 18138 comprobaciones sin fallos, incluidas las 128 de arte, y recorrido de interfaz de los siete días superado sin ventana. Las pruebas de Krita necesitaron permiso para crear su archivo temporal en `user://`; con ese permiso pasan sin modificar su código.
+- Repositorio actual: https://github.com/LuciproG/NexusMailManager. Solicitud: https://github.com/LuciproG/NexusMailManager/pull/11. Se actualiza la rama para revisión; no se fusiona la solicitud en `main`.
+
+## Actualización de empleados — 17 de noviembre de 2026
+
+- Responsable: Luciano con Codex. Rama: `codex/update-employee-roster`. Copia inicial limpia; GitHub devuelve 422 al consultar incidencias y solicitudes. No se enviaron mensajes a otros participantes.
+- Archivos compartidos: directorio, siete días, traducción, prueba de dominios y documentación. Se conserva el trabajo previo de cuentas empresariales e identidad desde el Día 1.
+- Encargo: cuatro reemplazos (Andrés Polo → Luis Gutiérrez; Julián Mercado → Samuel Redondo; Mateo Charris → Francisco Alzate; Tomás Ariza → Luciano Vengoechea) y cinco incorporaciones (Samuel Gil, Julián De Arco, Jorge Jaime, Esteban Barraza y Juan Martínez).
+- Los reemplazos conservan código, cargo, departamento, clave, teléfono y perfil. Se actualizan remitentes, direcciones legítimas y falsificadas, variantes, eventos, seguimientos y firmas. Los nueve nombres nuevos se centralizan en la traducción.
+- Las cinco incorporaciones tienen fichas completas con códigos NX-1012 a NX-1016; no sustituyen correos ni amplían las colas. Bell, los departamentos y las cinco cuentas empresariales permanecen intactos.
+- Verificación: 18010 comprobaciones sin fallos y recorrido de interfaz de los siete días superado sin ventana. Comparación con Git confirma perfiles, Bell, cuentas empresariales, colas, decisiones y estructura conservados; cinco altas con códigos, direcciones, teléfonos y claves únicos. Godot avisa que no puede escribir su registro de usuario, pero ambas pruebas terminan con código 0.
+
+## Regla única y cuentas empresariales — 17 de noviembre de 2026
+
+- Responsable: Luciano con Codex, en `codex/day-one-address-variants`, continuando los cambios locales autorizados del Día 1, aún sin commit. Se preserva el trabajo previo.
+- Encargo actual: una sola regla de dirección, más falsificaciones y cuentas empresariales en el directorio. Archivos compartidos: validador de identidad, días, empleados, traducción, directorio, pruebas y documentación.
+- Consulta remota: GitHub devuelve 422 para incidencias y solicitudes; sin mensajes a otros participantes.
+- La regla única combina dominio y directorio; se mantiene el comprobador de dominio como recurso reutilizable. Cinco cuentas empresariales comparten el esquema de fichas, con claves y perfiles propios.
+- Se añaden diez variantes falsas y cinco legítimas por día sin sustituir eventos ni seguimientos ni cambiar el tamaño de las colas.
+- Verificación: 17831 comprobaciones sin fallos; recorrido de interfaz de los siete días superado sin ventana, con una sola regla en el Día 1 y consulta de las cinco cuentas empresariales (nombres traducidos, direcciones y claves visibles desde el Día 2). Se comprobó contra Git que se conservan todos los correos originales, variantes anteriores, eventos, seguimientos y tamaños de cola. Godot avisa que no puede escribir su registro de usuario; ambas pruebas terminan con código 0.
+- Pendiente: publicación y revisión remota; GitHub no está accesible mediante el conector.
+
+## Identidad desde el Día 1 — 17 de noviembre de 2026
+
+- Responsable: Luciano con Codex. Rama: `codex/day-one-address-variants`. Encargo: adelantar las variantes y la comprobación de direcciones completas al Día 1, mantener los dominios falsos y reservar la clave para el Día 2.
+- Copia inicial limpia. GitHub devuelve 422 al consultar incidencias y solicitudes; no se pudo verificar la coordinación remota. No se enviaron mensajes.
+- Archivos: regla de identidad, registro de reglas, Día 1, traducción, pruebas y documentación. El directorio ya está disponible desde el Día 1; se comprobará mediante el recorrido de interfaz.
+- Verificación: 15614 comprobaciones sin fallos y recorrido de interfaz de los siete días superado sin ventana, incluido directorio desde el Día 1 y briefing sin desplazamiento. Los correos y variantes originales del Día 1 permanecen intactos; se añaden diez variantes de identidad. Godot no puede escribir el registro del usuario, pero termina con código 0.
+- Se corrigió la prueba de adjuntos del directorio para comparar el texto traducido, no su clave. Pendiente: publicación y revisión remota.
+
+
 ## Direcciones del directorio desde el Día 2 — 17 de noviembre de 2026
 
 - Responsable: Luciano con Codex. Rama: `codex/directory-address-variants`. Encargo actual: añadir imitaciones de la dirección personal con dominio correcto desde el Día 2 y explicarlas en sus instrucciones, sin cambiar las demás mecánicas.
