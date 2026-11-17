@@ -69,7 +69,9 @@ Las pruebas de datos revisan también el contenido: que cada clave de texto exis
 ```
 project.godot            Configuración del proyecto (1920x1080, escalado, autoloads)
 scenes/main.tscn         Escena principal
-art/                     Todo el arte: iconos SVG y palette.json (colores)
+art/                     Todo el arte: iconos SVG, palette.json (colores) y pieces.json (piezas pixel art)
+art_source/              Dibujos originales de Krita (.kra), plantillas y guía para dibujar (LEEME.md)
+tools/import_art.gd      Conversor de .kra a las piezas PNG de art/
 data/                    Contenido del juego en JSON
   game_config.json       Recompensas, penalizaciones, umbral de despido y aperturas de las cartas
   company.json           Nombre, dominio oficial y política de contraseñas
@@ -274,6 +276,13 @@ Agrega una columna `en` al encabezado de `i18n/translations.csv` y su texto en c
 
 ### Reemplazar el arte
 Pon en `art/` un archivo con el mismo nombre que el que quieres reemplazar (`png`, `svg`, `webp` o `jpg`; si hay varios, gana el `png`). Los colores de toda la interfaz están en `art/palette.json`.
+
+**Pixel art dibujado a mano.** `art/pieces.json` lista las piezas que se pueden dibujar (iconos, paneles y botones), con su tamaño real, su tanda y qué representan. Los dibujos se hacen en Krita, se guardan como `.kra` en `art_source/` y se convierten con `tools/import_art.gd`; la guía completa para dibujar está en [art_source/LEEME.md](art_source/LEEME.md).
+
+- Cada pieza se dibuja a tamaño real y el juego la agranda `"pixel_scale"` veces (4) sin suavizado.
+- Un panel (`"box"`) sustituye el rectángulo plano de ese color de la paleta; un botón (`"button"`) sustituye el estilo de PERMITIR, BLOQUEAR o de los botones comunes. Se dibujan como marcos de nueve partes: las esquinas (`"slice"` píxeles) quedan fijas y los bordes y el centro se repiten.
+- Si falta una pieza, el juego conserva su aspecto actual. Si falta el estado con el mouse encima o pulsado de un botón, se aclara u oscurece el normal.
+- `art/font.ttf` u `art/font.otf`, si existe, se usa como fuente de toda la interfaz, sin suavizado.
 
 ## Tecnología y convenciones
 - Godot 4.7.2, renderizador de compatibilidad.

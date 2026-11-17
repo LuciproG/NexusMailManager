@@ -1,0 +1,26 @@
+{
+  "pixel_scale": 4,
+  "pieces": {
+    "icon_email": { "kind": "icon", "size": [16, 16], "batch": 1, "description": "Icono de la bandeja y sello de los correos: un sobre." },
+    "panel_paper": { "kind": "panel", "size": [24, 24], "slice": 6, "box": "paper", "batch": 1, "description": "Papel donde se lee el correo. Marco de 6 px; el centro se estira." },
+    "button_allow": { "kind": "button", "size": [32, 16], "slice": 4, "button": "allow", "batch": 1, "description": "Botón PERMITIR sin texto. Bordes de 4 px; el centro se estira." },
+
+    "logo": { "kind": "icon", "size": [16, 16], "batch": 2, "description": "Logo de NEXUS en la barra superior y el menú." },
+    "icon_directory": { "kind": "icon", "size": [16, 16], "batch": 2, "description": "Icono del directorio de empleados." },
+    "icon_rules": { "kind": "icon", "size": [16, 16], "batch": 2, "description": "Icono del reglamento." },
+    "icon_app": { "kind": "icon", "size": [16, 16], "batch": 2, "description": "Icono de la aplicación." },
+
+    "panel_document": { "kind": "panel", "size": [24, 24], "slice": 6, "box": "document", "batch": 3, "description": "Ficha del remitente, adjuntos, filas de la bandeja y barra lateral." },
+    "panel_panel": { "kind": "panel", "size": [24, 24], "slice": 6, "box": "panel", "batch": 3, "description": "Paneles oscuros: barra superior, lista de mensajes y briefing." },
+    "panel_panel_alt": { "kind": "panel", "size": [24, 24], "slice": 6, "box": "panel_alt", "batch": 3, "description": "Fila o botón de navegación seleccionado." },
+
+    "button_block": { "kind": "button", "size": [32, 16], "slice": 4, "button": "block", "batch": 4, "description": "Botón BLOQUEAR sin texto." },
+    "button_neutral": { "kind": "button", "size": [32, 16], "slice": 4, "button": "neutral", "batch": 4, "description": "Botones comunes: POSPONER, COMPARAR, menús." },
+    "button_allow_hover": { "kind": "button", "size": [32, 16], "slice": 4, "button": "allow", "state": "hover", "batch": 4, "optional": true, "description": "PERMITIR con el mouse encima. Si falta, se aclara el normal." },
+    "button_allow_pressed": { "kind": "button", "size": [32, 16], "slice": 4, "button": "allow", "state": "pressed", "batch": 4, "optional": true, "description": "PERMITIR pulsado. Si falta, se oscurece el normal." },
+    "button_block_hover": { "kind": "button", "size": [32, 16], "slice": 4, "button": "block", "state": "hover", "batch": 4, "optional": true, "description": "BLOQUEAR con el mouse encima." },
+    "button_block_pressed": { "kind": "button", "size": [32, 16], "slice": 4, "button": "block", "state": "pressed", "batch": 4, "optional": true, "description": "BLOQUEAR pulsado." },
+    "button_neutral_hover": { "kind": "button", "size": [32, 16], "slice": 4, "button": "neutral", "state": "hover", "batch": 4, "optional": true, "description": "Botón común con el mouse encima." },
+    "button_neutral_pressed": { "kind": "button", "size": [32, 16], "slice": 4, "button": "neutral", "state": "pressed", "batch": 4, "optional": true, "description": "Botón común pulsado." }
+  }
+}
