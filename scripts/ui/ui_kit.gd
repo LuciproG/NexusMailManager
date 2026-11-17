@@ -7,13 +7,16 @@ extends RefCounted
 static func build_theme() -> Theme:
 	var theme := Theme.new()
 	theme.default_font_size = 24
+	var pixel_font := Art.font()
+	if pixel_font != null:
+		theme.default_font = pixel_font
 
 	theme.set_color("font_color", "Label", Art.color("text"))
 
-	theme.set_stylebox("normal", "Button", Art.box("panel_alt", "border", 2, 14))
-	theme.set_stylebox("hover", "Button", Art.box("border", "accent", 2, 14))
-	theme.set_stylebox("pressed", "Button", Art.box("background", "accent", 2, 14))
-	theme.set_stylebox("disabled", "Button", Art.box("panel", "border", 2, 14))
+	theme.set_stylebox("normal", "Button", _button_style("neutral", "normal", Art.box("panel_alt", "border", 2, 14)))
+	theme.set_stylebox("hover", "Button", _button_style("neutral", "hover", Art.box("border", "accent", 2, 14)))
+	theme.set_stylebox("pressed", "Button", _button_style("neutral", "pressed", Art.box("background", "accent", 2, 14)))
+	theme.set_stylebox("disabled", "Button", _button_style("neutral", "disabled", Art.box("panel", "border", 2, 14)))
 	theme.set_stylebox("focus", "Button", StyleBoxEmpty.new())
 	theme.set_color("font_color", "Button", Art.color("text"))
 	theme.set_color("font_hover_color", "Button", Art.color("text"))
@@ -49,6 +52,12 @@ static func build_theme() -> Theme:
 	return theme
 
 
+## Pieza dibujada del botón si existe; si no, el estilo plano de siempre.
+static func _button_style(button_kind: String, state: String, fallback: StyleBox, padding: int = 14) -> StyleBox:
+	var drawn: StyleBox = Art.button_box(button_kind, state, padding)
+	return drawn if drawn != null else fallback
+
+
 ## Etiqueta de texto. Con wrap, el texto se ajusta al ancho disponible.
 static func label(text: String, size: int = 24, color_name: String = "text", wrap: bool = false) -> Label:
 	var node := Label.new()
@@ -67,6 +76,8 @@ static func button(text: String, min_size: Vector2 = Vector2(0, 64), font_size: 
 	node.custom_minimum_size = min_size
 	node.add_theme_font_size_override("font_size", font_size)
 	node.focus_mode = Control.FOCUS_NONE
+	# Las piezas pixel art se ven nítidas solo sin filtrado.
+	node.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	return node
 
 
@@ -74,10 +85,10 @@ static func button(text: String, min_size: Vector2 = Vector2(0, 64), font_size: 
 static func decision_button(text: String, color_name: String) -> Button:
 	var node := button(text, Vector2(0, 104), 40)
 	node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	node.add_theme_stylebox_override("normal", Art.box(color_name + "_dark", color_name, 3, 16))
-	node.add_theme_stylebox_override("hover", Art.box(color_name, color_name, 3, 16))
-	node.add_theme_stylebox_override("pressed", Art.box(color_name + "_dark", "text", 3, 16))
-	node.add_theme_stylebox_override("disabled", Art.box("panel", "border", 3, 16))
+	node.add_theme_stylebox_override("normal", _button_style(color_name, "normal", Art.box(color_name + "_dark", color_name, 3, 16), 16))
+	node.add_theme_stylebox_override("hover", _button_style(color_name, "hover", Art.box(color_name, color_name, 3, 16), 16))
+	node.add_theme_stylebox_override("pressed", _button_style(color_name, "pressed", Art.box(color_name + "_dark", "text", 3, 16), 16))
+	node.add_theme_stylebox_override("disabled", _button_style(color_name, "disabled", Art.box("panel", "border", 3, 16), 16))
 	node.add_theme_color_override("font_color", Art.color("text"))
 	node.add_theme_color_override("font_hover_color", Art.color("background"))
 	node.add_theme_color_override("font_pressed_color", Art.color("text"))
@@ -87,6 +98,7 @@ static func decision_button(text: String, color_name: String) -> Button:
 static func panel(background: String = "panel", border: String = "border", padding: int = 20) -> PanelContainer:
 	var node := PanelContainer.new()
 	node.add_theme_stylebox_override("panel", Art.box(background, border, 2, padding))
+	node.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	return node
 
 
