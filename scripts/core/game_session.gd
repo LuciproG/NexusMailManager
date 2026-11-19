@@ -422,6 +422,7 @@ func build_letter(assessment: String) -> Dictionary:
 	for result in history:
 		outcomes[str(result["request"].get("id", ""))] = result["kind"] == KIND_CORRECT
 	var context_lines: Array = []
+	var used_context_keys := {}
 	var limit := int(config.get("bell_context_limit", 3))
 	for group in letter_context:
 		if context_lines.size() >= limit:
@@ -431,7 +432,8 @@ func build_letter(assessment: String) -> Dictionary:
 			if outcomes.has(request_id) and not outcomes[request_id]:
 				clean = false
 		var key := str(group["letter"].get("ok" if clean else "missed", ""))
-		if not key.is_empty():
+		if not key.is_empty() and not used_context_keys.has(key):
+			used_context_keys[key] = true
 			context_lines.append({"key": key, "args": {}})
 	var postponed: Dictionary = config.get("bell_postponed", {})
 	if postpones_used > 0 and not postponed.is_empty() and context_lines.size() < limit:

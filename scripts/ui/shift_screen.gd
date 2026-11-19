@@ -322,6 +322,8 @@ func _postpone() -> void:
 
 
 func _toggle_compare() -> void:
+	if not _comparing and directory_open:
+		close_directory()
 	_set_comparing(not _comparing)
 	_show_message(session.position)
 
@@ -382,6 +384,8 @@ func _on_finished(result: Dictionary) -> void:
 
 
 func _show_message(index: int) -> void:
+	if index < 0 and _comparing:
+		_set_comparing(false)
 	# En modo comparación, otro correo de la lista se abre en el segundo panel.
 	if _comparing and session.running and index >= 0 and index != session.position:
 		_compare_scroll.scroll_vertical = 0

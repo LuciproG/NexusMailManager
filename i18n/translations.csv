@@ -248,7 +248,7 @@ BELL_EVENT_TWINS_MISSED,"Entre mensajes casi idénticos, el legítimo y la copia
 BELL_EVENT_CORRECTION_OK,"Revisaste las supuestas correcciones como lo que eran: correos nuevos."
 BELL_EVENT_CORRECTION_MISSED,"Las supuestas correcciones de mensajes anteriores no quedaron bien resueltas."
 BELL_EVENT_THREAD_OK,"Detectaste a tiempo la respuesta falsa dentro de una conversación en curso."
-BELL_EVENT_THREAD_MISSED,"Una respuesta falsa se coló en una conversación en curso y ese hilo no quedó bien resuelto."
+BELL_EVENT_THREAD_MISSED,"No todas las decisiones sobre la conversación en curso fueron correctas."
 BELL_FOLLOW_RETRY_OK,"Un remitente insistió tras cada bloqueo, corrigiendo detalles, y no cambiaste de criterio."
 BELL_FOLLOW_RETRY_MISSED,"Un remitente insistió tras cada bloqueo, corrigiendo detalles, y esa cadena no terminó bien."
 BELL_FOLLOW_COMPLAINT_OK,"Hubo reclamos tras algunos bloqueos y los atendiste con las reglas de siempre."

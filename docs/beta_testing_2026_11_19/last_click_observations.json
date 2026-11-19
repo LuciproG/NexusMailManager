@@ -1,0 +1,35 @@
+[
+	{
+		"caso": "Doble clic al permitir el último correo",
+		"datos": {
+			"dia": 1,
+			"dia_despues": 1.0,
+			"misma_sesion": false,
+			"pantalla_despues": "briefing",
+			"semilla": 190000,
+			"terminado_original": true
+		}
+	},
+	{
+		"caso": "Doble clic al permitir el último correo",
+		"datos": {
+			"dia": 6,
+			"dia_despues": 7.0,
+			"misma_sesion": false,
+			"pantalla_despues": "briefing",
+			"semilla": 190001,
+			"terminado_original": true
+		}
+	},
+	{
+		"caso": "Doble clic al permitir el último correo",
+		"datos": {
+			"dia": 7,
+			"dia_despues": 7.0,
+			"misma_sesion": false,
+			"pantalla_despues": "briefing",
+			"semilla": 190006,
+			"terminado_original": true
+		}
+	}
+]

@@ -1,0 +1,67 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Your video card drivers are known to have low quality OpenGL 3.3 support, switching to ANGLE.
+   at: DisplayServerWindows (platform/windows/display_server_windows.cpp:8229)
+ERROR: EGL: Can't create shader cache folder, no shader caching will happen: user://
+   at: initialize (drivers/egl/egl_manager.cpp:506)
+ERROR: Can't create shader cache folder, no shader caching will happen: user://
+   at: RasterizerGLES3 (drivers/gles3/rasterizer_gles3.cpp:345)
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (Intel) - ANGLE (Intel, Intel(R) HD Graphics 520 (0x00001916) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.2111)
+
+Instrucciones: {"desplazamiento":0.0,"dia":1,"resolucion":"1280x720"}
+Directorio con correo: {"correo_oculto":0.0,"dia":1,"resolucion":"1280x720"}
+Instrucciones: {"desplazamiento":0.0,"dia":2,"resolucion":"1280x720"}
+Directorio con correo: {"correo_oculto":0.0,"dia":2,"resolucion":"1280x720"}
+Instrucciones: {"desplazamiento":0.0,"dia":3,"resolucion":"1280x720"}
+Directorio con correo: {"correo_oculto":0.0,"dia":3,"resolucion":"1280x720"}
+Instrucciones: {"desplazamiento":0.0,"dia":4,"resolucion":"1280x720"}
+Directorio con correo: {"correo_oculto":0.0,"dia":4,"resolucion":"1280x720"}
+Instrucciones: {"desplazamiento":0.0,"dia":5,"resolucion":"1280x720"}
+Directorio con correo: {"correo_oculto":0.0,"dia":5,"resolucion":"1280x720"}
+Instrucciones: {"desplazamiento":0.0,"dia":6,"resolucion":"1280x720"}
+Directorio con correo: {"correo_oculto":0.0,"dia":6,"resolucion":"1280x720"}
+Comparación y directorio: {"derecha":0.0,"dia":6,"izquierda":0.0,"resolucion":"1280x720"}
+Instrucciones: {"desplazamiento":0.0,"dia":7,"resolucion":"1280x720"}
+Directorio con correo: {"correo_oculto":0.0,"dia":7,"resolucion":"1280x720"}
+Comparación y directorio: {"derecha":0.0,"dia":7,"izquierda":0.0,"resolucion":"1280x720"}
+Instrucciones: {"desplazamiento":0.0,"dia":1,"resolucion":"1920x1080"}
+Directorio con correo: {"correo_oculto":0.0,"dia":1,"resolucion":"1920x1080"}
+Instrucciones: {"desplazamiento":0.0,"dia":2,"resolucion":"1920x1080"}
+Directorio con correo: {"correo_oculto":0.0,"dia":2,"resolucion":"1920x1080"}
+Instrucciones: {"desplazamiento":0.0,"dia":3,"resolucion":"1920x1080"}
+Directorio con correo: {"correo_oculto":0.0,"dia":3,"resolucion":"1920x1080"}
+Instrucciones: {"desplazamiento":0.0,"dia":4,"resolucion":"1920x1080"}
+Directorio con correo: {"correo_oculto":0.0,"dia":4,"resolucion":"1920x1080"}
+Instrucciones: {"desplazamiento":0.0,"dia":5,"resolucion":"1920x1080"}
+Directorio con correo: {"correo_oculto":0.0,"dia":5,"resolucion":"1920x1080"}
+Instrucciones: {"desplazamiento":0.0,"dia":6,"resolucion":"1920x1080"}
+Directorio con correo: {"correo_oculto":0.0,"dia":6,"resolucion":"1920x1080"}
+Comparación y directorio: {"derecha":0.0,"dia":6,"izquierda":0.0,"resolucion":"1920x1080"}
+Instrucciones: {"desplazamiento":0.0,"dia":7,"resolucion":"1920x1080"}
+Directorio con correo: {"correo_oculto":0.0,"dia":7,"resolucion":"1920x1080"}
+Comparación y directorio: {"derecha":0.0,"dia":7,"izquierda":0.0,"resolucion":"1920x1080"}
+Instrucciones: {"desplazamiento":0.0,"dia":1,"resolucion":"1024x768"}
+Directorio con correo: {"correo_oculto":0.0,"dia":1,"resolucion":"1024x768"}
+Instrucciones: {"desplazamiento":0.0,"dia":2,"resolucion":"1024x768"}
+Directorio con correo: {"correo_oculto":0.0,"dia":2,"resolucion":"1024x768"}
+Instrucciones: {"desplazamiento":0.0,"dia":3,"resolucion":"1024x768"}
+Directorio con correo: {"correo_oculto":0.0,"dia":3,"resolucion":"1024x768"}
+Instrucciones: {"desplazamiento":0.0,"dia":4,"resolucion":"1024x768"}
+Directorio con correo: {"correo_oculto":0.0,"dia":4,"resolucion":"1024x768"}
+Instrucciones: {"desplazamiento":0.0,"dia":5,"resolucion":"1024x768"}
+Directorio con correo: {"correo_oculto":0.0,"dia":5,"resolucion":"1024x768"}
+Instrucciones: {"desplazamiento":0.0,"dia":6,"resolucion":"1024x768"}
+Directorio con correo: {"correo_oculto":0.0,"dia":6,"resolucion":"1024x768"}
+Comparación y directorio: {"derecha":0.0,"dia":6,"izquierda":0.0,"resolucion":"1024x768"}
+Instrucciones: {"desplazamiento":0.0,"dia":7,"resolucion":"1024x768"}
+Directorio con correo: {"correo_oculto":0.0,"dia":7,"resolucion":"1024x768"}
+Comparación y directorio: {"derecha":0.0,"dia":7,"izquierda":0.0,"resolucion":"1024x768"}
+Doble clic en BLOQUEAR: {"antes":0,"despues":2,"historial":[{"allowed":false,"failures":[],"grave":false,"kind":"false_block","money_delta":-15,"request":{"expected":"allow","fields":{"body":"MAIL_BUSINESS_1_BODY","employee_id":"NX-2001","location":"Barranquilla","mail_key":"NX-7437","sender_address":"rrhh@nexus-asg.com","sender_name":"ACCOUNT_HR","subject":"MAIL_BUSINESS_1_SUBJECT","time":"10:00"},"id":"d6_business_v1","type":"email"},"should_allow":true},{"allowed":false,"failures":[{"args":{"employee_id":"NX-1099"},"reason":"REASON_UNKNOWN_EMPLOYEE","rule_id":"mail_key","severity":"grave"},{"args":{"employee_id":"NX-1099"},"reason":"REASON_UNKNOWN_EMPLOYEE","rule_id":"login_profile","severity":"grave"}],"grave":false,"kind":"correct","money_delta":20,"request":{"documents":[{"fields":[{"key":"file_name","label":"FIELD_FILE_NAME","value":"banner.png"}],"id":"attachment","title":"DOC_MAIL_FILE"}],"expected":"block","fields":{"body":"D6_R11_BODY","employee_id":"NX-1099","location":"Barranquilla","mail_key":"NX-1827","sender_address":"daniela.insignares@nexus-asg.com","sender_name":"Daniela Insignares","subject":"D6_R11_SUBJECT","time":"11:30"},"id":"d6_r11","type":"email"},"should_allow":false}]}
+Doble clic en POSPONER: {"consumidos":2,"restantes":1}
+Clic sobre texto de fila comparada: {"comparado":"Solicitud 2 de 14\nEntrega del módulo\nFrancisco Alzate\nfrancisco.alzate@nexus-asg.com\nTerminé el módulo de reportes. Adjunto las notas de la versión para su registro.\nFicha de verificación del remitente\nCódigo\nNX-1006\nClave de verificación\nNX-1416\nUbicación\nBogotá\nHora\n18:00\nDocumentos adjuntos\nnotas_version.txt","texto":"Francisco Alzate"}
+Clic sobre texto de fila comparada: {"comparado":"Solicitud 2 de 14\nEntrega del módulo\nFrancisco Alzate\nfrancisco.alzate@nexus-asg.com\nTerminé el módulo de reportes. Adjunto las notas de la versión para su registro.\nFicha de verificación del remitente\nCódigo\nNX-1006\nClave de verificación\nNX-1416\nUbicación\nBogotá\nHora\n18:00\nDocumentos adjuntos\nnotas_version.txt","texto":"Entrega del módulo"}
+Clic sobre texto de fila comparada: {"comparado":"Solicitud 2 de 14\nEntrega del módulo\nFrancisco Alzate\nfrancisco.alzate@nexus-asg.com\nTerminé el módulo de reportes. Adjunto las notas de la versión para su registro.\nFicha de verificación del remitente\nCódigo\nNX-1006\nClave de verificación\nNX-1416\nUbicación\nBogotá\nHora\n18:00\nDocumentos adjuntos\nnotas_version.txt","texto":"En espera"}
+Clic en margen de fila comparada: {"comparado":"Solicitud 2 de 14\nEntrega del módulo\nFrancisco Alzate\nfrancisco.alzate@nexus-asg.com\nTerminé el módulo de reportes. Adjunto las notas de la versión para su registro.\nFicha de verificación del remitente\nCódigo\nNX-1006\nClave de verificación\nNX-1416\nUbicación\nBogotá\nHora\n18:00\nDocumentos adjuntos\nnotas_version.txt"}
+Instrucciones durante comparación: {"cerrar_visible":false,"comparando":true,"desplazamiento":104.0}
+Comparación con directorio abierto: {"lista_visible":false,"mensaje":"Elige en la lista el correo que quieres comparar con el que está en turno."}
+Cierre y reintento con directorio: {"directorio_abierto":true,"resultado":"recognition"}
+FIN: 170 clics, 0 fallos de invariantes

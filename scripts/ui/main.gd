@@ -12,6 +12,20 @@ const SMOKE_DRIVER := "res://tests/smoke_driver.gd"
 var current_screen: Control
 var money := 0
 var session: RefCounted
+var _ignore_double_release := false
+
+
+## El segundo clic de un doble clic no debe decidir otro correo ni activar
+## los botones de una pantalla que acaba de sustituir a la anterior.
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed:
+			_ignore_double_release = event.double_click
+			if _ignore_double_release:
+				get_viewport().set_input_as_handled()
+		elif _ignore_double_release:
+			_ignore_double_release = false
+			get_viewport().set_input_as_handled()
 
 
 func _ready() -> void:

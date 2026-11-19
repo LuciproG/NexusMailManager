@@ -1,5 +1,14 @@
 # Coordinación del proyecto
 
+## Correcciones de pruebas exploratorias — 19 de noviembre de 2026
+
+- Responsable: Luciano con Codex; rama `codex/fix-beta-findings`. Encargo: corregir los seis hallazgos confirmados de `docs/beta_testing_2026_11_19/report.md`.
+- Consulta previa de GitHub sin incidencias ni solicitudes abiertas. Se preservan los diez archivos de importación modificados previamente y el informe original. No se enviaron mensajes.
+- Archivos compartidos: raíz de interfaz, bandeja, composición de cartas, traducción y README. Se descarta el segundo clic del doble clic; activar comparación muestra la lista; abrir instrucciones sale de la comparación; las cartas omiten frases duplicadas y describen errores del hilo sin inventar incidentes.
+- Criterios: un doble clic registra una sola acción y conserva el cierre; instrucciones completas y lista disponible; carta coherente sin repeticiones; siete días completables. Los clics intermitentes siguen pendientes por falta de reproducción estable.
+- Regresiones y capturas: `docs/beta_testing_2026_11_19/fix_verify.gd`, `fix_verify.log` y `fixed_*.png`. Se conserva la evidencia anterior.
+- Verificación final: 18500 comprobaciones sin fallos; recorrido de los siete días superado; seis hallazgos comprobados con renderizado, 129 clics y cero fallos. Capturas del cierre conservado y carta sin repeticiones revisadas visualmente. La prueba de cartas ahora exige frases únicas. Sin publicación remota.
+
 ## Sincronización de la solicitud #11 — 17 de noviembre de 2026
 
 - Responsable: Luciano con Codex, en `codex/update-employee-roster`. El usuario autoriza integrar `main`, conservar ambos trabajos y actualizar la solicitud #11.

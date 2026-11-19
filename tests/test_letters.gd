@@ -107,7 +107,9 @@ func test_letter_context_reflects_real_shift() -> void:
 					check(outcome.has(request_id), tag + ": '%s' figura en la carta sin haber llegado" % request_id)
 					if outcome.has(request_id) and not outcome[request_id]:
 						clean = false
-				expected_keys.append(group["letter"]["ok" if clean else "missed"])
+				var expected_key: String = group["letter"]["ok" if clean else "missed"]
+				if not expected_keys.has(expected_key):
+					expected_keys.append(expected_key)
 				seen_ok = seen_ok or clean
 				seen_missed = seen_missed or not clean
 			# Cada evento elegido llegó y quedó anotado.
@@ -120,7 +122,9 @@ func test_letter_context_reflects_real_shift() -> void:
 			var postponed_lines := 1 if session.postpones_used > 0 and expected_keys.size() < limit else 0
 			check_equal(keys.size(), mini(expected_keys.size(), limit) + postponed_lines, tag + ": número de frases de contexto")
 			check(keys.size() <= limit, tag + ": la carta respeta el límite de frases")
-			for i in mini(expected_keys.size(), limit):
+			for key in keys:
+				check(keys.count(key) == 1, tag + ": las frases no se repiten")
+			for i in mini(mini(expected_keys.size(), limit), keys.size()):
 				check_equal(keys[i], expected_keys[i], tag + ": frase de contexto %d" % i)
 	check(seen_ok and seen_missed, "Las pruebas recorren eventos resueltos y no resueltos")
 
