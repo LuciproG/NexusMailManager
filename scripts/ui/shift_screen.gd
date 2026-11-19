@@ -151,7 +151,9 @@ func _add_nav(nav: VBoxContainer, caption: String, icon_name: String) -> void:
 	var button := UiKit.button(caption, Vector2(0, 68), 23)
 	button.icon = Art.icon_texture(icon_name)
 	button.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	button.add_theme_constant_override("icon_max_width", 30)
+	# 32 px: un icono dibujado de 16 o 32 px de ancho se ve nítido sin
+	# ensanchar la barra lateral.
+	button.add_theme_constant_override("icon_max_width", Art.icon_size(icon_name, 32, 30))
 	button.add_theme_constant_override("h_separation", 12)
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	button.pressed.connect(_open_folder.bind(nav_buttons.size()))

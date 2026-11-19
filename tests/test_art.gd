@@ -58,11 +58,11 @@ func test_check_piece_reports_problems() -> void:
 	check(report["errors"].is_empty() and report["warnings"].is_empty(), "Un panel opaco del tamaño correcto pasa sin avisos")
 	check(not ArtImport.check_piece("panel_paper", _solid(Vector2i(96, 96), Color.WHITE), pieces)["errors"].is_empty(), "Un lienzo agrandado es un error")
 	check(not ArtImport.check_piece("panel_papel", good, pieces)["errors"].is_empty(), "Un nombre que no está en la lista es un error")
-	check(not ArtImport.check_piece("icon_email", _solid(Vector2i(16, 16), Color(0, 0, 0, 0)), pieces)["errors"].is_empty(), "Una pieza vacía es un error")
+	check(not ArtImport.check_piece("icon_email", _solid(Vector2i(32, 20), Color(0, 0, 0, 0)), pieces)["errors"].is_empty(), "Una pieza vacía es un error")
 	check(not ArtImport.check_piece("icon_email", null, pieces)["errors"].is_empty(), "Un archivo ilegible es un error")
-	var opaque_icon := ArtImport.check_piece("icon_email", _solid(Vector2i(16, 16), Color.WHITE), pieces)
+	var opaque_icon := ArtImport.check_piece("icon_email", _solid(Vector2i(32, 20), Color.WHITE), pieces)
 	check(opaque_icon["errors"].is_empty() and opaque_icon["warnings"].size() == 1, "Un icono sin transparencia avisa del fondo visible")
-	var soft := _solid(Vector2i(16, 16), Color(0, 0, 0, 0))
+	var soft := _solid(Vector2i(32, 20), Color(0, 0, 0, 0))
 	soft.set_pixel(4, 4, Color(1, 1, 1, 1))
 	soft.set_pixel(5, 4, Color(1, 1, 1, 0.5))
 	var soft_report := ArtImport.check_piece("icon_email", soft, pieces)
@@ -98,7 +98,12 @@ func test_templates_mark_fixed_zones() -> void:
 	check(template.get_pixel(0, 0).a > 0.0 and template.get_pixel(5, 12).a > 0.0, "Las esquinas y bordes quedan marcados")
 	check_equal(template.get_pixel(12, 12).a, 0.0, "El centro que se estira queda libre")
 	var icon := ArtImport.make_template(pieces["icon_email"])
-	check(icon.get_size() == Vector2i(16, 16) and icon.get_pixel(0, 0).a == 0.0, "La plantilla de un icono es un lienzo vacío")
+	check(icon.get_size() == Vector2i(32, 20) and icon.get_pixel(0, 0).a == 0.0, "La plantilla de un icono es un lienzo vacío")
+	check_equal(ArtScript.pixel_icon_size(32, 32), 32, "Un icono de 32 px se ve a tamaño real en la barra lateral")
+	check_equal(ArtScript.pixel_icon_size(32, 64), 64, "Junto al remitente se ve al doble")
+	check_equal(ArtScript.pixel_icon_size(16, 64), 64, "Un icono de 16 px se agranda cuatro veces")
+	check_equal(ArtScript.pixel_icon_size(24, 64), 48, "El tamaño es siempre un múltiplo entero del dibujo")
+	check_equal(ArtScript.pixel_icon_size(40, 32), 40, "Un icono más ancho que el hueco se muestra a tamaño real")
 
 
 func test_piece_styles() -> void:

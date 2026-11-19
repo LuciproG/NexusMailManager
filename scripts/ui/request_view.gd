@@ -36,9 +36,12 @@ func show_request(request: Dictionary, number: int, total: int) -> void:
 	add_child(info)
 	add_child(UiKit.label(subject, 28 if compact else 40, "ink", true))
 	var header := UiKit.hbox(18)
-	var stamp := UiKit.panel("panel", "border", 12)
+	# Un icono dibujado se ve más grande (hasta 64 px); el sello reduce su
+	# relleno para no superar el alto de la cabecera.
+	var icon_size: int = Art.icon_size(str(type_info.icon), 64, 36)
+	var stamp := UiKit.panel("panel", "border", 12 if icon_size <= 36 else 4)
 	stamp.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	stamp.add_child(UiKit.icon(str(type_info.icon), 36))
+	stamp.add_child(UiKit.icon(str(type_info.icon), icon_size))
 	header.add_child(stamp)
 	var contact := UiKit.vbox(2)
 	contact.size_flags_horizontal = Control.SIZE_EXPAND_FILL

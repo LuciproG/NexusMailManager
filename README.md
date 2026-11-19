@@ -297,7 +297,9 @@ Pon en `art/` un archivo con el mismo nombre que el que quieres reemplazar (`png
 - Cada pieza se dibuja a tamaño real y el juego la agranda `"pixel_scale"` veces (4) sin suavizado.
 - Un panel (`"box"`) sustituye el rectángulo plano de ese color de la paleta; un botón (`"button"`) sustituye el estilo de PERMITIR, BLOQUEAR o de los botones comunes. Se dibujan como marcos de nueve partes: las esquinas (`"slice"` píxeles) quedan fijas y los bordes y el centro se repiten.
 - Si falta una pieza, el juego conserva su aspecto actual. Si falta el estado con el mouse encima o pulsado de un botón, se aclara u oscurece el normal.
-- `art/font.ttf` u `art/font.otf`, si existe, se usa como fuente de toda la interfaz, sin suavizado.
+- `art/font.ttf` u `art/font.otf`, si existe, se usa como fuente de toda la interfaz. La fuente elegida es **Pixelify Sans** (licencia SIL OFL 1.1, texto en `art/font_licencia.txt`), con las ligaduras desactivadas («fi» se veía como una «A») y suavizado en grises para que ninguna letra se deforme.
+- Los iconos dibujados se muestran al mayor múltiplo entero de su ancho que quepa: 32 px en la barra lateral y 64 px junto al remitente. El sobre (`icon_email`) mide 32×20 para admitir más detalle.
+- Ya están dibujadas por Krex69 la tanda 1 (papel del correo, sobre y PERMITIR) y BLOQUEAR. Sus dibujos de origen están en `art_source/`; `art_source/versiones/` guarda versiones alternativas que el conversor no procesa.
 
 ## Tecnología y convenciones
 - Godot 4.7.2, renderizador de compatibilidad.

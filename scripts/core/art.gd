@@ -61,6 +61,21 @@ func find_texture(art_name: String) -> Texture2D:
 	return loaded
 
 
+## Ancho en pantalla de un icono. Un icono PNG dibujado a mano se muestra al
+## mayor múltiplo entero de su ancho real que quepa en "box", para que cada
+## píxel del dibujo ocupe un número exacto de píxeles de pantalla. Los demás
+## iconos conservan "default_size".
+func icon_size(art_name: String, box: int, default_size: int) -> int:
+	var piece: Dictionary = pieces.get(art_name, {})
+	if piece.get("kind", "") != "icon" or not ResourceLoader.exists(ART_DIR + art_name + ".png"):
+		return default_size
+	return pixel_icon_size(int(piece.get("size", [16, 16])[0]), box)
+
+
+static func pixel_icon_size(native_width: int, box: int) -> int:
+	return native_width * maxi(box / maxi(native_width, 1), 1)
+
+
 ## Icono para botones: los botones no agrandan sus iconos, así que un icono
 ## dibujado en PNG a tamaño real se entrega ya agrandado "pixel_scale" veces.
 func icon_texture(art_name: String) -> Texture2D:
@@ -153,15 +168,28 @@ static func make_piece_box(scaled: Texture2D, margin: int, padding: int, modulat
 	return style
 
 
-## Fuente pixel art opcional (art/font.ttf u otf), sin suavizado. Null si no hay.
+## Fuente pixel art opcional (art/font.ttf u otf). Null si no hay.
+## - Sin ligaduras: Pixelify Sans une «fi» en un solo glifo que en pantalla
+##   parece una «A» («firma» se leía «Arma»).
+## - Con suavizado en grises: sin él, en tamaños que no coinciden con la
+##   cuadrícula de la fuente algunas letras se deforman (la «B» parecía «G»).
+const FONT_DISABLED_FEATURES := ["liga", "clig", "dlig"]
+
+
 func font() -> Font:
 	for file_name in FONT_FILES:
 		var path: String = ART_DIR + file_name
 		if ResourceLoader.exists(path):
 			var loaded: Font = load(path)
 			if loaded is FontFile:
-				loaded.antialiasing = TextServer.FONT_ANTIALIASING_NONE
+				loaded.antialiasing = TextServer.FONT_ANTIALIASING_GRAY
 				loaded.hinting = TextServer.HINTING_NONE
-				loaded.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
-			return loaded
+			var variation := FontVariation.new()
+			variation.base_font = loaded
+			var features := {}
+			var text_server := TextServerManager.get_primary_interface()
+			for feature in FONT_DISABLED_FEATURES:
+				features[text_server.name_to_tag(feature)] = 0
+			variation.opentype_features = features
+			return variation
 	return null

@@ -9,7 +9,7 @@ Tanda 1, de prueba:
 
 | Archivo | Lienzo | Qué es |
 | --- | --- | --- |
-| `icon_email.kra` | 16×16 | Icono de la bandeja y sello de los correos: un sobre. |
+| `icon_email.kra` | 32×20 | Icono de la bandeja y sello de los correos: un sobre. Se ve a 32 px de ancho en la barra lateral y a 64 px junto al remitente. |
 | `panel_paper.kra` | 24×24 | Papel donde se lee el correo. Marco de 6 px; el centro se estira. |
 | `button_allow.kra` | 32×16 | Botón PERMITIR, sin texto. Bordes de 4 px; el centro se estira. |
 
