@@ -1,5 +1,12 @@
 # Coordinación del proyecto
 
+## Cierre del Día 7 sin atribuciones falsas — 19 de noviembre de 2026
+
+- Responsable: Luciano con Codex; rama existente `codex/fix-beta-findings`. Encargo confirmado: corregir la carta que atribuye éxito al atacante cuando el despido se debe a tres bloqueos de correos legítimos.
+- Archivos compartidos: traducción y pruebas de cartas. Se conservan los diez archivos de importación modificados previamente. Consulta de GitHub sin incidencias ni solicitudes abiertas; no se enviaron mensajes.
+- Criterio: el cierre debe ser válido para despidos por bloqueos erróneos, incidentes o ambos. Se usa una frase sobre los errores del turno, sin atribuir una causa que el cierre fijo no comprueba.
+- Verificación: la regresión falla con el texto anterior y pasa con el corregido; 18504 comprobaciones generales sin fallos. Turno real de la semilla 191119 completado con clics: 29 aciertos, tres bloqueos erróneos y cero incidentes. Carta revisada a 1280×720, completa y sin atribuciones falsas. Evidencia temporal en `.godot/bug_audit_fixed_letter.png` y `.godot/bug_audit_fixed_evidence.json`. Sin publicación remota.
+
 ## Correcciones de pruebas exploratorias — 19 de noviembre de 2026
 
 - Responsable: Luciano con Codex; rama `codex/fix-beta-findings`. Encargo: corregir los seis hallazgos confirmados de `docs/beta_testing_2026_11_19/report.md`.

@@ -275,7 +275,7 @@ BELL_CLOSING_D6_WARNING,"Cuando dos mensajes se parecen, la diferencia suele est
 BELL_CLOSING_D6_DISMISSAL,"Los detalles que hoy se pasaron por alto son los que buscan los atacantes.\n\nPor favor, entrega tu credencial en recepción."
 BELL_CLOSING_D7_RECOGNITION,"Cerraste la semana más difícil del departamento sin ceder ante ningún intento. Propondré tu nombre en la evaluación de fin de año.\n\nGracias por todo."
 BELL_CLOSING_D7_WARNING,"Terminaste la semana, y eso tiene mérito, pero los ataques que insisten seguirán llegando.\n\nLo hablaremos en la evaluación de fin de año."
-BELL_CLOSING_D7_DISMISSAL,"Insistir era precisamente la estrategia del atacante, y hoy le dio resultado.\n\nTalento Humano te espera para cerrar tu expediente."
+BELL_CLOSING_D7_DISMISSAL,"Los errores de este último turno superaron el límite permitido. No podrás continuar en la mesa de inspección.\n\nTalento Humano te espera para cerrar tu expediente."
 SENDER_PAYROLL,"Nómina"
 SENDER_HELP_DESK,"Mesa de ayuda TI"
 SENDER_HR,"Recursos Humanos"

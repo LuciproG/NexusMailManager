@@ -195,6 +195,24 @@ func test_letter_ignores_expected_field() -> void:
 		check_equal(changed.summary["letter"], original.summary["letter"], "La carta no depende de 'expected' (intento %d)" % attempt)
 
 
+## Regresión: tres bloqueos legítimos provocan despido aunque ningún ataque pase.
+func test_last_day_dismissal_does_not_invent_attack_success() -> void:
+	seed(191119)
+	var session := GameSession.new(data, 6, 0)
+	session.start()
+	while session.running:
+		var allowed: bool = session.evaluate(session.current_request())["should_allow"]
+		if allowed and session.false_blocks < 3:
+			allowed = false
+		session.decide(allowed)
+	check_equal(session.false_blocks, 3, "El caso reproduce tres bloqueos de correos legítimos")
+	check_equal(session.incidents, 0, "Ninguna amenaza fue permitida")
+	check(session.summary["game_over"], "Los tres bloqueos erróneos mantienen el despido")
+	var translations: Array = preload("res://scripts/core/loc.gd").build_translations("res://i18n/translations.csv")
+	var closing: String = translations[0].get_message(session.summary["letter"]["closing"])
+	check(not closing.contains("hoy le dio resultado"), "El cierre no debe atribuir éxito al atacante cuando todas sus amenazas fueron bloqueadas")
+
+
 func test_letter_is_stable_and_retry_resets() -> void:
 	var rng := RandomNumberGenerator.new()
 	seed(1234)
