@@ -1,10 +1,10 @@
 extends Control
-## Raíz del juego: cambia entre menú, briefing, turno y resumen.
+## Raíz del juego: cambia entre el menú y el cliente de correo. Cada día empieza
+## en el cliente con el correo urgente de instrucciones de José Bell.
 
 const UiKit := preload("res://scripts/ui/ui_kit.gd")
 const GameSession := preload("res://scripts/core/game_session.gd")
 const TitleScreen := preload("res://scripts/ui/title_screen.gd")
-const BriefingScreen := preload("res://scripts/ui/briefing_screen.gd")
 const ShiftScreen := preload("res://scripts/ui/shift_screen.gd")
 const SMOKE_TEST_FLAG := "--smoke-test"
 const SMOKE_DRIVER := "res://tests/smoke_driver.gd"
@@ -47,30 +47,22 @@ func show_title() -> void:
 
 func _on_day_selected(day_index: int) -> void:
 	money = int(GameData.data.get("config", {}).get("starting_money", 0))
-	show_briefing(day_index)
+	start_day(day_index)
 
 
-func show_briefing(day_index: int) -> void:
-	session = null
-	var screen := BriefingScreen.new()
-	screen.setup(day_index)
-	screen.start_requested.connect(start_shift.bind(day_index))
-	screen.back_requested.connect(show_title)
-	_set_screen(screen)
-
-
-func start_shift(day_index: int) -> void:
+## El turno no empieza hasta que el jugador lee las instrucciones y abre la
+## bandeja (ShiftScreen llama a session.start()).
+func start_day(day_index: int) -> void:
 	session = GameSession.new(GameData.data, day_index, money)
 	var screen := ShiftScreen.new()
 	screen.setup(session)
 	screen.next_requested.connect(_continue_shift)
-	screen.retry_requested.connect(show_briefing.bind(day_index))
+	screen.retry_requested.connect(start_day.bind(day_index))
 	screen.menu_requested.connect(show_title)
 	_set_screen(screen)
-	session.start()
 
 
 func _continue_shift() -> void:
 	if session != null and session.ended and session.summary.has_next_day:
 		money = session.money
-		show_briefing(session.day_index + 1)
+		start_day(session.day_index + 1)

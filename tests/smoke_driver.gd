@@ -187,7 +187,7 @@ func _play_shift(strategy: String, screenshot_name: String = "") -> void:
 	await _click(shift.nav_buttons[0])
 	if shift.directory_open:
 		_fail("La bandeja debe cerrar el directorio")
-	await _click(shift.message_buttons[1])
+	await _click(shift.message_row(1))
 	if shift.allow_button.is_visible_in_tree():
 		_fail("La vista previa no debe permitir tramitar otra solicitud")
 	await _click(shift.resume_button)
@@ -205,7 +205,7 @@ func _play_shift(strategy: String, screenshot_name: String = "") -> void:
 	# Comparación lado a lado: disponible desde el Día 6.
 	if session.day.get("compare", false):
 		await _click(shift.compare_button)
-		await _click(shift.message_buttons[2])
+		await _click(shift.message_row(2))
 		if not shift._compare_scroll.is_visible_in_tree() or _visible_text(shift.compare_view).size() < 4 or session.position != 0:
 			_fail("COMPARAR debe abrir otro correo junto al que está en turno")
 		if not shift.allow_button.is_visible_in_tree() or not shift.block_button.is_visible_in_tree():
@@ -349,6 +349,47 @@ func _check_longest_letter(screen: Control, assessment: String) -> void:
 	await _frames(2)
 
 
+## El día empieza con el correo urgente de José Bell: es el único de la lista,
+## no se puede decidir sobre él, se lee sin desplazar y nombra las reglas nuevas.
+func _check_briefing_mail(day_index: int) -> void:
+	var screen: Control = _main.current_screen
+	var day: Dictionary = GameData.data["days"][day_index]
+	var texts := _visible_text(screen)
+	if screen.message_buttons.size() != 1 or screen.allow_button.is_visible_in_tree() or not screen.start_button.is_visible_in_tree():
+		_fail("Antes de abrir la bandeja del Día %d solo debe verse el correo de instrucciones" % (day_index + 1))
+	if screen.session.running or not texts.has("jose.bell@nexus-asg.com"):
+		_fail("El correo de instrucciones del Día %d debe venir de José Bell sin empezar el turno" % (day_index + 1))
+	var body := ""
+	for text in texts:
+		if text.begins_with(Loc.text(String(day.briefing), GameData.text_args())):
+			body = text
+	if body.is_empty():
+		_fail("El correo del Día %d no incluye el texto del día" % (day_index + 1))
+	for rule_id in day.get("new_rules", []):
+		if not body.contains(Loc.text(String(GameData.data.rules[rule_id].title))):
+			_fail("El correo del Día %d no explica la regla nueva %s" % [day_index + 1, rule_id])
+	var bar: VScrollBar = screen._reader_scroll.get_v_scroll_bar()
+	if bar.max_value - bar.page > 1.0:
+		_fail("El correo de instrucciones del Día %d obliga a desplazar (%d px ocultos)" % [day_index + 1, int(bar.max_value - bar.page)])
+
+
+## Con la bandeja abierta el correo de instrucciones sigue en la lista y se
+## puede releer sin perder la solicitud en turno.
+func _check_briefing_reread() -> void:
+	var shift: Control = _main.current_screen
+	var row: Button = shift.message_row(shift.ROW_BRIEFING)
+	if row == null or shift.message_buttons.size() != shift.session.queue.size() + 1:
+		_fail("El correo de instrucciones debe seguir en la bandeja durante el turno")
+		return
+	await _click(row)
+	if shift.allow_button.is_visible_in_tree() or not shift.resume_button.is_visible_in_tree():
+		_fail("Releer las instrucciones no debe permitir decidir")
+	await _click(shift.resume_button)
+	if shift._selected != shift.session.position or not shift.allow_button.is_visible_in_tree():
+		_fail("Volver desde las instrucciones debe abrir la solicitud en turno")
+	print("OK     Correo urgente de instrucciones: se lee antes del turno y se puede releer")
+
+
 func UiKit_label(text: String) -> Label:
 	return preload("res://scripts/ui/ui_kit.gd").label(text, 25, "ink", true)
 
@@ -393,21 +434,22 @@ func _run() -> void:
 	if _expect_screen("title"):
 		await _screenshot("title")
 		await _check_title_menu()
+		# La sesión (y sus variantes al azar) se crea al abrir el día, antes
+		# del correo de instrucciones: la semilla va antes de cada apertura.
+		seed(1000)
 		await _click(_main.current_screen.play_button)
 	for day_index in day_count:
 		await _frames()
 		if not _expect_screen("briefing"):
 			break
 		await _screenshot("briefing_%d" % (day_index + 1))
-		for area in _main.current_screen.find_children("*", "ScrollContainer", true, false):
-			var briefing_bar: VScrollBar = area.get_v_scroll_bar()
-			if briefing_bar.max_value - briefing_bar.page > 1.0:
-				_fail("El briefing del Día %d obliga a desplazar para leerlo completo (%d px ocultos)" % [day_index + 1, int(briefing_bar.max_value - briefing_bar.page)])
-		seed(1000 + day_index)
+		await _check_briefing_mail(day_index)
 		await _click(_main.current_screen.start_button)
 		await _frames()
 		if not _expect_screen("shift"):
 			break
+		if day_index == 0:
+			await _check_briefing_reread()
 		await _play_shift("perfect", "shift_%d" % (day_index + 1))
 		await _frames()
 		if not _expect_screen("summary"):
@@ -419,6 +461,7 @@ func _run() -> void:
 			_fail("El día %d no terminó con todas las decisiones correctas: %s" % [day_index + 1, str(summary)])
 		print("OK     Día %d jugado de principio a fin: %d/%d correctas, saldo %d" % [day_index + 1, summary["correct"], summary["total"], summary["money_total"]])
 		if day_index + 1 < day_count:
+			seed(1000 + day_index + 1)
 			await _click(_main.current_screen.next_button)
 		else:
 			if _main.current_screen.next_button != null:
@@ -429,8 +472,8 @@ func _run() -> void:
 	await _frames()
 	if _expect_screen("title"):
 		await _click(_main.current_screen.choose_day_button)
-		await _click(_main.current_screen.day_buttons[0])
 		seed(1000)
+		await _click(_main.current_screen.day_buttons[0])
 		await _frames()
 		await _click(_main.current_screen.start_button)
 		await _frames()

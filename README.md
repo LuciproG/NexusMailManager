@@ -8,7 +8,7 @@ El motor y los Días 1 a 7 son jugables en el cliente de correo de NEXUS Adminis
 ## Concepto y ciclo
 El jugador es analista en la puerta de entrada digital de la empresa ficticia NEXUS Administrative Group. Inspecciona solicitudes una por una y decide PERMITIR o BLOQUEAR.
 
-1. Cada día comienza con un briefing que presenta las reglas nuevas. Las reglas se acumulan.
+1. Cada día empieza en el cliente de correo con un correo URGENTE de José Bell: el texto del día, las reglas nuevas, las novedades, cuántos correos hay en cola y el límite de errores. Las reglas se acumulan. La bandeja se abre con **Entendido: abrir la bandeja**, y el correo de instrucciones queda en la lista para releerlo durante el turno. Sustituye a la pantalla de briefing del encargo inicial.
 2. El reglamento y el directorio de empleados y cuentas empresariales se pueden consultar en cualquier momento. El directorio se abre en un panel lateral, junto al correo que estás leyendo (o los dos que comparas), y se cierra con **Cerrar**, con la bandeja o volviendo a pulsar **Directorio**. La pestaña **Referencias** solo aparece si una regla activa necesita esas listas.
 3. Abre los mensajes, inspecciona la dirección completa o la ficha adjunta y tramita la solicitud en turno. Puedes consultar otros mensajes y volver al pendiente. Cada decisión recibe la misma confirmación. El saldo y las incidencias se registran internamente.
 4. Cuando se vacía la cola, José Bell escribe desde `jose.bell@nexus-asg.com`. Sin errores envía un reconocimiento. Con uno o dos pide explicaciones. Al tercer error de cualquier tipo el despido queda decidido y se comunica al cierre. La carta combina una de cuatro aperturas por resultado, unas frases sobre los eventos, reclamos, reintentos y aplazamientos que de verdad ocurrieron en el turno, y un cierre propio del día. Desde el correo puedes reintentar, volver al menú o continuar al día siguiente si conservas el puesto.
@@ -84,7 +84,7 @@ data/                    Contenido del juego en JSON
 i18n/translations.csv    Único archivo con todo el texto visible (columna "es")
 scripts/core/            Carga de datos, traducción, arte, sesión del turno, utilidades
 scripts/rules/           Un validador por regla y su interfaz común (rule_validator.gd)
-scripts/ui/              Menú, briefing y cliente de correo con cierre de turno
+scripts/ui/              Menú y cliente de correo (instrucciones del día, turno y cierre)
 tests/                   Pruebas automáticas
 ```
 
@@ -245,7 +245,7 @@ Los Días 5 a 7 no añaden reglas: combinan dominio, clave, ubicación, hora y a
 
 **Comparar.** `"compare": true` muestra el botón COMPARAR: abre junto al correo en turno cualquier otro de la lista, para buscar la diferencia entre dos mensajes parecidos.
 
-**Novedades del briefing.** `"notes": [{ "title": "CLAVE", "text": "CLAVE" }]` añade avisos que no son reglas.
+**Novedades del día.** `"notes": [{ "title": "CLAVE", "text": "CLAVE" }]` añade avisos que no son reglas al correo de instrucciones de José Bell.
 
 **Límite de errores por día.** `"dismissal_error_limit"` en un día sustituye el valor de `game_config.json`.
 
