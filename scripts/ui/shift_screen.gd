@@ -8,6 +8,12 @@ signal menu_requested
 const UiKit := preload("res://scripts/ui/ui_kit.gd")
 const RequestView := preload("res://scripts/ui/request_view.gd")
 const ReferencePanel := preload("res://scripts/ui/reference_panel.gd")
+## Hueco de los iconos dibujados en la barra lateral: 64 px muestra al doble
+## un dibujo de 32 px de ancho y a cuatro veces uno de 16.
+const NAV_PIXEL_ICON_BOX := 64
+const NAV_ICONS := ["icon_email", "icon_rules", "icon_directory"]
+## Ancho de la barra lateral cuando lleva iconos dibujados (antes 286 px).
+const COMPACT_RAIL_WIDTH := 180
 ## Proporción del ancho que ocupa el directorio junto al panel de lectura.
 const DIRECTORY_RATIO := 0.55
 ## Tamaño del cuerpo de la carta de José Bell, para que quepa sin desplazar.
@@ -58,7 +64,7 @@ func _ready() -> void:
 	root.add_child(bar)
 	var top := UiKit.hbox(22)
 	bar.add_child(top)
-	top.add_child(UiKit.icon("logo", 52))
+	top.add_child(UiKit.icon("logo", Art.icon_size("logo", 52, 52)))
 	top.add_child(UiKit.label(GameData.data.company.name, 32, "accent"))
 	top.add_child(VSeparator.new())
 	top.add_child(UiKit.label(Loc.text("MAIL_APP"), 26))
@@ -71,8 +77,11 @@ func _ready() -> void:
 	var workspace := UiKit.hbox(0)
 	workspace.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	root.add_child(workspace)
-	var rail := UiKit.panel("document", "border", 18)
-	rail.custom_minimum_size.x = 286
+	var compact_rail := _nav_icons_drawn()
+	var rail := UiKit.panel("document", "border", 14 if compact_rail else 18)
+	# Con iconos dibujados la barra es estrecha (icono encima, texto debajo)
+	# para dejar más ancho al correo.
+	rail.custom_minimum_size.x = COMPACT_RAIL_WIDTH if compact_rail else 286
 	workspace.add_child(rail)
 	var nav := UiKit.vbox(12)
 	rail.add_child(nav)
@@ -85,8 +94,8 @@ func _ready() -> void:
 		_add_nav(nav, reference_panel.get_tab_title(tab), icon_name)
 	nav.add_child(UiKit.spacer())
 	nav.add_child(HSeparator.new())
-	nav.add_child(UiKit.label(Loc.text("MAIL_ACCOUNT"), 22))
-	nav.add_child(UiKit.label(GameData.data.company.domain, 21, "accent"))
+	nav.add_child(UiKit.label(Loc.text("MAIL_ACCOUNT"), 18 if compact_rail else 22, "text", compact_rail))
+	nav.add_child(UiKit.label(GameData.data.company.domain, 17 if compact_rail else 21, "accent", compact_rail))
 
 	_mail_columns = UiKit.hbox(0)
 	_mail_columns.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -151,14 +160,32 @@ func _add_nav(nav: VBoxContainer, caption: String, icon_name: String) -> void:
 	var button := UiKit.button(caption, Vector2(0, 68), 23)
 	button.icon = Art.icon_texture(icon_name)
 	button.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	# 32 px: un icono dibujado de 16 o 32 px de ancho se ve nítido sin
-	# ensanchar la barra lateral.
-	button.add_theme_constant_override("icon_max_width", Art.icon_size(icon_name, 32, 30))
+	var icon_size: int = Art.icon_size(icon_name, NAV_PIXEL_ICON_BOX, 30)
+	button.add_theme_constant_override("icon_max_width", icon_size)
 	button.add_theme_constant_override("h_separation", 12)
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	# Con iconos dibujados, el icono va encima del texto: así se muestra al
+	# doble (64 px) sin ensanchar la barra lateral ni estrechar el correo.
+	if _nav_icons_drawn():
+		button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+		button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+		button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		button.add_theme_constant_override("h_separation", 6)
+		button.add_theme_font_size_override("font_size", 19)
+		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		button.custom_minimum_size.y = NAV_PIXEL_ICON_BOX + 80
 	button.pressed.connect(_open_folder.bind(nav_buttons.size()))
 	nav_buttons.append(button)
 	nav.add_child(button)
+
+
+## Si algún icono de la barra lateral está dibujado, todos los botones usan
+## la disposición con el icono encima, para que la barra se vea uniforme.
+func _nav_icons_drawn() -> bool:
+	for icon_name in NAV_ICONS:
+		if Art.icon_size(icon_name, NAV_PIXEL_ICON_BOX, 0) > 0:
+			return true
+	return false
 
 
 ## 0 es la bandeja; los demás índices son pestañas del material de consulta.

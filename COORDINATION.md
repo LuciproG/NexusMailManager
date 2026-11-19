@@ -190,3 +190,14 @@ Cada persona debe pedir a su agente que consulte las novedades.
 - Fuente: Pixelify Sans, descargada del repositorio oficial de Google Fonts, como `art/font.ttf`, con su licencia SIL OFL 1.1 en `art/font_licencia.txt`. Cubre los 90 caracteres del CSV. Se desactivan las ligaduras («fi» se veía como una «A») y se usa suavizado en grises (sin él algunas letras se deformaban).
 - Verificación: 18143 comprobaciones sin fallos y recorrido de interfaz de los siete días superado sin ventana, ambos sobre `main` con la #11. Con ventana a 1920×1080 se revisaron capturas con las cuatro piezas y la fuente. La captura a 1280×720 con la fuente definitiva no se repitió: el recorrido a 1280×720 pasó antes de desactivar las ligaduras y cambiar el suavizado.
 - Pendientes: tandas 2 a 4 (demás iconos, paneles oscuros, botones neutros); los textos pequeños se ven finos a 1280×720.
+
+## Iconos, paneles oscuros y menú principal ilustrado — 19 de noviembre de 2026
+
+- Responsable: Krex69 con Claude Code. Rama: `claude/pixel-art-batch-1` (misma solicitud de cambios #12). `main` no tenía cambios nuevos al subir.
+- Tanda 2 de Krex69: logo de NEXUS (24×24), reglamento y directorio (32×32; el portapapeles se ensanchó a 25 px de dibujo, con el original en `art_source/versiones/`). Se quita `icon_app` de la lista.
+- Barra lateral: con los iconos dibujados se muestran a ×2 encima del texto y la barra se estrecha a 180 px para dejar más ancho al correo.
+- Tanda 3: `panel_document` dibujado (azul marino con remaches). Los tres paneles oscuros pasan a 16×16 con marco de 4 px para que los remaches no se repitan en el centro estirado; plantillas regeneradas para `panel_panel` y `panel_panel_alt`, aún sin dibujar.
+- Menú principal nuevo (`scripts/ui/title_screen.gd`): la ilustración `menu_scene` de Krex69 (160×90, nuevo tipo de pieza `illustration`, a ×12 en 1920×1080) ocupa toda la pantalla. Arriba, logo y una línea de terminal que se escribe sola; abajo, Nuevo turno, Elegir día, Cómo jugar, Créditos y Salir. Las tres secciones se abren en un panel central y se cierran con Volver o Esc. Sin ilustración se dibuja una cuadrícula. El conversor avisa si una ilustración tiene huecos transparentes.
+- Pruebas: el recorrido de interfaz abre cada sección del menú, comprueba que cabe sin desplazar y que Esc vuelve; `test_art.gd` cubre el tipo `illustration`.
+- Verificación: 18171 comprobaciones sin fallos; recorrido de interfaz superado sin ventana y con ventana a 1280×720, con capturas del menú y sus secciones revisadas.
+- Pendientes: nombre definitivo del juego (Krex69 lo decide; «Nexus Mail Manager» queda provisional), paleta (azul marino o tonos cálidos), `panel_panel`, `panel_panel_alt` y botones neutros.

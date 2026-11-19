@@ -31,7 +31,7 @@ Requiere Godot 4.7.2 (versión estándar, no .NET).
 
 En la PC de presentación, abre `play.cmd` para jugar o `editor.cmd` para editar. Ambos están en la carpeta local `2026-11-12/ten/outputs` y usan este repositorio.
 
-El juego se maneja solo con el mouse. Desde el menú se puede empezar en el Día 1 o saltar a cualquier día.
+El juego se maneja solo con el mouse. El menú principal ocupa toda la pantalla con la ilustración del escritorio del analista (`art/menu_scene.png`, 160×90 mostrada a ×12). Arriba aparecen el logo y una línea de terminal que se escribe sola; abajo, la fila de opciones (Nuevo turno, Elegir día, Cómo jugar, Créditos y Salir). Elegir día, Cómo jugar y Créditos se abren en un panel central sobre la escena oscurecida, y se cierran con Volver o Esc. Nuevo turno empieza en el Día 1; Elegir día permite saltar a cualquier día.
 
 Desde una terminal, con el ejecutable de Godot en el PATH como `godot`:
 

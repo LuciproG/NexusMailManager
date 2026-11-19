@@ -5,14 +5,13 @@
     "panel_paper": { "kind": "panel", "size": [24, 24], "slice": 6, "box": "paper", "batch": 1, "description": "Papel donde se lee el correo. Marco de 6 px; el centro se estira." },
     "button_allow": { "kind": "button", "size": [32, 16], "slice": 4, "button": "allow", "batch": 1, "description": "Botón PERMITIR sin texto. Bordes de 4 px; el centro se estira." },
 
-    "logo": { "kind": "icon", "size": [16, 16], "batch": 2, "description": "Logo de NEXUS en la barra superior y el menú." },
-    "icon_directory": { "kind": "icon", "size": [16, 16], "batch": 2, "description": "Icono del directorio de empleados." },
-    "icon_rules": { "kind": "icon", "size": [16, 16], "batch": 2, "description": "Icono del reglamento." },
-    "icon_app": { "kind": "icon", "size": [16, 16], "batch": 2, "description": "Icono de la aplicación." },
+    "logo": { "kind": "icon", "size": [24, 24], "batch": 2, "description": "Logo de NEXUS. Se ve a 48 px en la barra superior y a 144 px en el menú." },
+    "icon_directory": { "kind": "icon", "size": [32, 32], "batch": 2, "description": "Icono del directorio de empleados en la barra lateral, a 32 px como el sobre." },
+    "icon_rules": { "kind": "icon", "size": [32, 32], "batch": 2, "description": "Icono del reglamento en la barra lateral, a 32 px como el sobre." },
 
-    "panel_document": { "kind": "panel", "size": [24, 24], "slice": 6, "box": "document", "batch": 3, "description": "Ficha del remitente, adjuntos, filas de la bandeja y barra lateral." },
-    "panel_panel": { "kind": "panel", "size": [24, 24], "slice": 6, "box": "panel", "batch": 3, "description": "Paneles oscuros: barra superior, lista de mensajes y briefing." },
-    "panel_panel_alt": { "kind": "panel", "size": [24, 24], "slice": 6, "box": "panel_alt", "batch": 3, "description": "Fila o botón de navegación seleccionado." },
+    "panel_document": { "kind": "panel", "size": [16, 16], "slice": 4, "box": "document", "batch": 3, "description": "Ficha del remitente, adjuntos, filas de la bandeja y barra lateral. Oscuro: lleva texto claro encima. Marco de 4 px; el centro se estira." },
+    "panel_panel": { "kind": "panel", "size": [16, 16], "slice": 4, "box": "panel", "batch": 3, "description": "Fondos oscuros: barra superior, lista de mensajes, briefing y sello del sobre. Lleva texto claro encima. Marco de 4 px; el centro se estira." },
+    "panel_panel_alt": { "kind": "panel", "size": [16, 16], "slice": 4, "box": "panel_alt", "batch": 3, "description": "Fila de la bandeja o botón de la barra lateral seleccionado: un poco más claro que panel_document. Marco de 4 px; el centro se estira." },
 
     "button_block": { "kind": "button", "size": [32, 16], "slice": 4, "button": "block", "batch": 4, "description": "Botón BLOQUEAR sin texto." },
     "button_neutral": { "kind": "button", "size": [32, 16], "slice": 4, "button": "neutral", "batch": 4, "description": "Botones comunes: POSPONER, COMPARAR, menús." },
@@ -21,6 +20,8 @@
     "button_block_hover": { "kind": "button", "size": [32, 16], "slice": 4, "button": "block", "state": "hover", "batch": 4, "optional": true, "description": "BLOQUEAR con el mouse encima." },
     "button_block_pressed": { "kind": "button", "size": [32, 16], "slice": 4, "button": "block", "state": "pressed", "batch": 4, "optional": true, "description": "BLOQUEAR pulsado." },
     "button_neutral_hover": { "kind": "button", "size": [32, 16], "slice": 4, "button": "neutral", "state": "hover", "batch": 4, "optional": true, "description": "Botón común con el mouse encima." },
-    "button_neutral_pressed": { "kind": "button", "size": [32, 16], "slice": 4, "button": "neutral", "state": "pressed", "batch": 4, "optional": true, "description": "Botón común pulsado." }
+    "button_neutral_pressed": { "kind": "button", "size": [32, 16], "slice": 4, "button": "neutral", "state": "pressed", "batch": 4, "optional": true, "description": "Botón común pulsado." },
+
+    "menu_scene": { "kind": "illustration", "size": [160, 90], "batch": 5, "optional": true, "description": "Ilustración del menú principal: el escritorio del analista de noche (monitor con un sobre, sellos, café, credencial y la ciudad por la ventana). Opaca, sin transparencias. Se ve a ×4 (640×360) sobre la terminal de bienvenida." }
   }
 }

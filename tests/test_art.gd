@@ -4,7 +4,7 @@ extends "res://tests/test_suite.gd"
 
 const ArtScript := preload("res://scripts/core/art.gd")
 const ArtImport := preload("res://scripts/core/art_import.gd")
-const KINDS := ["icon", "panel", "button"]
+const KINDS := ["icon", "panel", "button", "illustration"]
 const BUTTON_KINDS := ["allow", "block", "neutral"]
 const STATES := ["", "hover", "pressed"]
 
@@ -62,6 +62,11 @@ func test_check_piece_reports_problems() -> void:
 	check(not ArtImport.check_piece("icon_email", null, pieces)["errors"].is_empty(), "Un archivo ilegible es un error")
 	var opaque_icon := ArtImport.check_piece("icon_email", _solid(Vector2i(32, 20), Color.WHITE), pieces)
 	check(opaque_icon["errors"].is_empty() and opaque_icon["warnings"].size() == 1, "Un icono sin transparencia avisa del fondo visible")
+	var scene_report := ArtImport.check_piece("menu_scene", _solid(Vector2i(160, 90), Color(0.1, 0.15, 0.2)), pieces)
+	check(scene_report["errors"].is_empty() and scene_report["warnings"].is_empty(), "Una ilustración opaca pasa sin avisos")
+	var holed := _solid(Vector2i(160, 90), Color(0.1, 0.15, 0.2))
+	holed.set_pixel(10, 10, Color(0, 0, 0, 0))
+	check_equal(ArtImport.check_piece("menu_scene", holed, pieces)["warnings"].size(), 1, "Una ilustración con huecos transparentes avisa")
 	var soft := _solid(Vector2i(32, 20), Color(0, 0, 0, 0))
 	soft.set_pixel(4, 4, Color(1, 1, 1, 1))
 	soft.set_pixel(5, 4, Color(1, 1, 1, 0.5))

@@ -57,6 +57,9 @@ static func check_piece(piece_name: String, image: Image, pieces: Dictionary) ->
 					partial += 1
 	if piece.get("kind", "") == "icon" and transparent == 0:
 		warnings.append("no tiene píxeles transparentes: ¿quedó visible la capa de fondo?")
+	# Las ilustraciones son escenas completas: un hueco transparente dejaría ver el panel.
+	if piece.get("kind", "") == "illustration" and transparent > 0 and transparent < image.get_width() * image.get_height():
+		warnings.append("tiene %d píxeles transparentes: una ilustración debe pintarse entera" % transparent)
 	if transparent == image.get_width() * image.get_height():
 		errors.append("está vacía (todo transparente)")
 	if partial > 0:
