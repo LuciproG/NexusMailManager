@@ -331,7 +331,7 @@ Pon en `art/` un archivo con el mismo nombre que el que quieres reemplazar (`png
 - **Sin guardado de progreso.** Al volver al menú el saldo se reinicia.
 - **Sin sonido, animaciones ni tutorial interactivo.**
 - **Los Días 5 a 7 no se han probado con jugadores.** El despido sigue a los tres errores aunque esos días tienen entre 19 y 30 correos; puede resultar demasiado exigente.
-- **Con el directorio abierto no se ve la lista de mensajes.** Para elegir otro correo que comparar hay que cerrar el directorio; la comparación ya abierta se conserva. En la comparación con el directorio abierto, los dos paneles son más estrechos y un correo largo puede pedir desplazamiento dentro de su panel.
+- **Directorio y comparación.** Activar COMPARAR cierra el directorio para mostrar la lista. Después se puede volver a abrir el directorio conservando ambos correos. Releer las instrucciones sale de la comparación. El segundo clic de un doble clic se ignora para evitar decisiones y navegación accidentales.
 - **Código de empleado y clave de correo pueden coincidir en texto.** La clave `NX-1005` de Camila Ortega se parece al código `NX-1005` de Sara Benítez. Son campos distintos y los validadores no los confunden, pero un jugador podría hacerlo. No se cambiaron claves para no alterar los datos de los correos.
 - **El recorrido de interfaz sin ventana fuerza 1920×1080.** Sin eso Godot usa una vista cuadrada de 1920×1920 y no detecta desbordamientos verticales.
 - La revisión gráfica cubrió 1280×720 y 1920×1080 en formato 16:9.

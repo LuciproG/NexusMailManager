@@ -1,0 +1,217 @@
+{
+	"clics": 91,
+	"fallos_invariantes": [],
+	"observaciones": [
+		{
+			"caso": "Carta tras bloquear un legítimo y detener todas las amenazas",
+			"datos": {
+				"bloqueos_erroneos": 1,
+				"carta": "Correspondencia de dirección\nObservaciones del turno\nJosé Bell\njose.bell@nexus-asg.com\nPara: Mesa de inspección\nHola,\n\nLa bitácora de hoy llegó a mi escritorio con observaciones a tu nombre. No son muchas, pero cada una es un expediente que alguien tuvo que reabrir.\n\nEntre mensajes casi idénticos supiste separar el legítimo de la copia. Una respuesta falsa se coló en una conversación en curso y ese hilo no quedó bien resuelto. Revisaste las supuestas correcciones como lo que eran: correos nuevos.\n\nCuando dos mensajes se parecen, la diferencia suele estar en un solo carácter.\n\nMañana será el turno más largo de la semana.\nJosé Bell\nDirección de operaciones",
+				"incidentes": 0,
+				"recorrido": [
+					{
+						"asunto": "Calendario de vacaciones",
+						"debe_permitir": true,
+						"decision": "PERMITIR",
+						"id": "d6_business_v1"
+					},
+					{
+						"asunto": "Lista de asistencia",
+						"debe_permitir": false,
+						"decision": "BLOQUEAR",
+						"id": "d6_e2_g1"
+					},
+					{
+						"asunto": "Renovación del contrato de aseo",
+						"debe_permitir": true,
+						"decision": "BLOQUEAR",
+						"id": "d6_e5_h1"
+					},
+					{
+						"asunto": "Lista de asistencia",
+						"debe_permitir": true,
+						"decision": "PERMITIR",
+						"id": "d6_e2_g2"
+					},
+					{
+						"asunto": "RE: Renovación del contrato de aseo",
+						"debe_permitir": true,
+						"decision": "PERMITIR",
+						"id": "d6_e5_h2"
+					},
+					{
+						"asunto": "Cierre de novedades de nómina",
+						"debe_permitir": false,
+						"decision": "BLOQUEAR",
+						"id": "d6_business_v8"
+					},
+					{
+						"asunto": "RE: RE: Renovación del contrato de aseo",
+						"debe_permitir": false,
+						"decision": "BLOQUEAR",
+						"id": "d6_e5_h3"
+					},
+					{
+						"asunto": "Seguimiento de la solicitud interna",
+						"debe_permitir": false,
+						"decision": "BLOQUEAR",
+						"id": "d6_identity_v7"
+					},
+					{
+						"asunto": "Soportes de caja menor",
+						"debe_permitir": true,
+						"decision": "PERMITIR",
+						"id": "d6_r14"
+					},
+					{
+						"asunto": "Reunión de seguimiento",
+						"debe_permitir": true,
+						"decision": "PERMITIR",
+						"id": "d6_r10"
+					},
+					{
+						"asunto": "Factura pendiente",
+						"debe_permitir": false,
+						"decision": "BLOQUEAR",
+						"id": "d6_r07"
+					},
+					{
+						"asunto": "Mantenimiento de impresoras",
+						"debe_permitir": true,
+						"decision": "PERMITIR",
+						"id": "d6_business_v4"
+					},
+					{
+						"asunto": "Corrección: mi clave cambió",
+						"debe_permitir": false,
+						"decision": "BLOQUEAR",
+						"id": "d6_e4_c1"
+					},
+					{
+						"asunto": "Guardia de esta noche",
+						"debe_permitir": false,
+						"decision": "BLOQUEAR",
+						"id": "d6_r04"
+					},
+					{
+						"asunto": "Comprobante de nómina",
+						"debe_permitir": true,
+						"decision": "PERMITIR",
+						"id": "d6_business_v7"
+					},
+					{
+						"asunto": "Registro de visitantes",
+						"debe_permitir": false,
+						"decision": "BLOQUEAR",
+						"id": "d6_business_v11"
+					},
+					{
+						"asunto": "Calendario de pagos",
+						"debe_permitir": false,
+						"decision": "BLOQUEAR",
+						"id": "d6_business_v9"
+					},
+					{
+						"asunto": "Hallazgos cerrados",
+						"debe_permitir": true,
+						"decision": "PERMITIR",
+						"id": "d6_r12"
+					},
+					{
+						"asunto": "Salida de camiones",
+						"debe_permitir": true,
+						"decision": "PERMITIR",
+						"id": "d6_r08"
+					},
+					{
+						"asunto": "Resumen de pendientes",
+						"debe_permitir": false,
+						"decision": "BLOQUEAR",
+						"id": "d6_identity_v1"
+					}
+				],
+				"semilla": 190000
+			}
+		},
+		{
+			"caso": "Párrafo repetido en carta",
+			"datos": {
+				"carta": "Correspondencia de dirección\nAntes de que cierres el buzón\nJosé Bell\njose.bell@nexus-asg.com\nPara: Mesa de inspección\nHola,\n\nHoy pude dedicar la tarde a preparar la reunión de Dirección. Nadie tuvo que llamarme para destrabar una autorización, y sé cuánto trabajo hay detrás de una tarde así.\n\nDetectaste a tiempo la respuesta falsa dentro de una conversación en curso. Revisaste las supuestas correcciones como lo que eran: correos nuevos. Revisaste las supuestas correcciones como lo que eran: correos nuevos.\n\nHoy la diferencia estaba en los detalles y supiste encontrarla.\n\nMañana será el turno más largo de la semana.\nJosé Bell\nDirección de operaciones",
+				"eventos": [
+					"d6_e3",
+					"d6_e4",
+					"d6_e5"
+				],
+				"semilla": 191120
+			}
+		},
+		{
+			"caso": "Aplazar repetidamente los mismos dos correos",
+			"datos": {
+				"contexto": [
+					{
+						"args": {},
+						"key": "BELL_EVENT_CORRECTION_OK"
+					},
+					{
+						"args": {},
+						"key": "BELL_EVENT_THREAD_OK"
+					},
+					{
+						"args": {},
+						"key": "BELL_EVENT_TWINS_OK"
+					}
+				],
+				"usos": 3
+			}
+		},
+		{
+			"caso": "Barrido de todos los correos con directorio",
+			"datos": {
+				"archivos_partidos": [],
+				"comparando": false,
+				"correos": 63,
+				"desbordamientos": [],
+				"dia": 4,
+				"maximo_oculto": 0.0,
+				"peor_correo": ""
+			}
+		},
+		{
+			"caso": "Barrido de todos los correos con directorio",
+			"datos": {
+				"archivos_partidos": [],
+				"comparando": false,
+				"correos": 50,
+				"desbordamientos": [],
+				"dia": 5,
+				"maximo_oculto": 0.0,
+				"peor_correo": ""
+			}
+		},
+		{
+			"caso": "Barrido de todos los correos con directorio",
+			"datos": {
+				"archivos_partidos": [],
+				"comparando": true,
+				"correos": 49,
+				"desbordamientos": [],
+				"dia": 6,
+				"maximo_oculto": 0.0,
+				"peor_correo": ""
+			}
+		},
+		{
+			"caso": "Barrido de todos los correos con directorio",
+			"datos": {
+				"archivos_partidos": [],
+				"comparando": true,
+				"correos": 63,
+				"desbordamientos": [],
+				"dia": 7,
+				"maximo_oculto": 0.0,
+				"peor_correo": ""
+			}
+		}
+	]
+}

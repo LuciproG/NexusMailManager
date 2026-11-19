@@ -107,7 +107,9 @@ func test_letter_context_reflects_real_shift() -> void:
 					check(outcome.has(request_id), tag + ": '%s' figura en la carta sin haber llegado" % request_id)
 					if outcome.has(request_id) and not outcome[request_id]:
 						clean = false
-				expected_keys.append(group["letter"]["ok" if clean else "missed"])
+				var expected_key: String = group["letter"]["ok" if clean else "missed"]
+				if not expected_keys.has(expected_key):
+					expected_keys.append(expected_key)
 				seen_ok = seen_ok or clean
 				seen_missed = seen_missed or not clean
 			# Cada evento elegido llegó y quedó anotado.
@@ -120,7 +122,9 @@ func test_letter_context_reflects_real_shift() -> void:
 			var postponed_lines := 1 if session.postpones_used > 0 and expected_keys.size() < limit else 0
 			check_equal(keys.size(), mini(expected_keys.size(), limit) + postponed_lines, tag + ": número de frases de contexto")
 			check(keys.size() <= limit, tag + ": la carta respeta el límite de frases")
-			for i in mini(expected_keys.size(), limit):
+			for key in keys:
+				check(keys.count(key) == 1, tag + ": las frases no se repiten")
+			for i in mini(mini(expected_keys.size(), limit), keys.size()):
 				check_equal(keys[i], expected_keys[i], tag + ": frase de contexto %d" % i)
 	check(seen_ok and seen_missed, "Las pruebas recorren eventos resueltos y no resueltos")
 
@@ -189,6 +193,24 @@ func test_letter_ignores_expected_field() -> void:
 		var changed := GameSession.new(altered, 5, 0)
 		_play(changed, "random", rng)
 		check_equal(changed.summary["letter"], original.summary["letter"], "La carta no depende de 'expected' (intento %d)" % attempt)
+
+
+## Regresión: tres bloqueos legítimos provocan despido aunque ningún ataque pase.
+func test_last_day_dismissal_does_not_invent_attack_success() -> void:
+	seed(191119)
+	var session := GameSession.new(data, 6, 0)
+	session.start()
+	while session.running:
+		var allowed: bool = session.evaluate(session.current_request())["should_allow"]
+		if allowed and session.false_blocks < 3:
+			allowed = false
+		session.decide(allowed)
+	check_equal(session.false_blocks, 3, "El caso reproduce tres bloqueos de correos legítimos")
+	check_equal(session.incidents, 0, "Ninguna amenaza fue permitida")
+	check(session.summary["game_over"], "Los tres bloqueos erróneos mantienen el despido")
+	var translations: Array = preload("res://scripts/core/loc.gd").build_translations("res://i18n/translations.csv")
+	var closing: String = translations[0].get_message(session.summary["letter"]["closing"])
+	check(not closing.contains("hoy le dio resultado"), "El cierre no debe atribuir éxito al atacante cuando todas sus amenazas fueron bloqueadas")
 
 
 func test_letter_is_stable_and_retry_resets() -> void:

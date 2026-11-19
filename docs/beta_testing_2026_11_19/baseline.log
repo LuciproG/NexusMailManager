@@ -1,0 +1,52 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+OK     test_validators.gd: 239 comprobaciones, 0 fallos
+OK     test_data.gd: 7542 comprobaciones, 0 fallos
+OK     test_session.gd: 7376 comprobaciones, 0 fallos
+OK     test_letters.gd: 2883 comprobaciones, 0 fallos
+ERROR: ZIPPacker must be opened before use.
+   at: start_file (modules/zip/zip_packer.cpp:71)
+   GDScript backtrace (most recent call first):
+       [0] test_reads_krita_files (res://tests/test_art.gd:84)
+       [1] run (res://tests/test_suite.gd:19)
+       [2] _init (res://tests/run_tests.gd:25)
+ERROR: ZIPPacker must be opened before use.
+   at: write_file (modules/zip/zip_packer.cpp:127)
+   GDScript backtrace (most recent call first):
+       [0] test_reads_krita_files (res://tests/test_art.gd:85)
+       [1] run (res://tests/test_suite.gd:19)
+       [2] _init (res://tests/run_tests.gd:25)
+ERROR: ZIPPacker must be opened before use.
+   at: close_file (modules/zip/zip_packer.cpp:133)
+   GDScript backtrace (most recent call first):
+       [0] test_reads_krita_files (res://tests/test_art.gd:86)
+       [1] run (res://tests/test_suite.gd:19)
+       [2] _init (res://tests/run_tests.gd:25)
+ERROR: ZIPPacker must be opened before use.
+   at: start_file (modules/zip/zip_packer.cpp:71)
+   GDScript backtrace (most recent call first):
+       [0] test_reads_krita_files (res://tests/test_art.gd:87)
+       [1] run (res://tests/test_suite.gd:19)
+       [2] _init (res://tests/run_tests.gd:25)
+ERROR: ZIPPacker must be opened before use.
+   at: write_file (modules/zip/zip_packer.cpp:127)
+   GDScript backtrace (most recent call first):
+       [0] test_reads_krita_files (res://tests/test_art.gd:88)
+       [1] run (res://tests/test_suite.gd:19)
+       [2] _init (res://tests/run_tests.gd:25)
+ERROR: ZIPPacker must be opened before use.
+   at: close_file (modules/zip/zip_packer.cpp:133)
+   GDScript backtrace (most recent call first):
+       [0] test_reads_krita_files (res://tests/test_art.gd:89)
+       [1] run (res://tests/test_suite.gd:19)
+       [2] _init (res://tests/run_tests.gd:25)
+ERROR: ZIPPacker cannot be closed because it is not open.
+   at: close (modules/zip/zip_packer.cpp:49)
+   GDScript backtrace (most recent call first):
+       [0] test_reads_krita_files (res://tests/test_art.gd:90)
+       [1] run (res://tests/test_suite.gd:19)
+       [2] _init (res://tests/run_tests.gd:25)
+FALLA  test_art.gd: 133 comprobaciones, 2 fallos
+    - test_reads_krita_files: Se crea un .kra de prueba
+    - test_reads_krita_files: Se lee la imagen combinada del .kra
+Total: 18173 comprobaciones, 2 fallos
