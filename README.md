@@ -31,7 +31,7 @@ Requiere Godot 4.7.2 (versión estándar, no .NET).
 
 En la PC de presentación, abre `play.cmd` para jugar o `editor.cmd` para editar. Ambos están en la carpeta local `2026-11-12/ten/outputs` y usan este repositorio.
 
-El juego se maneja solo con el mouse. El menú principal ocupa toda la pantalla con la ilustración del escritorio del analista (`art/menu_scene.png`, 160×90 mostrada a ×12). Arriba aparecen el logo y una línea de terminal que se escribe sola; abajo, la fila de opciones (Nuevo turno, Elegir día, Cómo jugar, Créditos y Salir). Elegir día, Cómo jugar y Créditos se abren en un panel central sobre la escena oscurecida, y se cierran con Volver o Esc. Nuevo turno empieza en el Día 1; Elegir día permite saltar a cualquier día.
+El juego se maneja solo con el mouse. El menú principal ocupa toda la pantalla con la ilustración del escritorio del analista (`art/menu_scene.png`, 160×90 mostrada a ×12). La escena se anima sin arte adicional (`scripts/ui/menu_scene_motion.gd`): el aviso del monitor destella, la pantalla respira con una línea de barrido, las ventanas de la ciudad se apagan y encienden, parpadean la baliza de la antena y el piloto del monitor, y sale vapor de la taza. Los efectos se localizan por los colores del dibujo; si un color deja de aparecer, ese efecto no se ve. Arriba aparecen el logo y una línea de terminal que se escribe sola; abajo, la fila de opciones (Nuevo turno, Elegir día, Cómo jugar, Créditos y Salir). Elegir día, Cómo jugar y Créditos se abren en un panel central sobre la escena oscurecida, y se cierran con Volver o Esc. Nuevo turno empieza en el Día 1; Elegir día permite saltar a cualquier día.
 
 Desde una terminal, con el ejecutable de Godot en el PATH como `godot`:
 
@@ -329,7 +329,7 @@ Pon en `art/` un archivo con el mismo nombre que el que quieres reemplazar (`png
 ## Problemas conocidos
 - **No se ha probado una exportación.** Al exportar hay que incluir los archivos de datos con el filtro `*.json` en «Recursos» del ajuste de exportación; de lo contrario el juego exportado no encuentra `data/` ni `art/palette.json`.
 - **Sin guardado de progreso.** Al volver al menú el saldo se reinicia.
-- **Sin sonido, animaciones ni tutorial interactivo.**
+- **Sin sonido ni tutorial interactivo.** Las únicas animaciones son las del menú principal.
 - **Los Días 5 a 7 no se han probado con jugadores.** El despido sigue a los tres errores aunque esos días tienen entre 19 y 30 correos; puede resultar demasiado exigente.
 - **Directorio y comparación.** Activar COMPARAR cierra el directorio para mostrar la lista. Después se puede volver a abrir el directorio conservando ambos correos. Releer las instrucciones sale de la comparación. El segundo clic de un doble clic se ignora para evitar decisiones y navegación accidentales.
 - **Código de empleado y clave de correo pueden coincidir en texto.** La clave `NX-1005` de Camila Ortega se parece al código `NX-1005` de Sara Benítez. Son campos distintos y los validadores no los confunden, pero un jugador podría hacerlo. No se cambiaron claves para no alterar los datos de los correos.

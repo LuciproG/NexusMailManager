@@ -1,6 +1,7 @@
 extends Control
 ## Menú principal sobre la ilustración del escritorio del analista (art/menu_scene.png),
-## que ocupa toda la pantalla. Arriba, el logo con una línea de terminal que se escribe sola;
+## que ocupa toda la pantalla y se anima sin arte extra (menu_scene_motion.gd). Arriba,
+## el logo con una línea de terminal que se escribe sola;
 ## abajo, la fila de opciones. Elegir día, Cómo jugar y Créditos se abren en un panel central
 ## sobre la escena oscurecida. Sin ilustración se usa un fondo de cuadrícula.
 
@@ -8,6 +9,7 @@ signal day_selected(day_index: int)
 signal quit_requested
 
 const UiKit := preload("res://scripts/ui/ui_kit.gd")
+const MenuSceneMotion := preload("res://scripts/ui/menu_scene_motion.gd")
 const SCENE_ART := "menu_scene"
 const SCREEN_MARGIN := 40
 ## La cabecera empieza a la derecha de la planta de la ilustración para no taparla.
@@ -28,6 +30,8 @@ const CREDIT_LINES := [
 ]
 
 var screen_id := "title"
+## Animación sobre la ilustración (null sin ilustración).
+var scene_motion: Control
 var play_button: Button
 var choose_day_button: Button
 var how_to_button: Button
@@ -78,6 +82,10 @@ func _add_background() -> void:
 	scene.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	scene.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(scene)
+	scene_motion = MenuSceneMotion.new()
+	scene_motion.setup(texture)
+	scene_motion.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(scene_motion)
 
 
 ## Logo, título y la línea de terminal, sobre una placa translúcida.
