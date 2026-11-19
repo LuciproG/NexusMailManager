@@ -1,5 +1,14 @@
 # Coordinación del proyecto
 
+## Animación del menú principal — 19 de noviembre de 2026
+
+- Responsable: Francisco con Claude Code; rama `claude/menu-animation` creada desde `main` tras integrar la solicitud #14. Sin conflictos con esa solicitud: no toca el menú.
+- Archivos: `scripts/ui/menu_scene_motion.gd` (nuevo), `scripts/ui/title_screen.gd`, `tests/smoke_driver.gd` y README. La ilustración no cambia.
+- La capa lee los colores de `art/menu_scene.png` y repinta píxeles encima: el aviso del monitor destella, la pantalla respira con una línea de barrido, las ventanas de la ciudad se apagan y encienden, parpadean la baliza y el piloto del monitor, y sale vapor de la taza. Usa su propio generador aleatorio para no alterar las semillas del recorrido de interfaz.
+- El aviso destella en lugar de apagarse porque el sobre tiene un hueco recortado a su alrededor.
+- Verificación: 18504 comprobaciones sin fallos y recorrido de los siete días superado; el recorrido comprueba que la capa encuentra las ventanas y el aviso. Seis capturas del menú en ventana revisadas.
+- Exportación: Francisco informa que otra persona descargó el zip exportado y jugó sin problemas. La exportación final debe regenerarse antes del 26 de noviembre.
+
 ## Cierre del Día 7 sin atribuciones falsas — 19 de noviembre de 2026
 
 - Responsable: Luciano con Codex; rama existente `codex/fix-beta-findings`. Encargo confirmado: corregir la carta que atribuye éxito al atacante cuando el despido se debe a tres bloqueos de correos legítimos.

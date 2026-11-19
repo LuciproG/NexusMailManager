@@ -71,6 +71,8 @@ func _screenshot(file_name: String) -> void:
 ## sin desplazar y Esc vuelve a la pantalla de inicio.
 func _check_title_menu() -> void:
 	var title: Control = _main.current_screen
+	if title.scene_motion != null and (title.scene_motion.window_count() == 0 or not title.scene_motion.has_alert()):
+		_fail("La animación del menú no encontró las ventanas o el aviso del dibujo")
 	var checks := [[title.choose_day_button, "days"], [title.how_to_button, "how_to"], [title.credits_button, "credits"]]
 	for check in checks:
 		await _click(check[0])
