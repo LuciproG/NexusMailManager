@@ -201,3 +201,12 @@ Cada persona debe pedir a su agente que consulte las novedades.
 - Pruebas: el recorrido de interfaz abre cada sección del menú, comprueba que cabe sin desplazar y que Esc vuelve; `test_art.gd` cubre el tipo `illustration`.
 - Verificación: 18171 comprobaciones sin fallos; recorrido de interfaz superado sin ventana y con ventana a 1280×720, con capturas del menú y sus secciones revisadas.
 - Pendientes: nombre definitivo del juego (Krex69 lo decide; «Nexus Mail Manager» queda provisional), paleta (azul marino o tonos cálidos), `panel_panel`, `panel_panel_alt` y botones neutros.
+
+## Correo urgente de instrucciones al empezar cada día — 19 de noviembre de 2026
+
+- Responsable: Krex69 con Claude Code. Rama: `claude/bell-briefing-mail`, desde `main` (`7fe1fac`).
+- Decisión de Krex69: el correo urgente de José Bell **sustituye** a la pantalla de briefing que pide FABLE_PROMPT.md («Cada día empieza con una pantalla de briefing»). FABLE_PROMPT.md no se modifica; este registro y el README dejan constancia del cambio.
+- Cada día abre directamente el cliente de correo (`ShiftScreen` con `screen_id` "briefing"). La lista solo muestra el correo «URGENTE · Sin leer» de José Bell con el texto del día, las reglas nuevas, las novedades (`notes`), las reglas vigentes, el tamaño de la cola y el límite de errores del día. Botones: **Entendido: abrir la bandeja** (llama a `session.start()`) y **Volver al menú**. Con la bandeja abierta el correo sigue arriba como «Instrucciones del día» y se puede releer.
+- Se elimina `scripts/ui/briefing_screen.gd` y sus textos `BRIEFING_*` salvo `BRIEFING_BACK`. `main.gd` pasa a `start_day()`. La sesión (y la elección de variantes al azar) se crea al abrir el día, antes de leer las instrucciones.
+- Pruebas: el recorrido de interfaz comprueba en los siete días que solo está el correo de instrucciones, que viene de José Bell, que nombra las reglas nuevas y que se lee sin desplazar; en el Día 1, que se relee durante el turno sin poder decidir. La semilla del recorrido se fija antes de abrir cada día.
+- Verificación: 18174 comprobaciones sin fallos; recorrido de interfaz superado sin ventana y con ventana a 1280×720, con capturas de los siete correos revisadas.

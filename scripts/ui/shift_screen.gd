@@ -18,13 +18,25 @@ const COMPACT_RAIL_WIDTH := 180
 const DIRECTORY_RATIO := 0.55
 ## Tamaño del cuerpo de la carta de José Bell, para que quepa sin desplazar.
 const LETTER_BODY_SIZE := 25
+## Las instrucciones del día traen reglas completas: cuerpo algo menor para leerlas sin desplazar.
+const BRIEFING_BODY_SIZE := 23
 
-var screen_id := "shift"
+## Índices de las filas especiales de la lista: la carta de cierre y el
+## correo urgente de instrucciones con el que empieza cada día.
+const ROW_LETTER := -1
+const ROW_BRIEFING := -2
+
+## "briefing" mientras se lee el correo urgente de José Bell; "shift" con la
+## bandeja abierta; "summary" al cerrar el turno.
+var screen_id := "briefing"
 var session: RefCounted
 var summary: Dictionary = {}
 var allow_button: Button
 var block_button: Button
 var resume_button: Button
+## Abre la bandeja tras leer las instrucciones del día.
+var start_button: Button
+var briefing_back_button: Button
 var postpone_button: Button
 var compare_button: Button
 var compare_view: VBoxContainer
@@ -50,6 +62,7 @@ var _selected := 0
 var _comparing := false
 var _compare_scroll: ScrollContainer
 var _bell: Dictionary = {}
+var _briefing: Dictionary = {}
 
 
 func setup(game_session: RefCounted) -> void:
@@ -147,6 +160,12 @@ func _ready() -> void:
 	resume_button = UiKit.button(Loc.text("MAIL_RETURN"))
 	resume_button.pressed.connect(_open_current)
 	_actions.add_child(resume_button)
+	briefing_back_button = UiKit.button(Loc.text("BRIEFING_BACK"), Vector2(280, 104), 24)
+	briefing_back_button.pressed.connect(func() -> void: menu_requested.emit())
+	_actions.add_child(briefing_back_button)
+	start_button = UiKit.decision_button(Loc.text("MAIL_BRIEFING_START"), "allow")
+	start_button.pressed.connect(_begin_shift)
+	_actions.add_child(start_button)
 	reference_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	reference_panel.directory_close_button.pressed.connect(close_directory)
 	workspace.add_child(reference_panel)
@@ -154,6 +173,55 @@ func _ready() -> void:
 	session.request_changed.connect(_on_request_changed)
 	session.finished.connect(_on_finished)
 	session.mail_arrived.connect(_on_mail_arrived)
+	_briefing = _build_briefing()
+	if session.running or session.ended:
+		_open_current()
+	else:
+		_refresh_list()
+		_show_message(ROW_BRIEFING)
+
+
+## Correo urgente de José Bell con las instrucciones del día: el texto del
+## día, las reglas nuevas, las novedades y lo que se juega en el turno.
+func _build_briefing() -> Dictionary:
+	var day: Dictionary = session.day
+	var args: Dictionary = GameData.text_args()
+	var paragraphs := PackedStringArray([Loc.text(String(day.get("briefing", "")), args)])
+	var new_rules: Array = day.get("new_rules", [])
+	for rule_id in new_rules:
+		var rule: Dictionary = GameData.data["rules"].get(rule_id, {})
+		paragraphs.append(Loc.text("MAIL_BRIEFING_RULE", {
+			"title": Loc.text(String(rule.get("title", ""))),
+			"text": Loc.text(String(rule.get("text", "")), args)}))
+	for note in day.get("notes", []):
+		paragraphs.append(Loc.text("MAIL_BRIEFING_NOTE", {
+			"title": Loc.text(String(note.get("title", ""))),
+			"text": Loc.text(String(note.get("text", "")), args)}))
+	var previous_rules: int = session.active_rules.size() - new_rules.size()
+	if previous_rules > 0:
+		paragraphs.append(Loc.text("MAIL_BRIEFING_ACTIVE", {"count": previous_rules}))
+	paragraphs.append(Loc.text("MAIL_BRIEFING_SHIFT", {"count": session.queue.size(), "limit": session.error_limit()}))
+	var boss: Dictionary = GameData.data.employees[GameData.data.company.supervisor_id]
+	var subject := Loc.text("MAIL_BRIEFING_SUBJECT", {"day": int(day.id), "title": Loc.text(String(day.get("title", "")))})
+	return {"type": "email", "fields": {"subject": subject, "body": "\n\n".join(paragraphs),
+		"sender_name": boss.name, "sender_address": boss.email}}
+
+
+## Abre la bandeja: empieza el turno con la primera solicitud de la cola.
+func _begin_shift() -> void:
+	if session.running or session.ended:
+		return
+	screen_id = "shift"
+	_status.text = Loc.text("MAIL_QUEUE_OPENED", {"count": session.queue.size()})
+	session.start()
+
+
+## Fila de la lista para un índice de la cola (o ROW_LETTER / ROW_BRIEFING).
+func message_row(index: int) -> Button:
+	for row in message_buttons:
+		if row.get_meta("index") == index:
+			return row
+	return null
 
 
 func _add_nav(nav: VBoxContainer, caption: String, icon_name: String) -> void:
@@ -271,7 +339,7 @@ func _set_comparing(enabled: bool) -> void:
 func _open_current() -> void:
 	_set_comparing(false)
 	_refresh_list()
-	_show_message(-1 if session.ended else session.position)
+	_show_message(ROW_LETTER if session.ended else session.position)
 	# Si el directorio estaba abierto junto al correo, sigue abierto.
 	if not directory_open:
 		_open_folder(0)
@@ -279,13 +347,15 @@ func _open_current() -> void:
 
 
 func _reveal_current() -> void:
-	var index := 0 if session.ended else int(session.position)
-	var row := message_buttons[index]
+	var row := message_row(ROW_LETTER if session.ended else int(session.position))
+	if row == null:
+		return
 	var tree := get_tree()
 	await tree.process_frame
 	await tree.process_frame
 	if is_instance_valid(row) and row.is_inside_tree():
-		if index == 0:
+		# Al principio de la cola se ve también el correo de instrucciones.
+		if session.ended or session.position == 0:
 			_list_scroll.scroll_vertical = 0
 		else:
 			_list_scroll.ensure_control_visible(row)
@@ -319,10 +389,18 @@ func _show_message(index: int) -> void:
 		return
 	_selected = index
 	_reader_scroll.scroll_vertical = 0
-	var request: Dictionary = _bell if index == -1 else session.queue[index]
-	request_view.body_font_size = LETTER_BODY_SIZE if index == -1 else 0
-	request_view.show_request(request, index + 1, session.queue.size())
-	if index == -1:
+	var request: Dictionary
+	match index:
+		ROW_LETTER:
+			request = _bell
+		ROW_BRIEFING:
+			request = _briefing
+		_:
+			request = session.queue[index]
+	var from_bell := index < 0
+	request_view.body_font_size = (BRIEFING_BODY_SIZE if index == ROW_BRIEFING else LETTER_BODY_SIZE) if from_bell else 0
+	request_view.show_request(request, maxi(index + 1, 0), session.queue.size())
+	if from_bell:
 		request_view.add_child(UiKit.label(Loc.text("MAIL_SIGNATURE", {"name": request.fields.sender_name}), 25, "ink", true))
 	_refresh_actions()
 	for row in message_buttons:
@@ -334,7 +412,10 @@ func _refresh_actions() -> void:
 	var current: bool = session.running and _selected == session.position
 	allow_button.visible = current
 	block_button.visible = current
-	resume_button.visible = not current and not session.ended
+	var reading_briefing: bool = not session.running and not session.ended
+	resume_button.visible = not current and session.running
+	start_button.visible = reading_briefing
+	briefing_back_button.visible = reading_briefing
 	postpone_button.visible = current and session.postpone_limit() > 0
 	postpone_button.disabled = not session.can_postpone()
 	postpone_button.text = Loc.text("BUTTON_POSTPONE", {"count": session.postpones_left()})
@@ -357,7 +438,12 @@ func _refresh_list() -> void:
 	UiKit.clear(_list)
 	message_buttons.clear()
 	if session.ended:
-		_add_row(-1, _bell, "MAIL_END_NOTE")
+		_add_row(ROW_LETTER, _bell, "MAIL_END_NOTE")
+	# El correo de instrucciones sigue en la bandeja para releerlo durante el turno.
+	var reading_briefing: bool = not session.running and not session.ended
+	_add_row(ROW_BRIEFING, _briefing, "MAIL_URGENT" if reading_briefing else "MAIL_BRIEFING_READ", "warning" if reading_briefing else "accent")
+	if reading_briefing:
+		return
 	var count: int = session.position if session.ended else session.queue.size()
 	for i in count:
 		var state := "MAIL_WAITING"
@@ -368,7 +454,7 @@ func _refresh_list() -> void:
 		_add_row(i, session.queue[i], state)
 
 
-func _add_row(index: int, request: Dictionary, state: String) -> void:
+func _add_row(index: int, request: Dictionary, state: String, state_color: String = "accent") -> void:
 	var fields: Dictionary = request.fields
 	var info: Dictionary = GameData.data.request_types[request.type]
 	var row := UiKit.button("", Vector2(0, 0))
@@ -377,7 +463,7 @@ func _add_row(index: int, request: Dictionary, state: String) -> void:
 	var sender := UiKit.label(Loc.text(str(fields.get("sender_name", fields.get("employee_name", info.title)))), 24, "text", true)
 	pad.add_child(sender)
 	pad.add_child(UiKit.label(Loc.text(str(fields.get("subject", info.title))), 21, "text_dim", true))
-	pad.add_child(UiKit.label(Loc.text(state), 18, "accent"))
+	pad.add_child(UiKit.label(Loc.text(state), 18, state_color))
 	var frame := MarginContainer.new()
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for side in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
