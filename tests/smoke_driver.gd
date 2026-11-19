@@ -67,6 +67,30 @@ func _screenshot(file_name: String) -> void:
 
 
 ## Usa coordenadas de la interfaz para detectar botones ocultos o cubiertos.
+## Recorre las secciones del menú principal: cada botón muestra su panel, todo cabe
+## sin desplazar y Esc vuelve a la pantalla de inicio.
+func _check_title_menu() -> void:
+	var title: Control = _main.current_screen
+	var checks := [[title.choose_day_button, "days"], [title.how_to_button, "how_to"], [title.credits_button, "credits"]]
+	for check in checks:
+		await _click(check[0])
+		if title.current_section != check[1] or not title.sections[check[1]].visible:
+			_fail("El menú no muestra la sección '%s'" % check[1])
+		await _screenshot("title_" + check[1])
+		for area in title.sections[check[1]].find_children("*", "ScrollContainer", true, false):
+			var bar: VScrollBar = area.get_v_scroll_bar()
+			if bar.max_value - bar.page > 1.0:
+				_fail("La sección '%s' del menú obliga a desplazar (%d px ocultos)" % [check[1], int(bar.max_value - bar.page)])
+	var escape := InputEventAction.new()
+	escape.action = "ui_cancel"
+	escape.pressed = true
+	get_viewport().push_input(escape)
+	await _frames()
+	if title.current_section != "home":
+		_fail("Esc no devuelve el menú a la pantalla de inicio")
+	print("OK     Menú principal: secciones Elegir día, Cómo jugar y Créditos")
+
+
 func _click(button: Button) -> void:
 	var point := button.get_global_rect().get_center()
 	if not button.is_visible_in_tree() or not get_viewport().get_visible_rect().has_point(point):
@@ -368,6 +392,7 @@ func _run() -> void:
 	# 1. Campaña completa con decisiones perfectas.
 	if _expect_screen("title"):
 		await _screenshot("title")
+		await _check_title_menu()
 		await _click(_main.current_screen.play_button)
 	for day_index in day_count:
 		await _frames()
@@ -403,6 +428,7 @@ func _run() -> void:
 	# 2. Fin del juego por tres errores acumulados, y repetir el día.
 	await _frames()
 	if _expect_screen("title"):
+		await _click(_main.current_screen.choose_day_button)
 		await _click(_main.current_screen.day_buttons[0])
 		seed(1000)
 		await _frames()

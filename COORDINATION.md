@@ -181,3 +181,23 @@ Cada persona debe pedir a su agente que consulte las novedades.
 - Pruebas: `tests/test_art.gd` (lista de piezas coherente, avisos y errores del conversor, lectura de un `.kra` armado como ZIP, plantillas, agrandado sin mezclar colores, estilos con y sin pieza).
 - Verificación: 14063 comprobaciones sin fallos al terminar el soporte; con tres `.kra` falsos el conversor generó los PNG, el recorrido de interfaz pasó con ventana a 1280×720 y 1920×1080 y las capturas mostraron papel, botón e icono dibujados. Las piezas falsas se borraron; el recorrido final sin piezas se registra en la solicitud de cambios.
 - Pendientes: los dibujos reales; con piezas de borde ancho puede hacer falta ajustar rellenos, porque el contenido nunca se acerca al borde más que el marco dibujado. Con Krita no se probó un `.kra` real, solo archivos con su misma estructura.
+
+## Primeras piezas pixel art y fuente Pixelify Sans — 18 de noviembre de 2026
+
+- Responsable: Krex69 con Claude Code. Rama: `claude/pixel-art-batch-1`, creada desde `main` (`1a0234b`, tras la #11). La #11 no toca los archivos de esta rama; las pruebas se ejecutaron sobre la combinación.
+- Dibujos de Krex69 en Krita: papel del correo (`panel_paper`), botones PERMITIR y BLOQUEAR (`button_allow`, `button_block`) y sobre (`icon_email`). Origen en `art_source/`, PNG convertidos en `art/`. Ajustes al integrarlos: centro del papel en el beige del borde para que los textos grises se lean, píxeles de la plantilla borrados de las esquinas de los botones y sobre centrado en su lienzo. Las versiones originales quedan en `art_source/versiones/`.
+- El sobre pasa a 32×20 (antes 16×16) para admitir más detalle. Los iconos dibujados se muestran al mayor múltiplo entero de su ancho que quepa: 32 px en la barra lateral y 64 px en el sello junto al remitente, que reduce su relleno para no alargar la cabecera (`Art.icon_size()`).
+- Fuente: Pixelify Sans, descargada del repositorio oficial de Google Fonts, como `art/font.ttf`, con su licencia SIL OFL 1.1 en `art/font_licencia.txt`. Cubre los 90 caracteres del CSV. Se desactivan las ligaduras («fi» se veía como una «A») y se usa suavizado en grises (sin él algunas letras se deformaban).
+- Verificación: 18143 comprobaciones sin fallos y recorrido de interfaz de los siete días superado sin ventana, ambos sobre `main` con la #11. Con ventana a 1920×1080 se revisaron capturas con las cuatro piezas y la fuente. La captura a 1280×720 con la fuente definitiva no se repitió: el recorrido a 1280×720 pasó antes de desactivar las ligaduras y cambiar el suavizado.
+- Pendientes: tandas 2 a 4 (demás iconos, paneles oscuros, botones neutros); los textos pequeños se ven finos a 1280×720.
+
+## Iconos, paneles oscuros y menú principal ilustrado — 19 de noviembre de 2026
+
+- Responsable: Krex69 con Claude Code. Rama: `claude/pixel-art-batch-1` (misma solicitud de cambios #12). `main` no tenía cambios nuevos al subir.
+- Tanda 2 de Krex69: logo de NEXUS (24×24), reglamento y directorio (32×32; el portapapeles se ensanchó a 25 px de dibujo, con el original en `art_source/versiones/`). Se quita `icon_app` de la lista.
+- Barra lateral: con los iconos dibujados se muestran a ×2 encima del texto y la barra se estrecha a 180 px para dejar más ancho al correo.
+- Tanda 3: `panel_document` dibujado (azul marino con remaches). Los tres paneles oscuros pasan a 16×16 con marco de 4 px para que los remaches no se repitan en el centro estirado; plantillas regeneradas para `panel_panel` y `panel_panel_alt`, aún sin dibujar.
+- Menú principal nuevo (`scripts/ui/title_screen.gd`): la ilustración `menu_scene` de Krex69 (160×90, nuevo tipo de pieza `illustration`, a ×12 en 1920×1080) ocupa toda la pantalla. Arriba, logo y una línea de terminal que se escribe sola; abajo, Nuevo turno, Elegir día, Cómo jugar, Créditos y Salir. Las tres secciones se abren en un panel central y se cierran con Volver o Esc. Sin ilustración se dibuja una cuadrícula. El conversor avisa si una ilustración tiene huecos transparentes.
+- Pruebas: el recorrido de interfaz abre cada sección del menú, comprueba que cabe sin desplazar y que Esc vuelve; `test_art.gd` cubre el tipo `illustration`.
+- Verificación: 18171 comprobaciones sin fallos; recorrido de interfaz superado sin ventana y con ventana a 1280×720, con capturas del menú y sus secciones revisadas.
+- Pendientes: nombre definitivo del juego (Krex69 lo decide; «Nexus Mail Manager» queda provisional), paleta (azul marino o tonos cálidos), `panel_panel`, `panel_panel_alt` y botones neutros.
