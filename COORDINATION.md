@@ -1,5 +1,15 @@
 # Coordinación del proyecto
 
+## Botón neutro y paneles oscuros dibujados — 20 de noviembre de 2026
+
+- Responsable: Francisco con Claude Code; rama `claude/art-batch-4` desde `main`.
+- Arte de Francisco: `button_neutral` (botones comunes, menú, POSPONER y COMPARAR), `panel_panel` (barra superior, lista de mensajes y paneles oscuros) y `panel_panel_alt` (fila seleccionada y botón activo de la barra lateral). Con esto están dibujadas todas las piezas obligatorias de `art/pieces.json`; faltan solo las opcionales de estado de los botones.
+- Los tres dibujos se guardaron sobre plantillas; se movieron a `art_source/` y las plantillas se restauraron. Las esquinas con guías semitransparentes de la plantilla quedaron transparentes, como en los botones PERMITIR y BLOQUEAR.
+- `scripts/ui/request_view.gd`: el sello del icono junto al remitente conserva el estilo liso con 4 px de relleno. El marco dibujado de `panel_panel` exige 16 px y la cabecera crecía 24 px: el correo de instrucciones del Día 5 obligaba a desplazar 23 px a 1280×720.
+- Se añaden las plantillas de la tanda 4 (estados opcionales de los botones y `button_neutral`).
+- Verificación: 18504 comprobaciones sin fallos; recorrido de interfaz superado sin ventana y con ventana a 1280×720; capturas del menú, la bandeja, el correo de Bell del Día 5 y el cierre revisadas.
+- Aviso para Luciano: Godot importa las capturas de `docs/beta_testing_2026_11_19/` y genera archivos `.import` y `.uid` sin seguimiento. No se tocaron; un `docs/.gdignore` evitaría la importación y que entren en la exportación.
+
 ## Sellos y botones animados en el menú principal — 20 de noviembre de 2026
 
 - Responsable: Francisco con Claude Code; rama `claude/menu-stamps-buttons` desde `main`.
