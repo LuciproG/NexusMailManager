@@ -1,5 +1,13 @@
 # Coordinación del proyecto
 
+## Sellos y botones animados en el menú principal — 20 de noviembre de 2026
+
+- Responsable: Francisco con Claude Code; rama `claude/menu-stamps-buttons` desde `main`.
+- Archivos: `scripts/ui/menu_scene_motion.gd`, `scripts/ui/menu_button_fx.gd` (nuevo), `scripts/ui/title_screen.gd`, `tests/smoke_driver.gd` y README. La ilustración no cambia.
+- Escena: los sellos PERMITIR y BLOQUEAR del escritorio se levantan por turnos con sombra y golpean la mesa con chispas; el sobre salta de vez en cuando; las nubes se desplazan tras los edificios y cruza un avión. A pedido de Francisco se descartaron el reflejo animado del escritorio y las motas de polvo.
+- Botones del menú: entran subiendo uno tras otro; al pasar el ratón muestran una flecha de píxeles y una franja de luz; la sección abierta conserva la flecha; destellan al pulsarlos y el borde de Nuevo turno late para invitar a jugar.
+- Verificación: 18504 comprobaciones sin fallos y recorrido de los siete días superado; el recorrido comprueba que la capa encuentra ventanas, nubes, los dos sellos y el aviso. Capturas de cada efecto y de cada estado de los botones revisadas.
+
 ## Animación del menú principal — 19 de noviembre de 2026
 
 - Responsable: Francisco con Claude Code; rama `claude/menu-animation` creada desde `main` tras integrar la solicitud #14. Sin conflictos con esa solicitud: no toca el menú.
