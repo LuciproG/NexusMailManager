@@ -40,6 +40,16 @@ func show_request(request: Dictionary, number: int, total: int) -> void:
 	# relleno para no superar el alto de la cabecera.
 	var icon_size: int = Art.icon_size(str(type_info.icon), 64, 36)
 	var stamp := UiKit.panel("panel", "border", 12 if icon_size <= 36 else 4)
+	if icon_size > 36:
+		# El marco dibujado de panel_panel pide 16 px de relleno y la cabecera
+		# crecería; con 4 px el icono lo taparía igual, así que va liso.
+		var flat := StyleBoxFlat.new()
+		flat.bg_color = Art.color("panel")
+		flat.border_color = Art.color("border")
+		flat.set_border_width_all(2)
+		flat.anti_aliasing = false
+		flat.set_content_margin_all(4)
+		stamp.add_theme_stylebox_override("panel", flat)
 	stamp.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	stamp.add_child(UiKit.icon(str(type_info.icon), icon_size))
 	header.add_child(stamp)
