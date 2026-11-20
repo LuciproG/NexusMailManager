@@ -10,11 +10,16 @@ signal quit_requested
 
 const UiKit := preload("res://scripts/ui/ui_kit.gd")
 const MenuSceneMotion := preload("res://scripts/ui/menu_scene_motion.gd")
+const MenuButtonFx := preload("res://scripts/ui/menu_button_fx.gd")
 const SCENE_ART := "menu_scene"
 const SCREEN_MARGIN := 40
 ## La cabecera empieza a la derecha de la planta de la ilustración para no taparla.
 const HEADER_LEFT := 264
 const MENU_BUTTON_SIZE := Vector2(250, 76)
+## Entrada de la fila de opciones: cuánto suben, desfase entre botones y duración.
+const ENTRANCE_RISE := 36.0
+const ENTRANCE_STAGGER := 0.07
+const ENTRANCE_TIME := 0.32
 const SECTION_PANEL_SIZE := Vector2(1240, 820)
 ## Caracteres por segundo al escribir la línea de terminal y pausa entre líneas.
 const TYPE_SPEED := 45.0
@@ -45,6 +50,7 @@ var current_section := "home"
 
 var _menu_group := ButtonGroup.new()
 var _section_buttons := {}
+var _menu_buttons: Array[Button] = []
 var _overlay: Control
 var _terminal: Label
 var _boot_lines := PackedStringArray()
@@ -63,6 +69,7 @@ func _ready() -> void:
 	_add_overlay(args)
 	_add_menu_row()
 	show_section("home")
+	_play_entrance()
 
 
 func _add_background() -> void:
@@ -122,7 +129,7 @@ func _add_menu_row() -> void:
 	row.offset_bottom = -SCREEN_MARGIN
 	row.offset_top = -SCREEN_MARGIN - MENU_BUTTON_SIZE.y
 	add_child(row)
-	play_button = _menu_button("TITLE_PLAY")
+	play_button = _menu_button("TITLE_PLAY", true)
 	play_button.pressed.connect(func() -> void: day_selected.emit(0))
 	play_button.disabled = GameData.day_count() == 0
 	row.add_child(play_button)
@@ -137,8 +144,32 @@ func _add_menu_row() -> void:
 	row.add_child(quit_button)
 
 
-func _menu_button(key: String) -> Button:
-	return UiKit.button(Loc.text(key), MENU_BUTTON_SIZE, 30)
+## "invite" hace latir el borde para que se note por dónde empezar.
+func _menu_button(key: String, invite: bool = false) -> Button:
+	var button := UiKit.button(Loc.text(key), MENU_BUTTON_SIZE, 30)
+	var fx := MenuButtonFx.new()
+	button.add_child(fx)
+	fx.setup(button, invite)
+	_menu_buttons.append(button)
+	return button
+
+
+## Los botones suben a su sitio y aparecen uno tras otro. Espera un cuadro para
+## que la fila ya haya colocado los botones.
+func _play_entrance() -> void:
+	for button in _menu_buttons:
+		button.modulate.a = 0.0
+	await get_tree().process_frame
+	if not is_inside_tree():
+		return
+	for index in _menu_buttons.size():
+		var button := _menu_buttons[index]
+		var resting_y := button.position.y
+		button.position.y = resting_y + ENTRANCE_RISE
+		var tween := button.create_tween().set_parallel()
+		tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tween.tween_property(button, "position:y", resting_y, ENTRANCE_TIME).set_delay(index * ENTRANCE_STAGGER)
+		tween.tween_property(button, "modulate:a", 1.0, ENTRANCE_TIME).set_delay(index * ENTRANCE_STAGGER)
 
 
 func _section_button(key: String, section: String) -> Button:
