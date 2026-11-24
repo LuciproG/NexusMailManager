@@ -153,7 +153,7 @@ func test_variants_change_content_without_mutating_data() -> void:
 			var events: Array = session.active_events.duplicate()
 			events.sort()
 			seen[str(ids) + str(events)] = true
-			check_equal(session.queue.size(), data.days[day_index].requests.size(), "La cantidad de correos se mantiene")
+			check(session.queue.size() <= session.mail_limit(), "La bandeja inicial respeta el tope de correos")
 		check(seen.size() > 1, "Cambia el contenido (variantes o eventos), no solo el orden")
 		check_equal(JSON.stringify(data.days[day_index]), before, "La selección no modifica el banco de datos")
 
@@ -183,7 +183,67 @@ func test_subjects_do_not_repeat_within_a_day() -> void:
 					repeated = subject
 				subjects[subject] = true
 			check(repeated.is_empty(), "Día %d, semilla %d: se repite el asunto '%s'" % [index + 1, attempt, repeated])
-			check_equal(session.queue.size(), data["days"][index]["requests"].size(), "Día %d: una solicitud por plantilla" % (index + 1))
+			var templates: Array = data["days"][index]["requests"]
+			check(session.queue.size() <= templates.size(), "Día %d: como mucho una solicitud por plantilla" % (index + 1))
+
+
+## Todos los días caben en 10 correos (15 con avalancha), contando eventos y
+## los seguimientos que lleguen, decida lo que decida el jugador.
+func test_daily_mail_limit() -> void:
+	for index in data["days"].size():
+		var largest := 0
+		for strategy in ["perfect", "allow_all", "block_all", "wrong"]:
+			for attempt in 25:
+				seed(12000 + attempt)
+				var session := GameSession.new(data, index)
+				var limit := session.mail_limit()
+				check(limit == 10 or (limit == 15 and _has_avalanche(session)), "Día %d: tope de 10, o 15 con avalancha" % (index + 1))
+				_play(session, strategy)
+				largest = maxi(largest, int(session.summary["total"]))
+				check(int(session.summary["total"]) <= limit, "Día %d (%s, semilla %d): %d correos superan el tope de %d" % [index + 1, strategy, attempt, session.summary["total"], limit])
+		check(largest >= 8, "Día %d: el turno no se queda corto (máximo visto %d)" % [index + 1, largest])
+
+
+## Cada día trae al menos dos fraudes de su regla nueva (en los días sin regla
+## nueva, al menos dos fraudes), entre la bandeja inicial y los eventos.
+func test_each_day_has_two_frauds_of_its_rule() -> void:
+	for index in data["days"].size():
+		for attempt in 60:
+			seed(13000 + attempt)
+			var session := GameSession.new(data, index)
+			var frauds := 0
+			for request in session.queue:
+				if session.is_key_fraud(request):
+					frauds += 1
+			for arrival in session._arrivals:
+				if session.is_key_fraud(arrival["request"]):
+					frauds += 1
+			check(frauds >= GameSession.MIN_KEY_FRAUDS, "Día %d, semilla %d: solo %d fraudes de la regla del día" % [index + 1, attempt, frauds])
+
+
+## Primera semilla cuya bandeja inicial del día incluye todos los "ids".
+func _seed_with(day_index: int, ids: Array) -> int:
+	for attempt in 2000:
+		seed(attempt)
+		var queue_ids := _queue_ids(GameSession.new(data, day_index))
+		if ids.all(func(request_id: String) -> bool: return queue_ids.has(request_id)):
+			return attempt
+	check(false, "Ninguna bandeja del Día %d incluye %s" % [day_index + 1, str(ids)])
+	return 0
+
+
+func _queue_ids(session: RefCounted) -> Array:
+	var ids: Array = []
+	for request in session.queue:
+		ids.append(request["id"])
+	return ids
+
+
+func _has_avalanche(session: RefCounted) -> bool:
+	for event in session.day.get("events", []):
+		if event.get("avalanche", false) and session.active_events.has(event["id"]):
+			return true
+	return false
 
 
 func test_every_variant_can_be_selected() -> void:
@@ -191,7 +251,7 @@ func test_every_variant_can_be_selected() -> void:
 		var seen := {}
 		for attempt in 300:
 			seed(9000 + attempt)
-			for request in GameSession.build_queue(data["days"][index]["requests"]):
+			for request in GameSession.new(data, index).queue:
 				seen[request["id"]] = true
 		for template in data["days"][index]["requests"]:
 			check(seen.has(template["id"]), "La solicitud base '%s' puede salir" % template["id"])
@@ -256,12 +316,19 @@ func test_events_are_chosen_at_random_and_fully_delivered() -> void:
 			seed(300 + attempt)
 			var session := GameSession.new(data, index)
 			check_equal(session.active_events.size(), int(day["event_count"]), "Día %d: cantidad de eventos del turno" % (index + 1))
-			var expected_mails: int = day["requests"].size()
+			var expected_mails: int = session.queue.size()
 			for event in day["events"]:
 				if session.active_events.has(event["id"]):
 					expected_mails += event["requests"].size()
 					seen_events[event["id"]] = true
-			check_equal(session.queue.size(), day["requests"].size(), "Día %d: los eventos no están en la bandeja al empezar" % (index + 1))
+			var event_ids := {}
+			for event in day["events"]:
+				for request in event["requests"]:
+					event_ids[request["id"]] = true
+			var early := false
+			for request in session.queue:
+				early = early or event_ids.has(request["id"])
+			check(not early, "Día %d: los eventos no están en la bandeja al empezar" % (index + 1))
 			_play(session, "perfect")
 			check(session.ended and session._arrivals.is_empty(), "Día %d: no quedan correos sin entregar" % (index + 1))
 			check(session.summary["total"] >= expected_mails, "Día %d: llegaron todos los correos de los eventos" % (index + 1))
@@ -324,7 +391,8 @@ func test_spread_events_keep_their_order() -> void:
 func test_attacker_retries_only_after_a_block() -> void:
 	var template := _find(6, "d7_r02")
 	check(not template.get("follow_ups", []).is_empty(), "El Día 7 tiene un ataque que insiste")
-	seed(11)
+	var retry_seed := _seed_with(6, ["d7_r02"])
+	seed(retry_seed)
 	var blocked := GameSession.new(data, 6)
 	blocked.start()
 	_play_until(blocked, "d7_r02", false)
@@ -337,7 +405,7 @@ func test_attacker_retries_only_after_a_block() -> void:
 	for result in blocked.history:
 		if String(result["request"]["id"]).begins_with("d7_r02"):
 			check(not result["should_allow"], "Cada intento del atacante sigue incumpliendo una regla")
-	seed(11)
+	seed(retry_seed)
 	var allowed := GameSession.new(data, 6)
 	allowed.start()
 	_play_until(allowed, "d7_r02", true)
@@ -348,7 +416,8 @@ func test_attacker_retries_only_after_a_block() -> void:
 
 func test_complaints_follow_blocks_without_revealing_the_result() -> void:
 	# Un bloqueo equivocado de un correo legítimo genera un reclamo legítimo.
-	seed(21)
+	var wrong_seed := _seed_with(6, ["d7_r05"])
+	seed(wrong_seed)
 	var wrong := GameSession.new(data, 6)
 	wrong.start()
 	_play_until(wrong, "d7_r05", false)
@@ -360,12 +429,26 @@ func test_complaints_follow_blocks_without_revealing_the_result() -> void:
 		if result["request"]["id"] == "d7_r05_c1":
 			check(result["should_allow"], "El reclamo legítimo debe permitirse")
 	# Un bloqueo acertado también genera un reclamo, que sigue siendo inválido.
-	seed(21)
+	# Con el tope de correos se buscan bandejas con un ataque que reclama
+	# (d7_r08 o d7_r11) y un legítimo que reclamaría si se bloquea (d7_r05 o d7_r13).
+	var right_seed := -1
+	var attacker := ""
+	var legit := ""
+	for attempt in 2000:
+		seed(attempt)
+		var ids := _queue_ids(GameSession.new(data, 6))
+		attacker = "d7_r08" if ids.has("d7_r08") else ("d7_r11" if ids.has("d7_r11") else "")
+		legit = "d7_r05" if ids.has("d7_r05") else ("d7_r13" if ids.has("d7_r13") else "")
+		if not attacker.is_empty() and not legit.is_empty():
+			right_seed = attempt
+			break
+	check(right_seed >= 0, "Hay bandejas del Día 7 con un reclamo de cada tipo")
+	seed(right_seed)
 	var right := GameSession.new(data, 6)
 	_play(right, "perfect")
 	var right_ids := _history_ids(right)
-	check(right_ids.has("d7_r08_c1") and right_ids.has("d7_r11_c1"), "Los remitentes bloqueados con razón también reclaman")
-	check(not right_ids.has("d7_r05_c1") and not right_ids.has("d7_r13_c1"), "Quien no fue bloqueado no reclama")
+	check(right_ids.has(attacker + "_c1"), "Los remitentes bloqueados con razón también reclaman")
+	check(not right_ids.has(legit + "_c1"), "Quien no fue bloqueado no reclama")
 	for result in right.history:
 		if result["request"]["id"] in ["d7_r08_c1", "d7_r11_c1"]:
 			check(not result["should_allow"], "El reclamo de un remitente inválido se bloquea")

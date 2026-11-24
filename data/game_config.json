@@ -3,6 +3,8 @@
   "penalty_false_block": 15,
   "incident_penalty_base": 25,
   "dismissal_error_limit": 3,
+  "mail_limit": 10,
+  "avalanche_mail_limit": 15,
   "bell_letters": {
     "recognition": [
       [

@@ -222,6 +222,8 @@ Los Días 5 a 7 no añaden reglas: combinan dominio, clave, ubicación, hora y a
 
 **Eventos.** `"events"` es el banco de eventos del día y `"event_count"` cuántos se eligen al azar en cada turno. Sus correos no están en la bandeja al empezar: llegan durante el turno y pasan al frente de la cola.
 
+**Tope de correos por día.** Un turno tiene como máximo 10 correos (`"mail_limit"` en `data/game_config.json`), o 15 si salió una avalancha (`"avalanche_mail_limit"`). Cuentan los eventos y el peor caso de los seguimientos (reclamos y reintentos), así que el tope se cumple decida lo que decida el jugador. `GameSession` elige primero los eventos y luego las plantillas al azar hasta llenar el tope; por eso no todas las plantillas salen en cada turno. Además garantiza, sin mostrarlo al jugador, al menos 2 fraudes de la regla nueva del día (en los Días 5 a 7, que no traen regla nueva, al menos 2 fraudes de cualquier regla) entre la bandeja inicial y los eventos.
+
 ```json
 {
   "id": "d5_e1", "placement": "burst", "notice": "EVENT_BURST_NOTICE",
@@ -230,7 +232,7 @@ Los Días 5 a 7 no añaden reglas: combinan dominio, clave, ubicación, hora y a
 }
 ```
 
-- `"placement": "burst"`: todos los correos llegan juntos (avalancha).
+- `"placement": "burst"`: todos los correos llegan juntos. `"avalanche": true` marca la avalancha (`d5_e1`, `d7_e1`), que sube el tope de correos del día.
 - `"placement": "spread"`: llegan en orden, con otros correos entre ellos (gemelos, hilos, correcciones).
 - `"notice"` es opcional: la clave del aviso que se muestra al llegar, con `{count}`. Sin ella se usa un aviso genérico.
 - `"letter"`: frases para la carta de cierre si el evento llega al turno. `"ok"` se usa si todos sus correos se resolvieron bien según el historial real y `"missed"` si alguno no. Los eventos que no salieron no se mencionan.
