@@ -16,6 +16,7 @@ config/icon="res://art/icon_app.svg"
 Loc="*res://scripts/core/loc.gd"
 GameData="*res://scripts/core/game_data.gd"
 Art="*res://scripts/core/art.gd"
+Sfx="*res://scripts/core/sfx.gd"
 
 [display]
 

@@ -6,13 +6,42 @@ const UiKit := preload("res://scripts/ui/ui_kit.gd")
 const GameSession := preload("res://scripts/core/game_session.gd")
 const TitleScreen := preload("res://scripts/ui/title_screen.gd")
 const ShiftScreen := preload("res://scripts/ui/shift_screen.gd")
+const PauseMenu := preload("res://scripts/ui/pause_menu.gd")
 const SMOKE_TEST_FLAG := "--smoke-test"
 const SMOKE_DRIVER := "res://tests/smoke_driver.gd"
 
 var current_screen: Control
 var money := 0
 var session: RefCounted
+## Menú de pausa abierto con Esc en el cliente de correo, o null.
+var pause_menu: Control
 var _ignore_double_release := false
+
+
+## Esc abre y cierra la pausa en el cliente de correo. En el menú principal
+## Esc ya cierra sus secciones (title_screen.gd).
+func _unhandled_input(event: InputEvent) -> void:
+	if not event.is_action_pressed("ui_cancel") or not current_screen is ShiftScreen:
+		return
+	get_viewport().set_input_as_handled()
+	if pause_menu != null:
+		close_pause()
+	else:
+		open_pause()
+
+
+func open_pause() -> void:
+	pause_menu = PauseMenu.new()
+	pause_menu.resume_requested.connect(close_pause)
+	pause_menu.menu_requested.connect(show_title)
+	pause_menu.quit_requested.connect(func() -> void: get_tree().quit())
+	add_child(pause_menu)
+
+
+func close_pause() -> void:
+	if pause_menu != null:
+		pause_menu.queue_free()
+		pause_menu = null
 
 
 ## El segundo clic de un doble clic no debe decidir otro correo ni activar
@@ -42,6 +71,7 @@ func _ready() -> void:
 
 
 func _set_screen(screen: Control) -> void:
+	close_pause()
 	if current_screen != null:
 		remove_child(current_screen)
 		current_screen.queue_free()

@@ -4,7 +4,8 @@ extends "res://tests/test_suite.gd"
 
 const ArtScript := preload("res://scripts/core/art.gd")
 const ArtImport := preload("res://scripts/core/art_import.gd")
-const KINDS := ["icon", "panel", "button", "illustration"]
+const Loc := preload("res://scripts/core/loc.gd")
+const KINDS := ["icon", "panel", "button", "illustration", "portrait"]
 const BUTTON_KINDS := ["allow", "block", "neutral"]
 const STATES := ["", "hover", "pressed"]
 
@@ -146,3 +147,82 @@ func test_piece_styles() -> void:
 	var paper: StyleBox = art.box("paper", "paper_line", 2, 42)
 	check(paper is StyleBoxTexture and paper.texture_margin_top == 24.0, "Con dibujo, el papel usa la imagen con bordes de 6 px agrandados")
 	art.free()
+
+
+## Texto visible de una clave, como Loc.text pero sin el nodo del juego.
+func _translator() -> Callable:
+	var messages := {}
+	for translation in Loc.build_translations(Loc.TRANSLATION_FILE):
+		if translation.locale == Loc.DEFAULT_LOCALE:
+			for key in translation.get_message_list():
+				messages[String(key)] = String(translation.get_message(key))
+	return func(key: String) -> String: return messages.get(key, key)
+
+
+## Reúne los nombres de remitente de un dato (solicitudes, variantes, eventos
+## y seguimientos anidados) con el campo "expected" de su solicitud.
+func _collect_senders(value: Variant, found: Array, expected: String = "") -> void:
+	if value is Dictionary:
+		var own_expected := str(value.get("expected", expected))
+		var fields: Variant = value.get("fields", null)
+		if fields is Dictionary and fields.has("sender_name"):
+			found.append({"name": str(fields.sender_name), "address": str(fields.get("sender_address", "")), "expected": own_expected})
+		for key in value:
+			_collect_senders(value[key], found, own_expected)
+	elif value is Array:
+		for item in value:
+			_collect_senders(item, found, expected)
+
+
+func test_each_employee_has_one_portrait() -> void:
+	var pieces: Dictionary = _pieces().get("pieces", {})
+	var owners := {}
+	for piece_name in pieces:
+		var piece: Dictionary = pieces[piece_name]
+		if piece.get("kind", "") != "portrait":
+			continue
+		var employee_id := str(piece.get("employee", ""))
+		check(data.employees.has(employee_id), "El retrato '%s' corresponde a un empleado del directorio" % piece_name)
+		check(not owners.has(employee_id), "El empleado %s tiene un solo retrato" % employee_id)
+		owners[employee_id] = piece_name
+		check(str(piece_name).begins_with("portrait_"), "El retrato '%s' empieza por portrait_" % piece_name)
+	for employee in data.employee_list:
+		check(owners.has(str(employee.id)), "El empleado %s tiene retrato en pieces.json" % employee.id)
+
+
+## Si un remitente no tuviera retrato, el sobre delataría que no está en el
+## directorio sin que el jugador lo compruebe.
+func test_every_sender_has_a_portrait() -> void:
+	var translate := _translator()
+	var pieces: Dictionary = _pieces().get("pieces", {})
+	var senders: Array = []
+	_collect_senders(data.days, senders)
+	check(senders.size() > 100, "Se revisan los remitentes de todos los días (%d)" % senders.size())
+	var missing := {}
+	for sender in senders:
+		var shown: String = translate.call(sender.name)
+		if ArtScript.find_portrait(pieces, data.employee_list, shown, translate).is_empty():
+			missing[shown] = true
+	check(missing.is_empty(), "Todos los remitentes tienen retrato; faltan: %s" % ", ".join(PackedStringArray(missing.keys())))
+
+
+## El retrato sigue al nombre que dice el correo, no a su dirección: un ataque
+## con el nombre de un empleado muestra la misma cara que sus correos reales.
+func test_portrait_follows_claimed_name() -> void:
+	var translate := _translator()
+	var pieces: Dictionary = _pieces().get("pieces", {})
+	var senders: Array = []
+	_collect_senders(data.days, senders)
+	var spoofs := 0
+	for sender in senders:
+		var shown: String = translate.call(sender.name)
+		for employee in data.employee_list:
+			if translate.call(str(employee.name)) != shown:
+				continue
+			var portrait := ArtScript.find_portrait(pieces, data.employee_list, shown, translate)
+			check_equal(str(pieces.get(portrait, {}).get("employee", "")), str(employee.id), "«%s» muestra el retrato de %s" % [shown, employee.id])
+			if sender.expected == "block" and sender.address != str(employee.email):
+				spoofs += 1
+	check(spoofs > 10, "Se revisan ataques que usan el nombre de un empleado (%d)" % spoofs)
+	check_equal(ArtScript.find_portrait(pieces, data.employee_list, translate.call("SENDER_SUPPORT"), translate), "portrait_account_support", "«Soporte NEXUS» muestra el símbolo de Soporte")
+	check_equal(ArtScript.find_portrait(pieces, data.employee_list, "Nadie Conocido", translate), "", "Un nombre ajeno al juego no tiene retrato")

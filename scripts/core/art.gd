@@ -67,9 +67,41 @@ func find_texture(art_name: String) -> Texture2D:
 ## iconos conservan "default_size".
 func icon_size(art_name: String, box: int, default_size: int) -> int:
 	var piece: Dictionary = pieces.get(art_name, {})
-	if piece.get("kind", "") != "icon" or not ResourceLoader.exists(ART_DIR + art_name + ".png"):
+	if not piece.get("kind", "") in ["icon", "portrait"] or not ResourceLoader.exists(ART_DIR + art_name + ".png"):
 		return default_size
 	return pixel_icon_size(int(piece.get("size", [16, 16])[0]), box)
+
+
+## Retrato dibujado para el nombre que muestra un correo, o "" si todavía no
+## está en art/ (entonces se usa el sobre).
+func portrait_for(display_name: String) -> String:
+	# Se buscan por ruta: este script también se carga en las pruebas, sin los nodos globales.
+	var game_data := get_node("/root/GameData")
+	var loc := get_node("/root/Loc")
+	var piece_name := find_portrait(pieces, game_data.data.get("employee_list", []), display_name, loc.text)
+	if piece_name.is_empty() or not ResourceLoader.exists(ART_DIR + piece_name + ".png"):
+		return ""
+	return piece_name
+
+
+## Pieza de retrato ("kind": "portrait") que corresponde a un nombre, esté
+## dibujada o no. Se busca por el nombre que dice el correo y nunca por su
+## dirección: un correo falso con el nombre de un empleado muestra la misma
+## cara, así que el retrato no delata ningún ataque. "also" lista claves de
+## nombres que imitan a una cuenta, como «Soporte NEXUS» para Soporte.
+## "translate" convierte una clave en el texto visible.
+static func find_portrait(piece_list: Dictionary, employees: Array, display_name: String, translate: Callable) -> String:
+	for piece_name in piece_list:
+		var piece: Dictionary = piece_list[piece_name]
+		if piece.get("kind", "") != "portrait":
+			continue
+		for key in piece.get("also", []):
+			if translate.call(str(key)) == display_name:
+				return piece_name
+		for employee in employees:
+			if str(employee.get("id", "")) == str(piece.get("employee", "")) and translate.call(str(employee.get("name", ""))) == display_name:
+				return piece_name
+	return ""
 
 
 static func pixel_icon_size(native_width: int, box: int) -> int:

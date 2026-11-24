@@ -392,6 +392,51 @@ func _check_briefing_reread() -> void:
 	print("OK     Correo urgente de instrucciones: se lee antes del turno y se puede releer")
 
 
+## Esc abre la pausa con Continuar, Menú principal y Salir; el velo impide
+## decidir, y Continuar o Esc la cierran sin tocar el turno.
+func _check_pause_menu() -> void:
+	var shift: Control = _main.current_screen
+	var position_before: int = shift.session.position
+	await _press_escape()
+	var pause: Control = _main.pause_menu
+	if pause == null:
+		_fail("Esc no abre el menú de pausa en el turno")
+		return
+	for button in [pause.continue_button, pause.menu_button, pause.quit_button]:
+		if not button.is_visible_in_tree() or not get_viewport().get_visible_rect().encloses(button.get_global_rect()):
+			_fail("El botón de pausa '%s' no se ve entero" % button.text)
+	await _screenshot("pause")
+	var allow_button: Button = shift.allow_button
+	var allow_point := allow_button.get_global_rect().get_center()
+	for down in [true, false]:
+		var event := InputEventMouseButton.new()
+		event.position = allow_point
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.pressed = down
+		get_viewport().push_input(event, true)
+	await _frames()
+	if shift.session.position != position_before:
+		_fail("Con la pausa abierta no se debe poder decidir")
+	await _click(pause.continue_button)
+	await _frames()
+	if _main.pause_menu != null:
+		_fail("Continuar no cierra el menú de pausa")
+	await _press_escape()
+	await _press_escape()
+	await _frames()
+	if _main.pause_menu != null or shift.session.position != position_before or not _expect_screen("shift"):
+		_fail("Esc debe cerrar la pausa y dejar el turno como estaba")
+	print("OK     Menú de pausa: Esc lo abre y lo cierra, Continuar vuelve al turno")
+
+
+func _press_escape() -> void:
+	var escape := InputEventAction.new()
+	escape.action = "ui_cancel"
+	escape.pressed = true
+	get_viewport().push_input(escape)
+	await _frames()
+
+
 func UiKit_label(text: String) -> Label:
 	return preload("res://scripts/ui/ui_kit.gd").label(text, 25, "ink", true)
 
@@ -452,6 +497,7 @@ func _run() -> void:
 			break
 		if day_index == 0:
 			await _check_briefing_reread()
+			await _check_pause_menu()
 		await _play_shift("perfect", "shift_%d" % (day_index + 1))
 		await _frames()
 		if not _expect_screen("summary"):

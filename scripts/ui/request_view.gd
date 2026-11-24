@@ -7,6 +7,11 @@ const PasswordTools := preload("res://scripts/core/password_tools.gd")
 const WIDGET_ENTROPY := "entropy"
 const ENTROPY_METER_MAX := 120.0
 const COMPACT_RECORD_FIELDS := 4
+## Retrato del remitente: alto máximo (un retrato de 16 px se ve a ×3) y
+## relleno del sello. Más grande, la cabecera crece y los correos largos de
+## José Bell dejan de caber a 1280×720.
+const PORTRAIT_BOX := 48
+const PORTRAIT_PADDING := 2
 
 var verification_buttons: Array = []
 ## Vista reducida para comparar dos correos lado a lado.
@@ -36,22 +41,29 @@ func show_request(request: Dictionary, number: int, total: int) -> void:
 	add_child(info)
 	add_child(UiKit.label(subject, 28 if compact else 40, "ink", true))
 	var header := UiKit.hbox(18)
-	# Un icono dibujado se ve más grande (hasta 64 px); el sello reduce su
-	# relleno para no superar el alto de la cabecera.
-	var icon_size: int = Art.icon_size(str(type_info.icon), 64, 36)
-	var stamp := UiKit.panel("panel", "border", 12 if icon_size <= 36 else 4)
+	# El retrato de quien dice enviar el correo reemplaza al sobre; sin retrato
+	# dibujado se usa el icono del tipo. Un icono dibujado se ve más grande
+	# (hasta 64 px) y el sello reduce su relleno para no superar el alto de la
+	# cabecera.
+	var portrait := Art.portrait_for(sender)
+	var stamp_art := str(type_info.icon) if portrait.is_empty() else portrait
+	var icon_size: int = Art.icon_size(stamp_art, 64, 36) if portrait.is_empty() else Art.icon_size(portrait, PORTRAIT_BOX, PORTRAIT_BOX)
+	var padding := 12 if icon_size <= 36 else 4
+	if not portrait.is_empty():
+		padding = PORTRAIT_PADDING
+	var stamp := UiKit.panel("panel", "border", padding)
 	if icon_size > 36:
 		# El marco dibujado de panel_panel pide 16 px de relleno y la cabecera
-		# crecería; con 4 px el icono lo taparía igual, así que va liso.
+		# crecería; con tan poco relleno el icono lo taparía igual, así que va liso.
 		var flat := StyleBoxFlat.new()
 		flat.bg_color = Art.color("panel")
 		flat.border_color = Art.color("border")
 		flat.set_border_width_all(2)
 		flat.anti_aliasing = false
-		flat.set_content_margin_all(4)
+		flat.set_content_margin_all(padding)
 		stamp.add_theme_stylebox_override("panel", flat)
 	stamp.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	stamp.add_child(UiKit.icon(str(type_info.icon), icon_size))
+	stamp.add_child(UiKit.icon(stamp_art, icon_size))
 	header.add_child(stamp)
 	var contact := UiKit.vbox(2)
 	contact.size_flags_horizontal = Control.SIZE_EXPAND_FILL

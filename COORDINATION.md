@@ -1,5 +1,24 @@
 # Coordinación del proyecto
 
+## Sello de decisión y sonidos — 23 de noviembre de 2026
+
+- Responsable: Francisco con Claude Code; rama local sin publicar, junto con los retratos.
+- Archivos nuevos: `scripts/core/sfx.gd` (autoload `Sfx`, registrado en `project.godot`) y `scripts/ui/decision_stamp.gd`. Cambian `scripts/ui/shift_screen.gd`, `scripts/ui/menu_button_fx.gd` (clic al pulsar) e `i18n/translations.csv` (`STAMP_ALLOWED`, `STAMP_BLOCKED`).
+- Los sonidos se generan por código; no se descargó audio. Un `.wav` u `.ogg` en `audio/` con el mismo nombre los reemplaza.
+- Neutralidad: el sello se dibuja con `draw_string` (no es un Label) y, como los sonidos, solo refleja el botón pulsado. La comprobación del recorrido de que el texto del turno no revela el resultado sigue pasando. El turno sigue sin `_process`.
+- Sin pantalla (`headless`) no se toma la foto del correo; el sello cae igual.
+- Arte: `art_source/panel_paper.png` es un dibujo nuevo de Francisco en tonos azules claros (centro `#d7e3ee`, borde `#25405a`). Krita lo guardó con el perfil HDR «ITU-R 2100 PQ»; se convirtió a sRGB.
+- Verificación: 19019 comprobaciones sin fallos; recorrido de interfaz superado sin ventana y con ventana a 1280×720, con la captura del sello revisada.
+- Menú de pausa (mismo día): `scripts/ui/pause_menu.gd` y `_unhandled_input` en `scripts/ui/main.gd`; textos `PAUSE_TITLE` y `PAUSE_CONTINUE`. El recorrido de interfaz añade `_check_pause_menu()` en el Día 1. Verificación: 19023 comprobaciones sin fallos; recorrido de interfaz superado sin ventana y con ventana a 1280×720, con la captura de la pausa revisada. (Un error de tipos en la comprobación nueva impedía cargar el recorrido, que esperaba sin fin; corregido.)
+
+## Retratos de remitentes — 20 de noviembre de 2026
+
+- Responsable: Francisco con Claude Code; rama local sin publicar. Encargo de Francisco: preparar retratos personalizados por empleado para dibujarlos después.
+- Archivos: `art/pieces.json` (21 piezas `portrait_*`, tanda 6, opcionales), `scripts/core/art.gd` (`find_portrait` y `portrait_for`), `scripts/ui/request_view.gd`, `scripts/ui/reference_panel.gd`, `tests/test_art.gd`, README y plantillas en `art_source/plantillas/`. Los datos de `data/` no cambian.
+- El retrato se busca por el nombre que muestra el correo, nunca por la dirección. Los nombres que imitan cuentas en los Días 1 y 2 («Soporte NEXUS», «Mesa de ayuda TI», «Seguridad NEXUS») usan el símbolo de la cuenta mediante `"also"`; sin eso, el sobre habría delatado 15 ataques.
+- Tamaño junto al remitente: ×3 (48 px). A ×4 la cabecera crece 20 px y el correo de instrucciones del Día 5 deja de caber a 1280×720.
+- Verificación: 19017 comprobaciones sin fallos, con pruebas nuevas: un retrato por empleado, todos los remitentes de los siete días con retrato y ataques con nombre de empleado que muestran su cara. Recorrido de interfaz superado sin ventana y a 1280×720 con un retrato provisional de José Bell, que luego se borró.
+
 ## Botón neutro y paneles oscuros dibujados — 20 de noviembre de 2026
 
 - Responsable: Francisco con Claude Code; rama `claude/art-batch-4` desde `main`.

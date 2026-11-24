@@ -8,6 +8,9 @@ signal menu_requested
 const UiKit := preload("res://scripts/ui/ui_kit.gd")
 const RequestView := preload("res://scripts/ui/request_view.gd")
 const ReferencePanel := preload("res://scripts/ui/reference_panel.gd")
+const DecisionStamp := preload("res://scripts/ui/decision_stamp.gd")
+## Variación del tono del sello para que no suene siempre igual.
+const STAMP_PITCH := Vector2(0.92, 1.08)
 ## Hueco de los iconos dibujados en la barra lateral: 64 px muestra al doble
 ## un dibujo de 32 px de ancho y a cuatro veces uno de 16.
 const NAV_PIXEL_ICON_BOX := 64
@@ -63,6 +66,9 @@ var _comparing := false
 var _compare_scroll: ScrollContainer
 var _bell: Dictionary = {}
 var _briefing: Dictionary = {}
+## Generador propio: el tono del sello no altera el azar del juego.
+var _sound_rng := RandomNumberGenerator.new()
+var _active_stamp: Control
 
 
 func setup(game_session: RefCounted) -> void:
@@ -299,7 +305,43 @@ func _refresh_shift_state() -> void:
 func _decide(allow: bool) -> void:
 	if session.running and _selected == session.position:
 		_status.text = Loc.text("MAIL_RECEIPT")
+		_stamp(allow)
 		session.decide(allow)
+
+
+## Sello y sonido sobre una foto del correo decidido (ver decision_stamp.gd).
+func _stamp(allow: bool) -> void:
+	var area := (_reader_scroll.get_parent() as Control).get_global_rect()
+	# Con decisiones rápidas, la pantalla todavía muestra el sello anterior:
+	# se quita y el nuevo cae sin foto, directamente sobre el correo siguiente.
+	var snapshot: Texture2D = null
+	if is_instance_valid(_active_stamp):
+		_active_stamp.queue_free()
+	else:
+		snapshot = _capture(area)
+	var stamp := DecisionStamp.new()
+	stamp.setup(snapshot, area, allow)
+	add_child(stamp)
+	_active_stamp = stamp
+	Sfx.play("stamp_allow" if allow else "stamp_block", _sound_rng.randf_range(STAMP_PITCH.x, STAMP_PITCH.y))
+
+
+## Imagen de la pantalla dentro de "area", o null si no se puede leer.
+func _capture(area: Rect2) -> Texture2D:
+	# Sin pantalla (pruebas en modo headless) no hay imagen que leer.
+	if DisplayServer.get_name() == "headless":
+		return null
+	var screen := get_viewport().get_texture()
+	if screen == null:
+		return null
+	var image := screen.get_image()
+	if image == null or image.is_empty():
+		return null
+	var ratio := Vector2(image.get_size()) / get_viewport().get_visible_rect().size
+	var region := Rect2i(Rect2(area.position * ratio, area.size * ratio)).intersection(Rect2i(Vector2i.ZERO, image.get_size()))
+	if region.size.x <= 0 or region.size.y <= 0:
+		return null
+	return ImageTexture.create_from_image(image.get_region(region))
 
 
 func _on_request_changed(_request: Dictionary) -> void:
@@ -312,6 +354,7 @@ func _on_mail_arrived(count: int, notice: String) -> void:
 	if key.is_empty():
 		key = "MAIL_ARRIVED_ONE" if count == 1 else "MAIL_ARRIVED_MANY"
 	_status.text = Loc.text("MAIL_RECEIPT") + " " + Loc.text(key, {"count": count})
+	Sfx.play("mail")
 
 
 ## Deja la solicitud en turno para el final de la cola.
@@ -381,6 +424,8 @@ func _on_finished(result: Dictionary) -> void:
 		"sender_name": boss.name, "sender_address": boss.email}}
 	_refresh_shift_state()
 	_open_current()
+	# El despido ya está decidido y la carta lo comunica: el sonido no adelanta nada.
+	Sfx.play("dismissed" if session.dismissed else "day_end")
 
 
 func _show_message(index: int) -> void:
