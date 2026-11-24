@@ -17,14 +17,16 @@ Loc="*res://scripts/core/loc.gd"
 GameData="*res://scripts/core/game_data.gd"
 Art="*res://scripts/core/art.gd"
 Sfx="*res://scripts/core/sfx.gd"
+Settings="*res://scripts/core/settings.gd"
 
 [display]
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
-window/size/mode=2
+window/size/window_width_override=1280
+window/size/window_height_override=720
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
+window/stretch/aspect="keep"
 
 [internationalization]
 

@@ -1,5 +1,15 @@
 # Coordinación del proyecto
 
+## Configuración de pantalla y accesibilidad — 24 de noviembre de 2026
+
+- Responsable: Luciano con Codex; rama `codex/game-settings`. Encargo actual: configuración desde el menú principal y Esc, pantalla completa sin bordes, formatos 16:9 y 16:10 y fuente sans serif.
+- Consulta previa de GitHub sin incidencias ni solicitudes abiertas. Se preservan los trece archivos de importación modificados y los tres `.uid` sin seguimiento. No se enviaron mensajes a otros participantes.
+- Archivos compartidos: `project.godot`, raíz de interfaz, menús principal y de pausa, tema, traducción, recorrido de interfaz y documentación. Nuevos: `scripts/core/settings.gd`, `scripts/ui/settings_panel.gd` y `tests/settings_driver.gd`. Se conservan los sonidos, sellos, retratos y animaciones de Claude.
+- Las preferencias se aplican inmediatamente, se guardan en `user://settings.cfg` y no reconstruyen la partida. El formato usa 1920×1080 o 1920×1200 con proporciones conservadas; la fuente alternativa usa la sans integrada en Godot. Esc vuelve primero de configuración a pausa y luego al turno.
+- Criterios: ambos accesos con valores sincronizados, guardado y recuperación, pantalla completa no exclusiva, interfaz legible en ambos formatos y sin pérdida de selección ni decisiones a través del panel.
+- Verificación: 19042 comprobaciones de lógica, datos y arte sin fallos. Recorrido de configuración superado sin ventana y con ventana real, incluido entrar y salir de pantalla completa; capturas revisadas. Campaña de siete días superada sin ventana con sans en 16:9 y pixelada en 16:10; también con renderizado, sans y 1280×800. Se ajustan el interlineado de la sans, sin reducir su tamaño, y la separación entre botones de días para evitar desplazamiento en las instrucciones largas y en el selector. Evidencia temporal en `.godot/settings_captures/` y `.godot/settings_campaign_tall/`.
+- La importación del editor avisa de tres PNG antiguos dañados en la evidencia de `docs/beta_testing_2026_11_19/`; no son recursos del juego y se conservan. El entorno restringido impide escribir registros y caché fuera del repositorio; las pruebas generales y el recorrido renderizado de campaña se completaron con permiso para esas escrituras. Sin publicación remota.
+
 ## Sello de decisión y sonidos — 23 de noviembre de 2026
 
 - Responsable: Francisco con Claude Code; rama local sin publicar, junto con los retratos.
