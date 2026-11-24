@@ -6,6 +6,8 @@ const UiKit := preload("res://scripts/ui/ui_kit.gd")
 const GameSession := preload("res://scripts/core/game_session.gd")
 const TAB_DIRECTORY_INDEX := 1
 const DIRECTORY_CAPTION_WIDTH := 236
+## El retrato del directorio se ve a ×4 (64 px): la ficha tiene desplazamiento.
+const DIRECTORY_PORTRAIT_BOX := 64
 
 var employee_list: ItemList
 var employee_details: VBoxContainer
@@ -80,7 +82,18 @@ func _show_employee(index: int) -> void:
 	if index < 0 or index >= _employees.size():
 		return
 	var employee: Dictionary = _employees[index]
-	employee_details.add_child(UiKit.label(Loc.text(String(employee.get("name", ""))), 32, "accent", true))
+	var name_text := Loc.text(String(employee.get("name", "")))
+	var name_label := UiKit.label(name_text, 32, "accent", true)
+	# Con retrato dibujado, la cara va junto al nombre, como en los correos.
+	var portrait := Art.portrait_for(name_text)
+	if portrait.is_empty():
+		employee_details.add_child(name_label)
+	else:
+		var heading := UiKit.hbox(16)
+		heading.add_child(UiKit.icon(portrait, Art.icon_size(portrait, DIRECTORY_PORTRAIT_BOX, DIRECTORY_PORTRAIT_BOX)))
+		name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		heading.add_child(name_label)
+		employee_details.add_child(heading)
 	var rows := [
 		["DIR_ID", String(employee.get("id", ""))],
 		["DIR_ROLE", Loc.text(String(employee.get("role", "")))],

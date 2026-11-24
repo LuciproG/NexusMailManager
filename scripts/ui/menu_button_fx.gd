@@ -38,7 +38,9 @@ func setup(button: Button, invite_player: bool = false) -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	button.mouse_entered.connect(_on_mouse_entered)
 	button.mouse_exited.connect(func() -> void: _hovered = false)
-	button.button_down.connect(func() -> void: _flash = FLASH_TIME)
+	button.button_down.connect(func() -> void:
+		_flash = FLASH_TIME
+		Sfx.play("click"))
 
 
 func _on_mouse_entered() -> void:

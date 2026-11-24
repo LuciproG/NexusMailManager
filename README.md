@@ -166,6 +166,7 @@ Se añaden al directorio Samuel Gil, Julián De Arco, Jorge Jaime, Esteban Barra
 
 2. El `"id"` debe ser único y el correo debe usar el dominio oficial. Las horas van en formato `HH:MM` de 24 horas; un turno nocturno se escribe tal cual (`"22:00"` a `"06:00"`).
 3. Añade el nombre al CSV (`EMPLOYEE_PAOLA_CANTILLO,"Paola Cantillo"`). Si usas un cargo o un área nuevos, añade también su fila al CSV (`ROLE_ANALYST,"Analista de seguridad"`).
+4. Añade su retrato a `art/pieces.json` (`"portrait_paola_cantillo": { "kind": "portrait", "size": [16, 16], "batch": 6, "optional": true, "employee": "NX-1017" }`); las pruebas exigen uno por empleado.
 
 ### Cuentas empresariales
 El directorio incluye Recursos Humanos (`rrhh@nexus-asg.com`), Soporte (`soporte@nexus-asg.com`), Nómina (`nomina@nexus-asg.com`), Seguridad (`seguridad@nexus-asg.com`) y Tesorería (`tesoreria@nexus-asg.com`). Tienen códigos `NX-2001` a `NX-2005`, claves propias desde el Día 2 y perfiles de ubicación y horario desde el Día 3. Siguen las mismas políticas que las personas.
@@ -292,6 +293,10 @@ Agrega una columna `en` al encabezado de `i18n/translations.csv` y su texto en c
 ### Reemplazar el arte
 Pon en `art/` un archivo con el mismo nombre que el que quieres reemplazar (`png`, `svg`, `webp` o `jpg`; si hay varios, gana el `png`). Los colores de toda la interfaz están en `art/palette.json`.
 
+**Menú de pausa.** En el cliente de correo, Esc abre un panel con Continuar, Menú principal y Salir sobre la pantalla oscurecida (`scripts/ui/pause_menu.gd`, abierto desde `main.gd`). Usa el panel y los botones dibujados de siempre. Esc o Continuar lo cierran; mientras está abierto no se puede decidir ningún correo.
+
+**Sello de decisión y sonidos.** Al pulsar PERMITIR o BLOQUEAR, una foto del correo decidido queda encima del panel de lectura, cae un sello PERMITIDO o BLOQUEADO y la foto se desliza dejando ver el correo siguiente (`scripts/ui/decision_stamp.gd`). La sesión avanza al instante: el sello no bloquea el ratón y, si decides antes de que termine, el nuevo cae sin foto. Los sonidos los genera por código el autoload `Sfx` (`scripts/core/sfx.gd`): `stamp_allow`, `stamp_block`, `mail` (correos nuevos), `click` (botones del menú), `day_end` y `dismissed` (al cerrar el turno). Para reemplazar uno, pon un `.wav` u `.ogg` con ese nombre en `audio/`. El sello y los sonidos dependen solo del botón pulsado, nunca de si la decisión fue correcta.
+
 **Pixel art dibujado a mano.** `art/pieces.json` lista las piezas que se pueden dibujar (iconos, paneles y botones), con su tamaño real, su tanda y qué representan. Los dibujos se hacen en Krita, se guardan como `.kra` en `art_source/` y se convierten con `tools/import_art.gd`; la guía completa para dibujar está en [art_source/LEEME.md](art_source/LEEME.md).
 
 - Cada pieza se dibuja a tamaño real y el juego la agranda `"pixel_scale"` veces (4) sin suavizado.
@@ -299,6 +304,8 @@ Pon en `art/` un archivo con el mismo nombre que el que quieres reemplazar (`png
 - Si falta una pieza, el juego conserva su aspecto actual. Si falta el estado con el mouse encima o pulsado de un botón, se aclara u oscurece el normal.
 - `art/font.ttf` u `art/font.otf`, si existe, se usa como fuente de toda la interfaz. La fuente elegida es **Pixelify Sans** (licencia SIL OFL 1.1, texto en `art/font_licencia.txt`), con las ligaduras desactivadas («fi» se veía como una «A») y suavizado en grises para que ninguna letra se deforme.
 - Los iconos dibujados se muestran al mayor múltiplo entero de su ancho que quepa: 32 px en la barra lateral y 64 px junto al remitente. El sobre (`icon_email`) mide 32×20 para admitir más detalle.
+- **Retratos (`"kind": "portrait"`, tanda 6).** Cada empleado y cuenta empresarial tiene una pieza de 16×16 (`portrait_camila_ortega`, `portrait_account_payroll`…) enlazada por su código en `"employee"`. El retrato sustituye al sobre junto al remitente (a ×3, 48 px, para que los correos largos de José Bell quepan a 1280×720) y acompaña al nombre en el directorio (a ×4). Si falta el dibujo, se usa el sobre.
+- El retrato sigue **al nombre que dice el correo**, nunca a su dirección: un ataque con el nombre de un empleado muestra su cara, así el retrato no delata el resultado. `"also"` añade claves de nombres que imitan a una cuenta (`SENDER_SUPPORT`, «Soporte NEXUS», usa el símbolo de Soporte). Una prueba exige que todo remitente de los siete días tenga retrato; al añadir un remitente nuevo hay que darle uno.
 - Ya están dibujadas por Krex69 la tanda 1 (papel del correo, sobre y PERMITIR) y BLOQUEAR. Sus dibujos de origen están en `art_source/`; `art_source/versiones/` guarda versiones alternativas que el conversor no procesa.
 
 ## Tecnología y convenciones
@@ -329,7 +336,8 @@ Pon en `art/` un archivo con el mismo nombre que el que quieres reemplazar (`png
 ## Problemas conocidos
 - **No se ha probado una exportación.** Al exportar hay que incluir los archivos de datos con el filtro `*.json` en «Recursos» del ajuste de exportación; de lo contrario el juego exportado no encuentra `data/` ni `art/palette.json`.
 - **Sin guardado de progreso.** Al volver al menú el saldo se reinicia.
-- **Sin sonido ni tutorial interactivo.** Las únicas animaciones son las del menú principal.
+- **Sin tutorial interactivo.** Fuera del menú principal, la única animación es el sello de decisión.
+- **Al cerrar el recorrido de interfaz con un sonido en curso**, Godot avisa de dos objetos de audio sin liberar. Solo ocurre al salir y no afecta al juego.
 - **Los Días 5 a 7 no se han probado con jugadores.** El despido sigue a los tres errores aunque esos días tienen entre 19 y 30 correos; puede resultar demasiado exigente.
 - **Directorio y comparación.** Activar COMPARAR cierra el directorio para mostrar la lista. Después se puede volver a abrir el directorio conservando ambos correos. Releer las instrucciones sale de la comparación. El segundo clic de un doble clic se ignora para evitar decisiones y navegación accidentales.
 - **Código de empleado y clave de correo pueden coincidir en texto.** La clave `NX-1005` de Camila Ortega se parece al código `NX-1005` de Sara Benítez. Son campos distintos y los validadores no los confunden, pero un jugador podría hacerlo. No se cambiaron claves para no alterar los datos de los correos.
