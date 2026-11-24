@@ -1,5 +1,14 @@
 # Coordinación del proyecto
 
+## Créditos y consulta sobre guardado — 24 de noviembre de 2026
+
+- Responsable: Luciano con Codex; copia actual en `codex/game-settings`. Encargo: acreditar a Francisco Alzate por el dibujo en Krita y añadir la fuente de accesibilidad.
+- Consulta previa sin incidencias ni solicitudes abiertas. Se preservan las importaciones modificadas y los tres `.uid` ajenos. Archivos compartidos: traducción y este registro; no se enviaron mensajes a otros participantes.
+- Los créditos incluyen a Francisco Alzate, Pixelify Sans y Open Sans (fuente integrada de Godot usada por accesibilidad), ambas con licencia SIL Open Font License. Se conserva el texto visible centralizado en `i18n/translations.csv`.
+- A petición de Luciano, la referencia al festival en los créditos se sustituye por «Hecho por: Francisco Alzate y Luciano Vengoechea». Nueva consulta remota sin incidencias ni solicitudes abiertas; CSV y diferencias comprobados.
+- Guardado revisado en código: los tres ajustes se persisten en `user://settings.cfg` y se recuperan al iniciar; la partida solo vive en memoria, y volver al menú descarta la sesión y reinicia el saldo. No se añade guardado de progreso.
+- Verificación: CSV leído correctamente, diferencias sin errores de espacios y recorrido de interfaz sin ventana superado (menú con créditos y siete días, código 0). Godot avisó que no pudo crear un directorio de registro; no impidió completar el recorrido. Sin publicación remota.
+
 ## Configuración de pantalla y accesibilidad — 24 de noviembre de 2026
 
 - Responsable: Luciano con Codex; rama `codex/game-settings`. Encargo actual: configuración desde el menú principal y Esc, pantalla completa sin bordes, formatos 16:9 y 16:10 y fuente sans serif.
