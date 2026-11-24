@@ -12,6 +12,14 @@ const KIND_INCIDENT := "incident"
 const KIND_FALSE_BLOCK := "false_block"
 const END_COMPLETED := "completed"
 const QUEUE_ATTEMPTS := 20
+## Correos por día, contando eventos y el peor caso de seguimientos. Un día con
+## avalancha ("avalanche": true en el evento) admite más. Se puede cambiar en
+## game_config.json ("mail_limit", "avalanche_mail_limit").
+const DEFAULT_MAIL_LIMIT := 10
+const DEFAULT_AVALANCHE_MAIL_LIMIT := 15
+## Mínimo de correos fraudulentos que incumplen la regla nueva del día (o
+## cualquier regla, en los días sin regla nueva). No se le dice al jugador.
+const MIN_KEY_FRAUDS := 2
 
 
 var data: Dictionary = {}
@@ -55,23 +63,117 @@ func _init(game_data: Dictionary, index: int, starting_money: int = 0) -> void:
 	active_rules = collect_active_rules(data, index)
 	for rule in active_rules:
 		_validators[rule["id"]] = create_validator(rule)
-	queue = build_queue(day.get("requests", []))
+	var events := _choose_events()
+	var event_mails := 0
+	var event_requests: Array = []
+	for event in events:
+		for request in event.get("requests", []):
+			event_mails += 1 + worst_follow_ups(request)
+			event_requests.append(request)
+	queue = _build_day_queue(mail_limit() - event_mails, event_requests)
 	if day.get("shuffle", false):
 		queue.shuffle()
-	_schedule_events()
+	_schedule_events(events)
 
 
-## Elige al azar los eventos especiales del día y programa la llegada de sus
-## correos. Cada evento es {"id", "placement", "notice", "requests": [...]}:
-## - "burst": todos sus correos llegan juntos (avalancha).
-## - "spread": llegan en orden, separados por otros correos (gemelos, hilos).
-func _schedule_events() -> void:
+## Eventos especiales del turno, elegidos al azar ("event_count" de "events").
+func _choose_events() -> Array:
 	var events: Array = day.get("events", []).duplicate()
 	events.shuffle()
-	var count := mini(int(day.get("event_count", events.size())), events.size())
+	events = events.slice(0, mini(int(day.get("event_count", events.size())), events.size()))
+	for event in events:
+		active_events.append(str(event.get("id", "")))
+	return events
+
+
+## Tope de correos del día: más alto si entre los eventos hay una avalancha.
+func mail_limit() -> int:
+	for event in day.get("events", []):
+		if event.get("avalanche", false) and active_events.has(str(event.get("id", ""))):
+			return int(config.get("avalanche_mail_limit", DEFAULT_AVALANCHE_MAIL_LIMIT))
+	return int(day.get("mail_limit", config.get("mail_limit", DEFAULT_MAIL_LIMIT)))
+
+
+## Correos que un correo puede traer detrás en el peor caso: sus seguimientos
+## (reclamos, reintentos) y los de estos, según se permita o se bloquee.
+static func worst_follow_ups(request: Dictionary) -> int:
+	var by_choice := {"allowed": 0, "blocked": 0}
+	for follow_up in request.get("follow_ups", []):
+		var when := str(follow_up.get("when", "any"))
+		var cost := 1 + worst_follow_ups(follow_up.get("request", {}))
+		for choice in by_choice:
+			if when == "any" or when == choice:
+				by_choice[choice] += cost
+	return maxi(by_choice["allowed"], by_choice["blocked"])
+
+
+## Fraude que cuenta para el mínimo del día: incumple una regla nueva del día,
+## o cualquier regla si el día no trae reglas nuevas.
+func is_key_fraud(request: Dictionary) -> bool:
+	var verdict := evaluate(request)
+	if verdict["should_allow"]:
+		return false
+	var new_rules: Array = day.get("new_rules", [])
+	if new_rules.is_empty():
+		return true
+	for failure in verdict["failures"]:
+		if new_rules.has(failure["rule_id"]):
+			return true
+	return false
+
+
+## Elige las solicitudes del día dentro de "budget" (cada una cuesta 1 más el
+## peor caso de sus seguimientos): primero los fraudes de la regla del día que
+## falten hasta MIN_KEY_FRAUDS (los eventos ya elegidos cuentan) y luego el
+## resto al azar, una opción por plantilla (la base o una variante), sin
+## repetir asunto.
+func _build_day_queue(budget: int, event_requests: Array) -> Array:
+	var templates: Array = day.get("requests", [])
+	var options_by_template: Array = []
+	for template in templates:
+		var options: Array = []
+		for option in [template] + template.get("variants", []):
+			var request: Dictionary = option.duplicate(true)
+			request.erase("variants")
+			options.append({"request": request, "cost": 1 + worst_follow_ups(request), "key": is_key_fraud(request)})
+		options.shuffle()
+		options_by_template.append(options)
+	var key_needed := MIN_KEY_FRAUDS
+	for request in event_requests:
+		if is_key_fraud(request):
+			key_needed -= 1
+	var order: Array = range(templates.size())
+	order.shuffle()
+	var chosen: Array = []
+	var used_templates := {}
+	var used_subjects := {}
+	var spent := 0
+	for pass_keys in [true, false]:
+		for index in order:
+			if used_templates.has(index) or (pass_keys and key_needed <= 0):
+				continue
+			for option in options_by_template[index]:
+				var subject := _subject_of(option["request"])
+				if (pass_keys and not option["key"]) or used_subjects.has(subject) or spent + int(option["cost"]) > budget:
+					continue
+				chosen.append(option["request"])
+				used_templates[index] = true
+				if not subject.is_empty():
+					used_subjects[subject] = true
+				spent += int(option["cost"])
+				if option["key"]:
+					key_needed -= 1
+				break
+	return chosen
+
+
+## Programa la llegada de los correos de los eventos elegidos. Cada evento es
+## {"id", "placement", "notice", "requests": [...]}:
+## - "burst": todos sus correos llegan juntos (avalancha).
+## - "spread": llegan en orden, separados por otros correos (gemelos, hilos).
+func _schedule_events(events: Array) -> void:
 	var horizon := queue.size()
-	for index in count:
-		var event: Dictionary = events[index]
+	for event in events:
 		var requests: Array = event.get("requests", [])
 		var notice := str(event.get("notice", ""))
 		var tag := {"group": str(event.get("id", "")), "letter": event.get("letter", {})}
@@ -84,7 +186,6 @@ func _schedule_events() -> void:
 			for request in requests:
 				_add_arrival(moment, request, notice, tag)
 				moment += randi_range(2, 3)
-		active_events.append(str(event.get("id", "")))
 
 
 ## "tag" agrupa el correo para la carta de cierre: {"group", "letter", "origin"}.

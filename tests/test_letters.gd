@@ -132,9 +132,18 @@ func test_letter_context_reflects_real_shift() -> void:
 func test_follow_ups_only_when_triggered() -> void:
 	var rng := RandomNumberGenerator.new()
 	var day_index := 6
-	for attempt in 10:
+	# Con el tope de correos no todas las plantillas salen: se usan semillas
+	# cuya bandeja incluye el ataque que insiste (d7_r02).
+	var tested := 0
+	for attempt in 600:
+		if tested >= 10:
+			break
 		seed(800 + attempt)
 		var session := GameSession.new(data, day_index, 0)
+		if not session.queue.any(func(request: Dictionary) -> bool: return request["id"] == "d7_r02"):
+			continue
+		tested += 1
+		var expects_complaint := _queue_has_follow_up(session.queue, "BELL_FOLLOW_COMPLAINT_OK")
 		_play(session, "allow_all", rng)
 		for group in session.letter_context:
 			check(not str(group["id"]).begins_with("BELL_FOLLOW_"), "Sin bloqueos no hay reclamos ni reintentos en la carta")
@@ -145,10 +154,19 @@ func test_follow_ups_only_when_triggered() -> void:
 		for group in blocking.letter_context:
 			groups[group["id"]] = group
 		check(groups.has("BELL_FOLLOW_RETRY_OK"), "Bloquear el primer intento trae la cadena de reintentos")
-		check(groups.has("BELL_FOLLOW_COMPLAINT_OK"), "Bloquear trae reclamos")
+		check_equal(groups.has("BELL_FOLLOW_COMPLAINT_OK"), expects_complaint, "Bloquear trae reclamos si hay remitentes que reclaman")
 		if groups.has("BELL_FOLLOW_RETRY_OK"):
 			var chain: Array = groups["BELL_FOLLOW_RETRY_OK"]["requests"]
 			check(chain.has("d7_r02") and chain.has("d7_r02_t3"), "La cadena incluye el origen y el último intento")
+	check_equal(tested, 10, "Hay bandejas del Día 7 con el ataque que insiste")
+
+
+func _queue_has_follow_up(queue: Array, letter_key: String) -> bool:
+	for request in queue:
+		for follow_up in request.get("follow_ups", []):
+			if str(follow_up.get("letter", {}).get("ok", "")) == letter_key and str(follow_up.get("when", "any")) != "allowed":
+				return true
+	return false
 
 
 func test_postpone_is_mentioned_only_when_used() -> void:

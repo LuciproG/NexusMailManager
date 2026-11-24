@@ -802,6 +802,7 @@
   "events": [
     {
       "id": "d5_e1",
+      "avalanche": true,
       "letter": {
         "ok": "BELL_EVENT_BURST_OK",
         "missed": "BELL_EVENT_BURST_MISSED"

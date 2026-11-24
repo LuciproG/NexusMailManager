@@ -1,5 +1,14 @@
 # Coordinación del proyecto
 
+## Diez correos por día y créditos de sonido — 24 de noviembre de 2026
+
+- Responsable: Francisco con Claude Code. Encargo de Francisco tras jugar y probar: 10 correos por día, salvo la avalancha (máximo 15); al menos 2 fraudes de la regla del día, sin decírselo al jugador; créditos con los sonidos de Newgrounds.
+- Código: `scripts/core/game_session.gd` elige primero los eventos y luego las plantillas al azar dentro del tope, contando el peor caso de seguimientos (`worst_follow_ups`). Los fraudes de la regla del día (`is_key_fraud`) se eligen primero. `build_queue` queda sin uso en el juego.
+- Datos: `"mail_limit": 10` y `"avalanche_mail_limit": 15` en `data/game_config.json`; `"avalanche": true` en `d5_e1` y `d7_e1`. Ningún correo del banco se borró: solo dejan de salir todos a la vez.
+- Créditos: línea «Sonidos: Descargados de Newgrounds» (`TITLE_CREDITS_SOUND_*`). Los sonidos que hay hoy en el repositorio se generan por código (`scripts/core/sfx.gd`); no hay archivos en `audio/`.
+- Pruebas: nuevas `test_daily_mail_limit` y `test_each_day_has_two_frauds_of_its_rule`. Las pruebas que exigían una solicitud por plantilla, y las de reintentos y reclamos del Día 7, buscan ahora semillas cuya bandeja incluye los correos que comprueban.
+- Verificación: 18337 comprobaciones sin fallos; recorrido de interfaz sin ventana superado: 10 correos en cada día y 15 en el Día 5 con avalancha.
+
 ## Créditos y consulta sobre guardado — 24 de noviembre de 2026
 
 - Responsable: Luciano con Codex; copia actual en `codex/game-settings`. Encargo: acreditar a Francisco Alzate por el dibujo en Krita y añadir la fuente de accesibilidad.
