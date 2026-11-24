@@ -25,12 +25,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	get_viewport().set_input_as_handled()
 	if pause_menu != null:
-		close_pause()
+		if pause_menu.settings_open:
+			pause_menu.show_settings(false)
+		else:
+			close_pause()
 	else:
 		open_pause()
 
 
 func open_pause() -> void:
+	if pause_menu != null:
+		return
 	pause_menu = PauseMenu.new()
 	pause_menu.resume_requested.connect(close_pause)
 	pause_menu.menu_requested.connect(show_title)
@@ -59,6 +64,7 @@ func _input(event: InputEvent) -> void:
 
 func _ready() -> void:
 	theme = UiKit.build_theme()
+	Settings.changed.connect(_apply_settings)
 	var background := ColorRect.new()
 	background.color = Art.color("background")
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -68,6 +74,13 @@ func _ready() -> void:
 	# Prueba automática de la interfaz: godot --headless --path . -- --smoke-test
 	if OS.get_cmdline_user_args().has(SMOKE_TEST_FLAG):
 		add_child(load(SMOKE_DRIVER).new())
+	if OS.get_cmdline_user_args().has("--settings-test"):
+		add_child(load("res://tests/settings_driver.gd").new())
+
+
+func _apply_settings() -> void:
+	# Cambia la fuente heredada sin reconstruir el turno ni perder la selección.
+	UiKit.apply_font(theme)
 
 
 func _set_screen(screen: Control) -> void:

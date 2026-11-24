@@ -17,6 +17,10 @@ var _capture_size := Vector2i.ZERO
 
 func _ready() -> void:
 	_main = get_parent()
+	if OS.get_cmdline_user_args().has("--sans-font"):
+		Settings.set_use_sans(true)
+	if OS.get_cmdline_user_args().has("--aspect-tall"):
+		Settings.set_aspect_ratio(Settings.ASPECT_TALL)
 	for argument in OS.get_cmdline_user_args():
 		if argument.begins_with("--capture-size="):
 			var dimensions := argument.trim_prefix("--capture-size=").split("x")
@@ -73,7 +77,7 @@ func _check_title_menu() -> void:
 	var title: Control = _main.current_screen
 	if title.scene_motion != null and (title.scene_motion.window_count() == 0 or title.scene_motion.cloud_count() == 0 or title.scene_motion.stamp_count() != 2 or not title.scene_motion.has_alert()):
 		_fail("La animación del menú no encontró las ventanas, las nubes, los sellos o el aviso del dibujo")
-	var checks := [[title.choose_day_button, "days"], [title.how_to_button, "how_to"], [title.credits_button, "credits"]]
+	var checks := [[title.choose_day_button, "days"], [title.how_to_button, "how_to"], [title.credits_button, "credits"], [title.settings_button, "settings"]]
 	for check in checks:
 		await _click(check[0])
 		if title.current_section != check[1] or not title.sections[check[1]].visible:
@@ -90,7 +94,7 @@ func _check_title_menu() -> void:
 	await _frames()
 	if title.current_section != "home":
 		_fail("Esc no devuelve el menú a la pantalla de inicio")
-	print("OK     Menú principal: secciones Elegir día, Cómo jugar y Créditos")
+	print("OK     Menú principal: secciones Elegir día, Cómo jugar, Créditos y Configuración")
 
 
 func _click(button: Button) -> void:

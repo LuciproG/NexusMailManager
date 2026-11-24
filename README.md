@@ -31,7 +31,9 @@ Requiere Godot 4.7.2 (versión estándar, no .NET).
 
 En la PC de presentación, abre `play.cmd` para jugar o `editor.cmd` para editar. Ambos están en la carpeta local `2026-11-12/ten/outputs` y usan este repositorio.
 
-El juego se maneja solo con el mouse. El menú principal ocupa toda la pantalla con la ilustración del escritorio del analista (`art/menu_scene.png`, 160×90 mostrada a ×12). La escena se anima sin arte adicional (`scripts/ui/menu_scene_motion.gd`): el aviso del monitor destella y el sobre salta de vez en cuando; la pantalla respira con una línea de barrido; las ventanas de la ciudad se apagan y encienden, las nubes se desplazan tras los edificios y a veces cruza un avión y los sellos PERMITIR y BLOQUEAR golpean la mesa por turnos; parpadean la baliza de la antena y el piloto del monitor y sale vapor de la taza. Los botones del menú suben uno tras otro al abrirlo; al pasar el ratón muestran una flecha de píxeles y una franja de luz (`scripts/ui/menu_button_fx.gd`), la sección abierta conserva la flecha, destellan al pulsarlos y el borde de Nuevo turno late para invitar a jugar. Los efectos se localizan por los colores del dibujo; si un color deja de aparecer, ese efecto no se ve. Arriba aparecen el logo y una línea de terminal que se escribe sola; abajo, la fila de opciones (Nuevo turno, Elegir día, Cómo jugar, Créditos y Salir). Elegir día, Cómo jugar y Créditos se abren en un panel central sobre la escena oscurecida, y se cierran con Volver o Esc. Nuevo turno empieza en el Día 1; Elegir día permite saltar a cualquier día.
+El juego se maneja solo con el mouse. El menú principal ocupa toda la pantalla con la ilustración del escritorio del analista (`art/menu_scene.png`, 160×90 mostrada a ×12). La escena se anima sin arte adicional (`scripts/ui/menu_scene_motion.gd`): el aviso del monitor destella y el sobre salta de vez en cuando; la pantalla respira con una línea de barrido; las ventanas de la ciudad se apagan y encienden, las nubes se desplazan tras los edificios y a veces cruza un avión y los sellos PERMITIR y BLOQUEAR golpean la mesa por turnos; parpadean la baliza de la antena y el piloto del monitor y sale vapor de la taza. Los botones del menú suben uno tras otro al abrirlo; al pasar el ratón muestran una flecha de píxeles y una franja de luz (`scripts/ui/menu_button_fx.gd`), la sección abierta conserva la flecha, destellan al pulsarlos y el borde de Nuevo turno late para invitar a jugar. Los efectos se localizan por los colores del dibujo; si un color deja de aparecer, ese efecto no se ve. Arriba aparecen el logo y una línea de terminal que se escribe sola; abajo, la fila de opciones (Nuevo turno, Elegir día, Cómo jugar, Créditos, Configuración y Salir). Elegir día, Cómo jugar, Créditos y Configuración se abren en un panel central sobre la escena oscurecida, y se cierran con Volver o Esc. Nuevo turno empieza en el Día 1; Elegir día permite saltar a cualquier día.
+
+**Configuración.** Disponible en el menú principal y, durante la partida, en **Esc → Configuración**. Incluye pantalla completa sin bordes (no exclusiva), formato **16:9** o **16:10** y una opción de accesibilidad para sustituir la fuente pixelada por la sans serif integrada en Godot. Los cambios se aplican al instante y se guardan en `user://settings.cfg`, sin reiniciar el turno ni perder la selección. Al desactivar pantalla completa vuelve a una ventana con bordes. El formato mantiene sus proporciones; si no coincide con el monitor aparecen bandas negras. La primera ejecución usa ventana, 16:9 y fuente pixelada. Esc o Volver regresan al menú desde el que se abrió la configuración; desde la pausa, otro Esc vuelve al juego.
 
 Desde una terminal, con el ejecutable de Godot en el PATH como `godot`:
 
@@ -59,6 +61,14 @@ godot --headless --path . -- --smoke-test
 ```
 
 Ambas terminan con código 0 si todo pasa y 1 si algo falla. Sin `--headless`, la prueba de interfaz acepta `--screenshots=<carpeta>` para guardar las pantallas en una carpeta existente y `--capture-size=1280x720` o `--capture-size=1920x1080` para fijar y verificar su resolución.
+
+El recorrido acepta también `--sans-font`, `--aspect-tall` y `--capture-size=1280x800` para comprobar la fuente alternativa y el formato 16:10. La prueba específica de configuración comprueba ambos accesos con clics, el bloqueo de decisiones detrás del panel, la conservación del turno, los valores guardados y la recuperación ante valores inválidos. Ejecútala con ventana para verificar además el modo real de pantalla completa:
+
+```bash
+godot --path . -- --settings-test --capture-size=1280x720
+```
+
+Los recorridos `--smoke-test` y `--settings-test` ignoran las preferencias personales y no las sobrescriben. La prueba de persistencia usa un archivo temporal en `.godot/`.
 
 La revisión del Día 4 pasó 3289 comprobaciones automáticas y el recorrido completo de los cuatro días sin ventana y con renderizado a 1280×720 y 1920×1080. La revisión de los Días 5 a 7 pasó 10578 comprobaciones y el recorrido de los siete días sin ventana; los días nuevos se jugaron además con ventana a 1280×720. Tras el pulido de cartas, referencias, códigos `NX-` y directorio lateral pasan 13935 comprobaciones y el recorrido de interfaz sin ventana y con ventana a 1280×720 y 1920×1080. Las capturas en `docs/screenshots/` corresponden a la interfaz anterior.
 
@@ -293,7 +303,7 @@ Agrega una columna `en` al encabezado de `i18n/translations.csv` y su texto en c
 ### Reemplazar el arte
 Pon en `art/` un archivo con el mismo nombre que el que quieres reemplazar (`png`, `svg`, `webp` o `jpg`; si hay varios, gana el `png`). Los colores de toda la interfaz están en `art/palette.json`.
 
-**Menú de pausa.** En el cliente de correo, Esc abre un panel con Continuar, Menú principal y Salir sobre la pantalla oscurecida (`scripts/ui/pause_menu.gd`, abierto desde `main.gd`). Usa el panel y los botones dibujados de siempre. Esc o Continuar lo cierran; mientras está abierto no se puede decidir ningún correo.
+**Menú de pausa.** En el cliente de correo, Esc abre un panel con Continuar, Configuración, Menú principal y Salir sobre la pantalla oscurecida (`scripts/ui/pause_menu.gd`, abierto desde `main.gd`). Usa el panel y los botones dibujados de siempre. Esc o Continuar lo cierran; mientras está abierto, incluida su configuración, no se puede decidir ningún correo.
 
 **Sello de decisión y sonidos.** Al pulsar PERMITIR o BLOQUEAR, una foto del correo decidido queda encima del panel de lectura, cae un sello PERMITIDO o BLOQUEADO y la foto se desliza dejando ver el correo siguiente (`scripts/ui/decision_stamp.gd`). La sesión avanza al instante: el sello no bloquea el ratón y, si decides antes de que termine, el nuevo cae sin foto. Los sonidos los genera por código el autoload `Sfx` (`scripts/core/sfx.gd`): `stamp_allow`, `stamp_block`, `mail` (correos nuevos), `click` (botones del menú), `day_end` y `dismissed` (al cerrar el turno). Para reemplazar uno, pon un `.wav` u `.ogg` con ese nombre en `audio/`. El sello y los sonidos dependen solo del botón pulsado, nunca de si la decisión fue correcta.
 
@@ -312,7 +322,7 @@ Pon en `art/` un archivo con el mismo nombre que el que quieres reemplazar (`png
 - Godot 4.7.2, renderizador de compatibilidad.
 - Texto del juego, datos JSON, comentarios, README y mensajes de commit en español.
 - Variables, funciones, clases y archivos con nombres en inglés.
-- Resolución de referencia 1920x1080 con escalado `canvas_items`; solo mouse.
+- Resolución de referencia 1920×1080 (16:9) o 1920×1200 (16:10), con escalado `canvas_items` que conserva las proporciones; solo mouse, con Esc opcional para abrir la pausa.
 
 ## Decisiones tomadas
 - **Interfaz construida por código.** Las pantallas se arman en GDScript en lugar de escenas `.tscn` hechas a mano, para poder generarlas y probarlas sin el editor. Solo existe `scenes/main.tscn`.
@@ -342,7 +352,7 @@ Pon en `art/` un archivo con el mismo nombre que el que quieres reemplazar (`png
 - **Directorio y comparación.** Activar COMPARAR cierra el directorio para mostrar la lista. Después se puede volver a abrir el directorio conservando ambos correos. Releer las instrucciones sale de la comparación. El segundo clic de un doble clic se ignora para evitar decisiones y navegación accidentales.
 - **Código de empleado y clave de correo pueden coincidir en texto.** La clave `NX-1005` de Camila Ortega se parece al código `NX-1005` de Sara Benítez. Son campos distintos y los validadores no los confunden, pero un jugador podría hacerlo. No se cambiaron claves para no alterar los datos de los correos.
 - **El recorrido de interfaz sin ventana fuerza 1920×1080.** Sin eso Godot usa una vista cuadrada de 1920×1920 y no detecta desbordamientos verticales.
-- La revisión gráfica cubrió 1280×720 y 1920×1080 en formato 16:9.
+- La revisión gráfica cubrió 1280×720 y 1920×1080 en formato 16:9; la configuración añade una revisión de campaña con sans a 1280×800 en 16:10 y comprobación del cambio real a pantalla completa sin bordes.
 - **El equilibrio de lectura y dificultad no se ha probado con jugadores.**
 - **Los hashes de `references.json` son cadenas ficticias de 32 caracteres**, no SHA-256 reales.
 

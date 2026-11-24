@@ -7,9 +7,7 @@ extends RefCounted
 static func build_theme() -> Theme:
 	var theme := Theme.new()
 	theme.default_font_size = 24
-	var pixel_font := Art.font()
-	if pixel_font != null:
-		theme.default_font = pixel_font
+	apply_font(theme)
 
 	theme.set_color("font_color", "Label", Art.color("text"))
 
@@ -50,6 +48,20 @@ static func build_theme() -> Theme:
 	theme.set_font_size("font_size", "ItemList", 24)
 	theme.set_constant("v_separation", "ItemList", 10)
 	return theme
+
+
+## La fuente sans integrada en Godot también está disponible al exportar.
+static func interface_font() -> Font:
+	if Settings.use_sans:
+		return ThemeDB.fallback_font
+	var pixel_font := Art.font()
+	return pixel_font if pixel_font != null else ThemeDB.fallback_font
+
+
+static func apply_font(theme: Theme) -> void:
+	theme.default_font = interface_font()
+	# La sans tiene más espacio vertical propio; evita sumarle el de la pixelada.
+	theme.set_constant("line_spacing", "Label", -2 if Settings.use_sans else 3)
 
 
 ## Pieza dibujada del botón si existe; si no, el estilo plano de siempre.

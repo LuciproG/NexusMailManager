@@ -2,7 +2,7 @@ extends Control
 ## Menú principal sobre la ilustración del escritorio del analista (art/menu_scene.png),
 ## que ocupa toda la pantalla y se anima sin arte extra (menu_scene_motion.gd). Arriba,
 ## el logo con una línea de terminal que se escribe sola;
-## abajo, la fila de opciones. Elegir día, Cómo jugar y Créditos se abren en un panel central
+## abajo, la fila de opciones. Elegir día, Cómo jugar, Créditos y Configuración se abren en un panel central
 ## sobre la escena oscurecida. Sin ilustración se usa un fondo de cuadrícula.
 
 signal day_selected(day_index: int)
@@ -11,6 +11,7 @@ signal quit_requested
 const UiKit := preload("res://scripts/ui/ui_kit.gd")
 const MenuSceneMotion := preload("res://scripts/ui/menu_scene_motion.gd")
 const MenuButtonFx := preload("res://scripts/ui/menu_button_fx.gd")
+const SettingsPanel := preload("res://scripts/ui/settings_panel.gd")
 const SCENE_ART := "menu_scene"
 const SCREEN_MARGIN := 40
 ## La cabecera empieza a la derecha de la planta de la ilustración para no taparla.
@@ -41,10 +42,11 @@ var play_button: Button
 var choose_day_button: Button
 var how_to_button: Button
 var credits_button: Button
+var settings_button: Button
 var quit_button: Button
 var back_button: Button
 var day_buttons: Array = []
-## Secciones del panel central: "days", "how_to" y "credits". "home" es la escena sin panel.
+## Secciones del panel central: "days", "how_to", "credits" y "settings". "home" es la escena sin panel.
 var sections := {}
 var current_section := "home"
 
@@ -139,6 +141,9 @@ func _add_menu_row() -> void:
 	row.add_child(how_to_button)
 	credits_button = _section_button("TITLE_CREDITS", "credits")
 	row.add_child(credits_button)
+	settings_button = _section_button("SETTINGS_TITLE", "settings")
+	settings_button.custom_minimum_size.x = 290
+	row.add_child(settings_button)
 	quit_button = _menu_button("TITLE_QUIT")
 	quit_button.pressed.connect(func() -> void: quit_requested.emit())
 	row.add_child(quit_button)
@@ -210,6 +215,7 @@ func _add_overlay(args: Dictionary) -> void:
 	sections["days"] = _build_days()
 	sections["how_to"] = _build_how_to(args)
 	sections["credits"] = _build_credits()
+	sections["settings"] = SettingsPanel.new()
 	for section in sections.values():
 		section.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		stack.add_child(section)
@@ -228,7 +234,7 @@ func _build_days() -> Control:
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 18)
-	grid.add_theme_constant_override("v_separation", 18)
+	grid.add_theme_constant_override("v_separation", 14)
 	box.add_child(UiKit.scroll(grid))
 	for index in GameData.day_count():
 		var day: Dictionary = GameData.data["days"][index]
