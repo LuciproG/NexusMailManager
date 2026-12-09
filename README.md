@@ -346,7 +346,7 @@ Pon en `art/` un archivo con el mismo nombre que el que quieres reemplazar (`png
 - **Sin dependencias externas.** Las pruebas usan un ejecutor propio en `tests/`.
 
 ## Problemas conocidos
-- **No se ha probado una exportación.** Al exportar hay que incluir los archivos de datos con el filtro `*.json` en «Recursos» del ajuste de exportación; de lo contrario el juego exportado no encuentra `data/` ni `art/palette.json`.
+- **Exportación.** Hay que incluir los archivos de datos con el filtro `*.json` en «Recursos» del ajuste de exportación; de lo contrario el juego exportado no encuentra `data/` ni `art/palette.json`. Para macOS universal o arm64, Godot exige `textures/vram_compression/import_etc2_astc=true` (ya activado en `project.godot`). La app de macOS no está notarizada: la primera vez se abre con clic derecho → Abrir. Versiones publicadas: `v1.0.0` (Windows) y `v1.0.0-mac` (macOS).
 - **Sin guardado de progreso.** Al volver al menú el saldo se reinicia.
 - **Sin tutorial interactivo.** Fuera del menú principal, la única animación es el sello de decisión.
 - **Al cerrar el recorrido de interfaz con un sonido en curso**, Godot avisa de dos objetos de audio sin liberar. Solo ocurre al salir y no afecta al juego.

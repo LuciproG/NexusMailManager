@@ -1,5 +1,14 @@
 # Coordinación del proyecto
 
+## Exportación para macOS — 8 de diciembre de 2026
+
+- Responsable: Luciano con Claude Code; rama `claude/macos-export`. Encargo: port para macOS, publicación en GitHub e instrucciones para itch.io.
+- Todas las ramas estaban ya fusionadas en `main`; `codex/nexus-mailroom` solo conserva un commit de fusión sin cambios. El build se hizo desde `main` (`556f6bc`, etiqueta `v1.0.0`).
+- Archivo compartido: `project.godot` activa `textures/vram_compression/import_etc2_astc`, que Godot exige para exportar a macOS universal. En un juego 2D solo añade un formato de importación.
+- Exportación con Godot 4.7.2 y plantillas oficiales: app universal con firma ad-hoc incorporada, sin notarizar. El ajuste de exportación incluye `*.json` y excluye `docs/`, `tests/`, `tools/` y `art_source/`; `export_presets.cfg` sigue fuera del repositorio.
+- Verificación: el paquete contiene los nueve JSON, el CSV de textos, las texturas y los scripts; arranque sin ventana del `.pck` sin errores. No se probó en un Mac real.
+- Publicado el release `v1.0.0-mac` con `NexusMailManager_macOS.zip`; `v1.0.0` (Windows) sigue como última versión.
+
 ## Diez correos por día y créditos de sonido — 24 de noviembre de 2026
 
 - Responsable: Francisco con Claude Code. Encargo de Francisco tras jugar y probar: 10 correos por día, salvo la avalancha (máximo 15); al menos 2 fraudes de la regla del día, sin decírselo al jugador; créditos con los sonidos de Newgrounds.
